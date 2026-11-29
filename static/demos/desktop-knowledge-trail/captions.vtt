@@ -1,0 +1,64 @@
+WEBVTT
+
+00:00:02.900 --> 00:00:05.595
+Start with a release checklist.
+
+00:00:05.620 --> 00:00:08.090
+One line asks who can call a rollback.
+
+00:00:09.020 --> 00:00:12.835
+Follow that line to the right.
+
+00:00:12.860 --> 00:00:16.195
+Open its definition, search the evidence,
+
+00:00:16.220 --> 00:00:19.410
+and use the arrow keys to move through the
+treemap.
+
+00:00:20.340 --> 00:00:26.075
+Here’s a name the team actually uses.
+
+00:00:26.100 --> 00:00:28.635
+Recovery captain.
+
+00:00:28.660 --> 00:00:33.035
+Open the graph node, add the name to the Release
+role,
+
+00:00:33.060 --> 00:00:34.090
+and save.
+
+00:00:34.940 --> 00:00:38.435
+Now you can cycle to that wording in the
+document,
+
+00:00:38.460 --> 00:00:40.675
+find the same record in search,
+
+00:00:40.700 --> 00:00:44.130
+or type the first few letters and press Tab.
+
+00:00:45.060 --> 00:00:48.795
+Open Project commands.
+
+00:00:48.820 --> 00:00:53.035
+This Markdown file asks for two fields,
+
+00:00:53.060 --> 00:00:57.515
+a role and a list of synonyms.
+
+00:00:57.540 --> 00:01:00.730
+The output format is JSON.
+
+00:01:01.580 --> 00:01:03.875
+Run it.
+
+00:01:03.900 --> 00:01:07.235
+The answer appears over your draft.
+
+00:01:07.260 --> 00:01:11.395
+Copy the JSON, then choose Done.
+
+00:01:11.420 --> 00:01:13.890
+Your handover is right where you left it.
