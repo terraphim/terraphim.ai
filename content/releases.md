@@ -10,6 +10,10 @@ paginate_by = 10
 
 Stay up-to-date with the latest Terraphim AI releases.
 
+## Terraphim AI Desktop 0.6.0
+
+Create a personal knowledge role without leaving an unsaved document. The narrated demo shows how to create two roles, switch between them from the command palette and see which one is active in the toolbar. [Watch the demo and follow the steps](@/posts/desktop-060-command-palette-roles.md)
+
 ## Terraphim AI Desktop 0.5.0
 
 Download the Apple silicon app, the Omarchy package or the portable Linux GTK build from the member release. The public walkthrough follows a role switch from a Markdown checklist into its knowledge graph. [Installation and film](@/posts/desktop-050-macos-omarchy.md) · [Two-role handover tutorial](@/posts/change-desktop-knowledge-role.md)

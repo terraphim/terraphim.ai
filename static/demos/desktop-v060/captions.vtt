@@ -1,0 +1,49 @@
+WEBVTT
+
+00:00:00.480 --> 00:00:03.540
+This Friday handover needs two roles.
+
+00:00:03.560 --> 00:00:06.280
+One for Engineering, and one for Operations.
+
+00:00:07.120 --> 00:00:12.780
+Open the command palette with Command K on a
+Mac, or Control K on Linux.
+
+00:00:12.800 --> 00:00:14.440
+Choose Create new role.
+
+00:00:15.280 --> 00:00:18.380
+I'll call this one Engineering.
+
+00:00:18.400 --> 00:00:21.720
+Choose Create role, and the name appears in
+the toolbar.
+
+00:00:22.600 --> 00:00:25.380
+Now I'll create Operations the same way.
+
+00:00:25.400 --> 00:00:28.160
+The new role is active as soon as I save its
+name.
+
+00:00:29.000 --> 00:00:33.620
+To see both roles, open the command palette
+and choose Switch role.
+
+00:00:33.640 --> 00:00:36.000
+Select Engineering and press Enter.
+
+00:00:36.840 --> 00:00:39.860
+If you already know the name, there's a
+shortcut.
+
+00:00:39.880 --> 00:00:42.800
+Search for Use Operations role, and press
+Enter.
+
+00:00:43.680 --> 00:00:45.740
+Operations is active again.
+
+00:00:45.760 --> 00:00:48.440
+My handover is still here, just as I wrote it.
