@@ -19,11 +19,13 @@ With Desktop and its Markdown knowledge-graph helper installed, download the exa
 2. In the **Document** toolbar, choose **Operations**. If a trail sheet is open, choose **Page tools** to reveal the role buttons.
 3. To switch from the keyboard, press **⌘K** or **Ctrl+K**, type **Use Engineering role** and press **Enter**. Your checklist stays open.
 
+![The Document toolbar with Engineering selected and the Operations button immediately to its right, above the Friday handover checklist.](/demos/desktop-v050/role-toolbar.png)
+
 The toolbar shows role names when at least two roles are available. If you only see the editor controls, check that you opened the copy inside the repository you initialised, including its hidden `.terraphim` folder.
 
 ## Teach Operations a new synonym
 
-Switch back to **Operations**. Place the caret inside *rollback owner* and choose **Show graph**. Double-click the **Rollback owner** node to open its record, then choose **Edit Alternatives** if the editor is collapsed. Keep *incident coordinator* on its own line, add *recovery captain* on a new line, and choose **Save synonyms**.
+Switch back to **Operations**. Place the caret inside *rollback owner* and choose **Show graph**. Double-click the **Rollback owner** node to select it, then choose **Edit Alternatives** to open its Markdown record. Keep the existing synonyms, add *recovery captain* on a new line, and choose **Save synonyms**.
 
 Three places let you check the change yourself.
 

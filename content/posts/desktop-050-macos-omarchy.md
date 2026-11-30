@@ -18,7 +18,7 @@ Omarchy users can now install Terraphim AI Desktop with `pacman` and open it fro
   <a href="/demos/desktop-v050/terraphim-desktop-v0.5.0.mp4">Download the walkthrough</a>.
 </video>
 
-The narration uses the Vera synthetic voice, derived from VCTK speaker p229 and enhanced by ai-coustics, with Kyutai Pocket TTS. [Voice credits](https://huggingface.co/kyutai/tts-voices) · [Speech model and licence](https://huggingface.co/kyutai/pocket-tts)
+The narration uses the Vera synthetic voice, derived from VCTK speaker p229 and enhanced by ai-coustics, with Kyutai Pocket TTS. The model and VCTK source use the [CC BY 4.0 licence](https://creativecommons.org/licenses/by/4.0/). [Voice credits](https://huggingface.co/kyutai/tts-voices) · [Speech model and licence](https://huggingface.co/kyutai/pocket-tts)
 
 ## Install on Omarchy
 
@@ -29,7 +29,7 @@ sha256sum --check --ignore-missing SHA256SUMS
 sudo pacman -U ./terraphim-ai-desktop-0.5.0-1-x86_64.pkg.tar.zst
 ```
 
-Open **Terraphim AI Desktop** from the launcher. Pacman tracks the executable, application entry and icon. You can remove them together with `sudo pacman -R terraphim-ai-desktop`.
+Press **Super+Space** and search for **Terraphim AI Desktop** in the Omarchy launcher. Pacman tracks the executable, application entry and icon. You can remove them together with `sudo pacman -R terraphim-ai-desktop`.
 
 ## Install on macOS
 
