@@ -31,6 +31,8 @@ The film uses the Vera synthetic voice from Kyutai Pocket TTS, based on VCTK spe
 
 ## Compare autocomplete and role search
 
+Desktop uses the `terraphim-gpui-editor` helper to read the roles’ Markdown files. If this is your first knowledge graph, install the helper and make it available to the desktop session before trying the comparison. [Helper setup for v0.6.0](https://git.terraphim.cloud/terraphim/terraphim-ai-desktop-nsh/src/tag/v0.6.0/README.md)
+
 A new personal role starts empty. To reproduce the film, switch to **Engineering**, choose **Copy role folder** from the palette and save the following as `rollback-lead.md` in that folder.
 
 ```markdown
