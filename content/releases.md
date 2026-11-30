@@ -10,6 +10,10 @@ paginate_by = 10
 
 Stay up-to-date with the latest Terraphim AI releases.
 
+## Terraphim AI Desktop 0.5.0
+
+Download the Apple silicon app, the Omarchy package or the portable Linux GTK build from the member release. The public walkthrough follows a role switch from a Markdown checklist into its knowledge graph. [Installation and film](@/posts/desktop-050-macos-omarchy.md) · [Two-role handover tutorial](@/posts/change-desktop-knowledge-role.md)
+
 ## Terraphim AI Desktop 0.2.0
 
 Terraphim AI Desktop 0.2.0 brings a knowledge trail to the Markdown editor. Follow a checklist line into its role definition, search matching passages with a keyboard-driven treemap and carry a citation back to the draft. Project commands can return copyable text, including JSON. Watch the walkthrough on the public blog. The macOS and Linux packages are available to Desktop repository members. [Read the post and watch the film](@/posts/desktop-knowledge-trail.md)
