@@ -12,7 +12,7 @@ Stay up-to-date with the latest Terraphim AI releases.
 
 ## Terraphim AI Desktop 0.6.0
 
-Create a personal knowledge role without leaving an unsaved document. The narrated demo shows how to create two roles, switch between them from the command palette and see which one is active in the toolbar. [Watch the demo and follow the steps](@/posts/desktop-060-command-palette-roles.md)
+Create a personal knowledge role without leaving an unsaved document. Watch Engineering and Operations complete the same prefix and return different definitions for the same search after a role switch. [Watch the narrated demo and try it in your own draft](@/posts/desktop-060-command-palette-roles.md)
 
 ## Terraphim AI Desktop 0.5.0
 
