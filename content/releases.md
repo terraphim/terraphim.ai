@@ -10,6 +10,10 @@ paginate_by = 10
 
 Stay up-to-date with the latest Terraphim AI releases.
 
+## Terraphim AI Desktop 0.7.0
+
+Gather Markdown checkboxes and linked Gitea, GitHub and Linear issues in a live task view. Plan a call for Today or Someday and follow its source back to the meeting. [Watch the 57-second release film](@/posts/desktop-070-live-task-views.md) · [Build the planner from two Markdown files](@/posts/plan-tasks-from-meeting-notes.md)
+
 ## Terraphim AI Desktop 0.6.0
 
 Create a personal knowledge role without leaving an unsaved document. Watch Engineering and Operations complete the same prefix and return different definitions for the same search after a role switch. [Watch the narrated demo and try it in your own draft](@/posts/desktop-060-command-palette-roles.md)
