@@ -13,6 +13,8 @@ Suppose you have ten minutes between meetings and a short list of calls to make.
 
 ## Start with two Markdown files
 
+For this walkthrough, install Desktop and its separate `terraphim-gpui-editor` helper. Put the helper on the desktop session’s `PATH` so the app can open and save Markdown. On macOS, the release README includes the setup for launching from Finder. [Desktop 0.7.0 helper setup for members](https://git.terraphim.cloud/terraphim/terraphim-ai-desktop-nsh/src/tag/v0.7.0/README.md)
+
 Create a folder called `Release notes` inside your home directory. Save this as `Meeting.md` in that folder.
 
 ```markdown
@@ -50,7 +52,7 @@ Save the planner. In **Source**, its `terraphim-task-view` block holds the filte
 
 ## Bring a linked issue into the same view
 
-Configure the relevant connection in **Task settings**. In a meeting checkbox, link the issue URL from Gitea, GitHub or Linear and add the context you want to search for. A second checkbox in another note can link the same issue.
+Configure the relevant connection in **Task settings** and sign in through its CLI or MCP connection so Desktop can read the issue’s current state. In a meeting checkbox, link the issue URL from Gitea, GitHub or Linear and add the context you want to search for. A second checkbox in another note can link the same issue.
 
 Set the planner to **Any time**, keep **All sources** selected and use **Refresh task view** after editing another file. A recognised issue has one result, with a source link for each mention. Choose **Gitea**, **GitHub**, **Linear** or **Markdown** under **All sources** to narrow the list. Refresh the view again after someone closes the issue in its tracker.
 
