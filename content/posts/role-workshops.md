@@ -16,6 +16,8 @@ Each film starts from the notarised macOS build of Desktop v0.10.0 and a fresh p
 
 [Download the films and workshops (ZIP)](/demos/role-workshops/terraphim-role-workshops.zip?v=0.10.0) · [Read the transcripts](/demos/role-workshops/transcripts.md?v=0.10.0) · [Desktop v0.10.0 member release](https://git.terraphim.cloud/terraphim/terraphim-ai-desktop-nsh/releases/tag/v0.10.0)
 
+Running the workshops in Desktop v0.10.0 requires the separate `terraphim-gpui-editor` document helper on the app’s launch PATH. The task-helper download does not include it. [Get Desktop for Apple silicon macOS or Omarchy x86-64](https://terraphim-skills.md/software/terraphim-desktop/) · [Member setup instructions for v0.10.0](https://git.terraphim.cloud/terraphim/terraphim-ai-desktop-nsh/src/tag/v0.10.0/README.md)
+
 ## Engineer · Verify the behaviour
 
 Compare two candidate revisions. In the first trace, cancelling clears the active path, selection and unsaved text even though the saved file survives. In the second, all five document fields survive. The Engineer’s **Verify a behaviour change** action produces a report that the next person can trace to the candidate.
