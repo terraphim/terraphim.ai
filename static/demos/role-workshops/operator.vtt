@@ -11,68 +11,86 @@ As the operator, can you authorise delivery
 from a passing test alone?
 
 3
-00:00:09.205 --> 00:00:13.511
+00:00:09.378 --> 00:00:12.498
+On first launch, open an ordinary Markdown
+note.
+
+4
+00:00:12.551 --> 00:00:14.151
+All three roles are built in.
+
+5
+00:00:14.151 --> 00:00:16.928
+You can skip the repository, the
+configuration file,
+
+6
+00:00:16.951 --> 00:00:18.645
+and the workshop import.
+
+7
+00:00:18.645 --> 00:00:23.037
 Switch to Terraphim Operator and select
 “check the release”.
 
-4
-00:00:13.548 --> 00:00:16.878
+8
+00:00:23.138 --> 00:00:26.478
 Edit Alternatives opens “Assess release
 readiness”.
 
-5
-00:00:16.878 --> 00:00:19.533
+9
+00:00:26.478 --> 00:00:29.093
 Here the phrase means a go or no-go check.
 
-6
-00:00:26.400 --> 00:00:27.986
+10
+00:00:35.233 --> 00:00:36.819
 Follow the graph.
 
-7
-00:00:28.089 --> 00:00:30.592
+11
+00:00:36.922 --> 00:00:39.425
 Publication depends on readiness.
 
-8
-00:00:30.645 --> 00:00:33.875
+12
+00:00:39.478 --> 00:00:42.708
 Checking member delivery depends on
 publication.
 
-9
-00:00:33.920 --> 00:00:35.695
+13
+00:00:42.753 --> 00:00:44.528
 Each step has its own record.
 
-10
-00:00:36.813 --> 00:00:39.686
+14
+00:00:45.647 --> 00:00:48.520
 In the exercise, the candidate has
 evidence,
 
-11
-00:00:39.686 --> 00:00:42.652
+15
+00:00:48.520 --> 00:00:51.486
 but the operating mandate is missing.
 
-12
-00:00:42.746 --> 00:00:45.165
+16
+00:00:51.580 --> 00:00:53.999
 Record “hold” against the candidate.
 
-13
-00:00:45.213 --> 00:00:48.585
+17
+00:00:54.047 --> 00:00:57.419
 Once authority arrives, check its scope and
 verify the
 
-14
-00:00:48.585 --> 00:00:50.748
+18
+00:00:57.419 --> 00:00:59.582
 exact digest before a go decision.
 
-15
-00:00:51.771 --> 00:00:55.215
+19
+00:01:00.604 --> 00:01:04.048
 After authorised publication, test access
 as a member and
 
-16
-00:00:55.215 --> 00:00:56.755
+20
+00:01:04.048 --> 00:01:05.588
 as an anonymous reader.
 
-17
-00:00:56.755 --> 00:00:59.950
+21
+00:01:05.588 --> 00:01:08.783
 A delivery receipt records what each
 audience actually received.
