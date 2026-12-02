@@ -60,6 +60,8 @@ Choose **Reload knowledge graph** after adding a record to the active role. Now 
 
 **Active role** searches the selected role’s definitions, including their names, synonyms and notes. **This page** searches the text of the open document. [Try editing a role’s synonyms](@/posts/change-desktop-knowledge-role.md#teach-operations-a-new-synonym)
 
+To see how three roles interpret the same release decision, try the [Engineer, Architect and Operator workshops](@/posts/role-workshops.md).
+
 ## Get Desktop 0.6.0
 
 We verified role creation, switching with an unsaved draft, and restoring the selected role after relaunch in the packaged macOS and Omarchy apps. Members can sign in for the notarised Apple silicon app, the x86-64 Omarchy package and their checksums. [Download Desktop 0.6.0 for members](https://git.terraphim.cloud/terraphim/terraphim-ai-desktop-nsh/releases/tag/v0.6.0)
