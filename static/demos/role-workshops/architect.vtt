@@ -1,0 +1,70 @@
+WEBVTT
+
+1
+00:00:00.785 --> 00:00:04.831
+A cancelled file chooser leaves the editor
+empty.
+
+2
+00:00:05.005 --> 00:00:09.260
+As the architect, decide which part of the
+system owns the open document.
+
+3
+00:00:10.170 --> 00:00:14.470
+Switch to Terraphim Architect and select
+“check the release”.
+
+4
+00:00:14.507 --> 00:00:18.897
+Edit Alternatives now opens “Assess change
+compatibility”.
+
+5
+00:00:18.897 --> 00:00:22.092
+One alternative is “review contract
+compatibility”.
+
+6
+00:00:27.810 --> 00:00:31.560
+In this graph, defining an integration
+contract depends on
+
+7
+00:00:31.572 --> 00:00:33.636
+assigning a source of truth.
+
+8
+00:00:33.723 --> 00:00:36.700
+The editor owns the open document.
+
+9
+00:00:36.763 --> 00:00:40.385
+The chooser reports a path, a cancellation,
+or an error.
+
+10
+00:00:41.442 --> 00:00:43.852
+Write down two acceptance cases.
+
+11
+00:00:43.852 --> 00:00:46.092
+Choosing a new file opens it.
+
+12
+00:00:46.242 --> 00:00:50.725
+If you cancel, the previous document and
+its contents stay intact.
+
+13
+00:00:50.814 --> 00:00:53.217
+Check that opening by path still works.
+
+14
+00:00:54.265 --> 00:00:56.875
+Give the engineer the acceptance contract.
+
+15
+00:00:56.915 --> 00:01:00.210
+It describes an observable result that
+another client can test.
