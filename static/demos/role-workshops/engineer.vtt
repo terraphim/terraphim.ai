@@ -14,61 +14,79 @@ As the engineer, what would convince you
 the fix works?
 
 4
-00:00:09.032 --> 00:00:12.709
+00:00:08.962 --> 00:00:12.082
+On first launch, open an ordinary Markdown
+note.
+
+5
+00:00:12.135 --> 00:00:13.735
+All three roles are built in.
+
+6
+00:00:13.735 --> 00:00:16.512
+You can skip the repository, the
+configuration file,
+
+7
+00:00:16.535 --> 00:00:18.545
+and the workshop import.
+
+8
+00:00:18.552 --> 00:00:22.235
 Open the command palette and switch to
 Terraphim Engineer.
 
-5
-00:00:12.709 --> 00:00:14.972
+9
+00:00:22.235 --> 00:00:24.562
 Select the phrase “check the release”.
 
-6
-00:00:14.972 --> 00:00:18.562
+10
+00:00:24.562 --> 00:00:28.105
 Edit Alternatives opens “Verify a behaviour
 change”.
 
-7
-00:00:18.562 --> 00:00:21.277
+11
+00:00:28.162 --> 00:00:30.837
 “Run the regression” is another way to find
 that action.
 
-8
-00:00:26.202 --> 00:00:30.363
+12
+00:00:34.827 --> 00:00:38.988
 Read the knowledge graph from verification
 to candidate preparation.
 
-9
-00:00:30.363 --> 00:00:34.855
+13
+00:00:38.988 --> 00:00:43.480
 Preparing a release candidate depends on
 verifying the behaviour change.
 
-10
-00:00:34.912 --> 00:00:37.887
+14
+00:00:43.537 --> 00:00:46.512
 It needs the change set and a verification
 report.
 
-11
-00:00:38.942 --> 00:00:42.462
+15
+00:00:47.567 --> 00:00:51.087
 In the workshop, open the sample note.
 
-12
-00:00:42.632 --> 00:00:45.354
+16
+00:00:51.257 --> 00:00:53.979
 Open the chooser again, then cancel.
 
-13
-00:00:45.354 --> 00:00:48.112
+17
+00:00:53.979 --> 00:00:56.737
 Check the text and the saved file.
 
-14
-00:00:48.235 --> 00:00:50.717
+18
+00:00:56.860 --> 00:00:59.342
 Record the revision and both observations.
 
-15
-00:00:51.785 --> 00:00:55.298
+19
+00:01:00.410 --> 00:01:03.923
 Hand the operator a candidate manifest
 linked to that report.
 
-16
-00:00:55.298 --> 00:00:58.030
+20
+00:01:03.923 --> 00:01:06.655
 Someone else can identify exactly what you
 tested.
