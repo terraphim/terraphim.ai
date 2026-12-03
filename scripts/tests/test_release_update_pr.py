@@ -307,6 +307,36 @@ class BotBranchComparisonTests(unittest.TestCase):
         self.assertTrue(any(c.method == "POST" and c.url.endswith("/pulls")
                             for c in t.calls))
 
+    def test_current_unsigned_branch_without_open_pr_refused_when_signed(self):
+        t = FakeTransport()
+        base_transport(t, branch_head=PROPOSAL_SHA, open_pr=None)
+        branch_readme(t, README_DEC_2)
+        t.set(("GET", f"/repos/{REPO}/git/commits/{PROPOSAL_SHA}"),
+              {"verification": {"verified": False, "reason": "unsigned"}})
+        r = pr.propose_update(REPO, readme_plan(README_DEC_3), transport=t,
+                              require_signed=True,
+                              validation_workflow="ci.yml")
+        self.assertEqual(r.outcome, "refused")
+        self.assertFalse(r.commit_verified)
+        self.assertEqual(r.dispatched_workflows, [])
+        self.assertFalse(any(c.method == "POST" and c.url.endswith("/pulls")
+                             for c in t.calls))
+        self.assertFalse(any("dispatches" in c.url for c in t.calls))
+
+    def test_current_signed_branch_without_open_pr_opens_pr_when_signed(self):
+        t = FakeTransport()
+        base_transport(t, branch_head=PROPOSAL_SHA, open_pr=None)
+        branch_readme(t, README_DEC_2)
+        t.set(("GET", f"/repos/{REPO}/git/commits/{PROPOSAL_SHA}"),
+              {"verification": {"verified": True, "reason": "valid"}})
+        r = pr.propose_update(REPO, readme_plan(README_DEC_3), transport=t,
+                              require_signed=True,
+                              validation_workflow="ci.yml")
+        self.assertEqual(r.outcome, "proposed")
+        self.assertTrue(r.commit_verified)
+        self.assertEqual(r.dispatched_workflows, ["ci.yml"])
+        self.assertFalse(any(c.method == "PUT" for c in t.calls))
+
     def test_new_branch_is_not_compared(self):
         # no update branch yet: the proposal goes ahead from main
         t = FakeTransport()

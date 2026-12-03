@@ -328,7 +328,16 @@ def propose_update(repo: str, plan, expected_head: Optional[str] = None,
                             "no commit and no dispatch")
                 return r
             # Branch content is current but no managed PR is open: open it
-            # on the existing head without a new commit.
+            # on the existing head without a new commit. The head was not
+            # written by this run, so signed mode reads its signature back
+            # before admitting it.
+            if require_signed:
+                r.commit_verified = _commit_verified(t, repo, head)
+                if not r.commit_verified:
+                    r.outcome = "refused"
+                    r.reason = ("existing update branch head failed signature "
+                                "verification; no unsigned PR admitted")
+                    return r
             pr = _create_pr(t, repo, UPDATE_BRANCH, PR_TITLE,
                             pr_body or _default_body(plan, head), base)
             r.pr_number, r.pr_url = pr["number"], pr["html_url"]
