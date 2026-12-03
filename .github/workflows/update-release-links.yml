@@ -4,10 +4,13 @@ name: Update release links
 # inputs, proposes a normal reviewed PR on bot/release-updater, and dispatches
 # validate.yml at the generated branch. See docs/release-link-updater.md.
 # Discovery payload is a wake-up only — actual state is always re-read.
+# Runs daily; a release workflow can wake it sooner with the
+# terraphim-release-published repository_dispatch. A run whose only
+# difference is the verification date proposes nothing and dispatches no CI.
 
 on:
   schedule:
-    - cron: "17 */6 * * *"
+    - cron: "17 4 * * *"
   workflow_dispatch:
   repository_dispatch:
     types:
