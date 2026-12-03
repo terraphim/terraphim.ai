@@ -22,6 +22,8 @@ import urllib.request
 from dataclasses import dataclass, field
 from typing import Any, Callable, Optional
 
+from update_release import mask_verification_date
+
 GRAPHQL_URL = "https://api.github.com/graphql"
 API_BASE = "https://api.github.com"
 USER_AGENT = "terraphim-release-updater/1 (+https://terraphim.ai)"
@@ -51,7 +53,7 @@ class Request:
 class ProposalReceipt:
     receiptType: str = "proposal"
     repository: str = ""
-    outcome: str = "pending"  # proposed|reused|refused|failed
+    outcome: str = "pending"  # proposed|reused|current|unchanged|refused|failed
     reason: str = ""
     branch: str = UPDATE_BRANCH
     commit_sha: Optional[str] = None
@@ -182,6 +184,21 @@ def _file_sha_on_branch(t: Transport, repo: str, path: str,
         raise
 
 
+def _file_bytes_on_branch(t: Transport, repo: str, path: str,
+                          branch: str) -> Optional[bytes]:
+    """The file's bytes on `branch`, or None when it is absent or the API
+    does not inline its content (the caller then treats it as different)."""
+    try:
+        f = t(Request("GET", f"/repos/{repo}/contents/{path}?ref={branch}"))
+    except RuntimeError as e:
+        if "404" in str(e):
+            return None
+        raise
+    if f.get("encoding") != "base64" or not f.get("content"):
+        return None
+    return base64.b64decode(f["content"])
+
+
 def _commit_via_contents(t: Transport, repo: str, branch: str, path: str,
                          content: bytes, file_sha: str, message: str) -> str:
     """Signed single-file commit via the REST Contents API: commits created
@@ -295,6 +312,39 @@ def propose_update(repo: str, plan, expected_head: Optional[str] = None,
                          "head moved since the proposal snapshot. "
                          "A human must resolve.")
             return r
+        # The plan is derived from the default branch, so while an earlier
+        # proposal is unmerged every run re-proposes it. Drop files the
+        # update branch already carries, ignoring the verification date.
+        additions = [
+            (p, b) for p, b in additions
+            if not _branch_carries(t, repo, p, b)]
+        if not additions:
+            pr = _find_open_pr(t, repo, UPDATE_BRANCH, base)
+            if pr:
+                r.pr_number, r.pr_url = pr["number"], pr["html_url"]
+                r.outcome = "current"
+                r.reason = (f"{UPDATE_BRANCH} already carries the proposed "
+                            "content (ignoring the verification date); "
+                            "no commit and no dispatch")
+                return r
+            # Branch content is current but no managed PR is open: open it
+            # on the existing head without a new commit. The head was not
+            # written by this run, so signed mode reads its signature back
+            # before admitting it.
+            if require_signed:
+                r.commit_verified = _commit_verified(t, repo, head)
+                if not r.commit_verified:
+                    r.outcome = "refused"
+                    r.reason = ("existing update branch head failed signature "
+                                "verification; no unsigned PR admitted")
+                    return r
+            pr = _create_pr(t, repo, UPDATE_BRANCH, PR_TITLE,
+                            pr_body or _default_body(plan, head), base)
+            r.pr_number, r.pr_url = pr["number"], pr["html_url"]
+            r.commit_sha = head
+            _dispatch_validation(t, repo, validation_workflow, r)
+            r.outcome = "proposed"
+            return r
 
     message = f"chore(release): update release links ({plan.checked_at[:10]})"
     if len(additions) == 1:
@@ -340,15 +390,29 @@ def propose_update(repo: str, plan, expected_head: Optional[str] = None,
         pr = _create_pr(t, repo, UPDATE_BRANCH, PR_TITLE, body, base)
     r.pr_number, r.pr_url = pr["number"], pr["html_url"]
 
-    if validation_workflow:
-        try:
-            _dispatch(t, repo, validation_workflow, UPDATE_BRANCH)
-            r.dispatched_workflows.append(validation_workflow)
-        except RuntimeError as e:
-            r.dispatched_workflows.append(f"{validation_workflow}:FAILED:{e}")
+    _dispatch_validation(t, repo, validation_workflow, r)
 
     r.outcome = "reused" if reused else "proposed"
     return r
+
+
+def _branch_carries(t: Transport, repo: str, path: str,
+                    proposed: bytes) -> bool:
+    current = _file_bytes_on_branch(t, repo, path, UPDATE_BRANCH)
+    return current is not None and \
+        mask_verification_date(current) == mask_verification_date(proposed)
+
+
+def _dispatch_validation(t: Transport, repo: str,
+                         validation_workflow: Optional[str],
+                         r: ProposalReceipt) -> None:
+    if not validation_workflow:
+        return
+    try:
+        _dispatch(t, repo, validation_workflow, UPDATE_BRANCH)
+        r.dispatched_workflows.append(validation_workflow)
+    except RuntimeError as e:
+        r.dispatched_workflows.append(f"{validation_workflow}:FAILED:{e}")
 
 
 def _default_body(plan, commit_sha: str) -> str:
@@ -400,7 +464,8 @@ def _cli(argv=None) -> int:
     print(_json.dumps({k: body[k] for k in
                        ("outcome", "reason", "commit_sha", "commit_verified",
                         "pr_number", "pr_url")}))
-    return 0 if receipt.outcome in ("proposed", "reused", "unchanged") else 2
+    return 0 if receipt.outcome in (
+        "proposed", "reused", "current", "unchanged") else 2
 
 
 if __name__ == "__main__":

@@ -34,8 +34,19 @@
       }
     },
     "outcome": {
-      "enum": ["unchanged", "applied", "drift", "proposed", "reused",
-               "refused", "failed", "pending"]
+      "enum": ["unchanged", "applied", "drift", "pre-existing-drift",
+               "proposed", "reused", "current", "refused", "failed",
+               "pending"]
+    },
+    "introduced_drift": {
+      "type": "array",
+      "items": {"type": "string"},
+      "description": "discovery with --base-root: drifted paths this branch introduced or edited"
+    },
+    "pre_existing_drift": {
+      "type": "array",
+      "items": {"type": "string"},
+      "description": "discovery with --base-root: drifted paths the merge base already had and this branch left unchanged"
     },
     "reason": {"type": "string"},
     "repository": {"type": "string"},

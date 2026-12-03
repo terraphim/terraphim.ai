@@ -46,6 +46,17 @@ README_MARKER_START = "<!-- terraphim-downloads:start -->"
 README_MARKER_END = "<!-- terraphim-downloads:end -->"
 README_HEADING = "## Current downloads"
 
+# The verification date in the managed region. It records when the links
+# last changed; a run whose only difference is this date is not an update.
+VERIFIED_DATE_CLAUSE = re.compile(rb"Verified release links as of [^.\n]*\.")
+VERIFIED_DATE_PLACEHOLDER = b"Verified release links as of <date>."
+
+
+def mask_verification_date(data: bytes) -> bytes:
+    """Return data with every verification-date clause replaced by a fixed
+    placeholder, so two versions that differ only in that date compare equal."""
+    return VERIFIED_DATE_CLAUSE.sub(VERIFIED_DATE_PLACEHOLDER, data)
+
 MONTHS = (
     "January", "February", "March", "April", "May", "June", "July",
     "August", "September", "October", "November", "December",
@@ -762,6 +773,11 @@ def _readme_region(readme: bytes, snapshot: ReleaseSnapshot) -> bytes:
     rendered = render_downloads_region(snapshot, _existing_rows(inner_current))
     new_inner = rendered[rendered.index(README_MARKER_START) + len(README_MARKER_START):
                          rendered.index(README_MARKER_END)]
+    if mask_verification_date(new_inner.encode()) == \
+            mask_verification_date(inner_current.encode()):
+        # Only the verification date would change: keep the existing bytes,
+        # so a date-only run plans no write, no commit and no CI dispatch.
+        return readme
     return (text[:s] + new_inner + text[e:]).encode()
 
 
@@ -860,6 +876,36 @@ def apply_plan(plan: UpdatePlan, root: Path,
     }
 
 
+def classify_drift(plan: UpdatePlan, root: Path,
+                   base_plan: Optional[UpdatePlan],
+                   base_root: Path) -> tuple:
+    """Split the drifted files of `plan` into (introduced, pre_existing).
+
+    A drifted file is pre-existing only when the merge base drifts on it too
+    and this branch left it unchanged (ignoring the verification date). Any
+    branch that edits a drifting managed file is held to the current
+    releases, so a wrong value written by the branch still fails.
+    Both plans must come from the same snapshot.
+    """
+    base_drift = set() if base_plan is None else {
+        f.path for f in base_plan.files
+        if f.original_sha256 != f.proposed_sha256}
+    introduced, pre_existing = [], []
+    for f in plan.files:
+        if f.original_sha256 == f.proposed_sha256:
+            continue
+        head_bytes = _read(Path(root), f.path)
+        base_bytes = _read(Path(base_root), f.path)
+        if f.path in base_drift and head_bytes is not None and \
+                base_bytes is not None and \
+                mask_verification_date(head_bytes) == \
+                mask_verification_date(base_bytes):
+            pre_existing.append(f.path)
+        else:
+            introduced.append(f.path)
+    return introduced, pre_existing
+
+
 # ---------------------------------------------------------------------------
 # CLI
 
@@ -877,6 +923,21 @@ def _cmd(args: argparse.Namespace) -> int:
         root = Path(args.root or ".").resolve()
         plan = plan_updates(root, target, snap)
 
+        introduced = [f.path for f in plan.files
+                      if f.original_sha256 != f.proposed_sha256]
+        pre_existing: list = []
+        if args.base_root:
+            base_root = Path(args.base_root).resolve()
+            try:
+                base_plan = plan_updates(base_root, target, snap)
+            except RejectedInput as e:
+                # Fall back to the strict comparison: every drifted file counts.
+                print(f"merge base rejected ({e}); "
+                      "treating all drift as introduced", file=sys.stderr)
+                base_plan = None
+            introduced, pre_existing = classify_drift(
+                plan, root, base_plan, base_root)
+
         receipt = {
             "receiptType": "discovery",
             "target": target.value,
@@ -888,18 +949,24 @@ def _cmd(args: argparse.Namespace) -> int:
                        "proposed_sha256": f.proposed_sha256,
                        "changed": f.original_sha256 != f.proposed_sha256}
                       for f in plan.files],
-            "outcome": "drift" if plan.changed else "unchanged",
+            "outcome": "drift" if introduced else
+                       ("pre-existing-drift" if pre_existing else "unchanged"),
         }
+        if args.base_root:
+            receipt["introduced_drift"] = introduced
+            receipt["pre_existing_drift"] = pre_existing
         if args.receipt:
             Path(args.receipt).write_text(json.dumps(receipt, indent=2) + "\n")
 
         if args.check:
-            for f in plan.files:
-                if f.original_sha256 != f.proposed_sha256:
-                    print(f"drift: {f.path}")
-            if plan.changed:
+            for path in introduced:
+                print(f"drift: {path}")
+            for path in pre_existing:
+                print(f"pre-existing drift (also on the merge base, "
+                      f"unchanged by this branch): {path}")
+            if introduced:
                 return EXIT_DRIFT
-            print("no drift")
+            print("no drift introduced" if pre_existing else "no drift")
             return EXIT_OK
 
         out = apply_plan(plan, root)
@@ -936,7 +1003,14 @@ def main(argv=None) -> int:
     ap.add_argument("--root", help="repository checkout root (default: cwd)")
     ap.add_argument("--timeout", type=int, default=DISCOVERY_BUDGET_S,
                     help="total discovery budget seconds")
-    return _cmd(ap.parse_args(argv))
+    ap.add_argument("--base-root",
+                    help="with --check: checkout of the merge base; drift that "
+                         "the merge base already has, in a file this branch "
+                         "left unchanged, is reported but does not fail")
+    args = ap.parse_args(argv)
+    if args.base_root and not args.check:
+        ap.error("--base-root requires --check")
+    return _cmd(args)
 
 
 if __name__ == "__main__":
