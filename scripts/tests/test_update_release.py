@@ -411,6 +411,157 @@ class CliTests(unittest.TestCase):
         self.assertIn(body2["outcome"], ("applied", "unchanged"))
 
 
+def later_snapshot(test: unittest.TestCase, checked_at: str) -> Path:
+    """complete.json re-dated: same admitted releases, later check time."""
+    body = json.loads((FIX / "snapshot" / "complete.json").read_text())
+    body["checked_at"] = checked_at
+    fd = tempfile.NamedTemporaryFile("w", suffix=".json", delete=False)
+    with fd:
+        json.dump(body, fd)
+    test.addCleanup(Path(fd.name).unlink)
+    return Path(fd.name)
+
+
+class VerificationDateTests(unittest.TestCase):
+    """A run whose only difference is the "as of" date is not an update."""
+
+    def setUp(self):
+        self.tmp = tempfile.TemporaryDirectory()
+        self.addCleanup(self.tmp.cleanup)
+        self.root = tree("terraphim.ai", Path(self.tmp.name))
+        # first run inserts the markers, dated 18 October 2026
+        u.apply_plan(u.plan_updates(self.root, u.TargetRepository.WEBSITE,
+                                    snapshot("complete.json")), self.root)
+        self.later = u.load_snapshot(
+            later_snapshot(self, "2026-12-02T11:06:22Z"))
+
+    def readme(self):
+        return (self.root / "README.md").read_text()
+
+    def test_date_only_run_plans_no_change(self):
+        before = (self.root / "README.md").read_bytes()
+        self.assertIn("as of 18 October 2026.", before.decode())
+        plan = u.plan_updates(self.root, u.TargetRepository.WEBSITE, self.later)
+        self.assertFalse(plan.changed)
+        readme = next(f for f in plan.files if f.path == "README.md")
+        self.assertEqual(readme.proposed_bytes, before)
+
+    def test_link_change_rewrites_region_with_new_date(self):
+        p = self.root / "README.md"
+        p.write_text(p.read_text().replace("[v0.2.7]", "[v0.2.5]"))
+        plan = u.plan_updates(self.root, u.TargetRepository.WEBSITE, self.later)
+        self.assertTrue(plan.changed)
+        u.apply_plan(plan, self.root)
+        self.assertIn("[v0.2.7]", self.readme())
+        self.assertIn("as of 2 December 2026.", self.readme())
+        self.assertNotIn("18 October 2026", self.readme())
+
+    def test_cli_check_clean_on_date_only_difference(self):
+        code = u.main(["--snapshot",
+                       str(later_snapshot(self, "2026-12-02T11:06:22Z")),
+                       "--root", str(self.root), "--target", "website",
+                       "--check"])
+        self.assertEqual(code, u.EXIT_OK)
+
+    def test_other_repo_targets_date_only_no_change(self):
+        for name, target in (("terraphim-ai", u.TargetRepository.TERRAPHIM_AI),
+                             ("terraphim-clients",
+                              u.TargetRepository.TERRAPHIM_CLIENTS)):
+            root = tree(name, Path(self.tmp.name))
+            u.apply_plan(u.plan_updates(root, target,
+                                        snapshot("complete.json")), root)
+            self.assertFalse(u.plan_updates(root, target, self.later).changed)
+
+    def test_mask_only_hides_the_date(self):
+        a = b"Verified release links as of 2 December 2026. Core | [v0.2.7] |"
+        b = a.replace(b"2 December", b"3 December")
+        c = a.replace(b"v0.2.7", b"v0.2.8")
+        self.assertEqual(u.mask_verification_date(a),
+                         u.mask_verification_date(b))
+        self.assertNotEqual(u.mask_verification_date(a),
+                            u.mask_verification_date(c))
+
+
+class MergeBaseCheckTests(unittest.TestCase):
+    """--check --base-root: fail only on drift the branch introduced."""
+
+    def setUp(self):
+        self.tmp = tempfile.TemporaryDirectory()
+        self.addCleanup(self.tmp.cleanup)
+        tmp = Path(self.tmp.name)
+        self.snap_path = str(FIX / "snapshot" / "complete.json")
+        (tmp / "base").mkdir()
+        (tmp / "head").mkdir()
+        self.base = tree("terraphim.ai", tmp / "base")
+        u.apply_plan(u.plan_updates(self.base, u.TargetRepository.WEBSITE,
+                                    snapshot("complete.json")), self.base)
+        self.receipt = tmp / "receipt.json"
+
+    def make_head(self):
+        head = Path(self.tmp.name) / "head" / "terraphim.ai"
+        shutil.copytree(self.base, head)
+        return head
+
+    def stale(self, root, rel, old, new):
+        p = root / rel
+        text = p.read_text()
+        self.assertIn(old, text)
+        p.write_text(text.replace(old, new))
+
+    def check(self, head):
+        return u.main(["--snapshot", self.snap_path, "--root", str(head),
+                       "--target", "website", "--check",
+                       "--base-root", str(self.base),
+                       "--receipt", str(self.receipt)])
+
+    def receipt_body(self):
+        return json.loads(self.receipt.read_text())
+
+    def test_clean_branch_on_clean_base_passes(self):
+        self.assertEqual(self.check(self.make_head()), u.EXIT_OK)
+        self.assertEqual(self.receipt_body()["outcome"], "unchanged")
+
+    def test_drift_already_on_merge_base_does_not_fail_branch(self):
+        # a release landed after the branch point: base and branch both lag
+        self.stale(self.base, "README.md", "[v0.2.7]", "[v0.2.5]")
+        head = self.make_head()
+        self.assertEqual(self.check(head), u.EXIT_OK)
+        body = self.receipt_body()
+        self.assertEqual(body["outcome"], "pre-existing-drift")
+        self.assertEqual(body["pre_existing_drift"], ["README.md"])
+        self.assertEqual(body["introduced_drift"], [])
+
+    def test_branch_date_bump_on_lagging_file_still_pre_existing(self):
+        self.stale(self.base, "README.md", "[v0.2.7]", "[v0.2.5]")
+        head = self.make_head()
+        self.stale(head, "README.md", "18 October 2026", "1 December 2026")
+        self.assertEqual(self.check(head), u.EXIT_OK)
+
+    def test_branch_introducing_drift_fails(self):
+        head = self.make_head()
+        self.stale(head, "config.toml", 'release_version = "1.21.22"',
+                   'release_version = "1.21.20"')
+        self.assertEqual(self.check(head), u.EXIT_DRIFT)
+        self.assertEqual(self.receipt_body()["introduced_drift"],
+                         ["config.toml"])
+
+    def test_branch_editing_a_lagging_file_is_held_to_current_releases(self):
+        # base already lags; the branch writes another wrong value in the
+        # same managed file: that is the branch's drift, not main's
+        self.stale(self.base, "README.md", "[v0.2.7]", "[v0.2.5]")
+        head = self.make_head()
+        self.stale(head, "README.md", "[v0.2.5]", "[v0.2.6]")
+        self.assertEqual(self.check(head), u.EXIT_DRIFT)
+        self.assertEqual(self.receipt_body()["introduced_drift"],
+                         ["README.md"])
+
+    def test_base_root_requires_check(self):
+        with self.assertRaises(SystemExit) as cm:
+            u.main(["--snapshot", self.snap_path, "--root", str(self.base),
+                    "--base-root", str(self.base)])
+        self.assertEqual(cm.exception.code, 2)
+
+
 class VersionTests(unittest.TestCase):
     def test_ordering(self):
         a = u.Version.parse("1.21.22")
