@@ -1,0 +1,55 @@
+WEBVTT
+
+00:00:00.450 --> 00:00:03.630
+Here’s a plain Markdown task: generate documentation.
+
+00:00:03.630 --> 00:00:07.767
+Open its planning menu, choose Today, and it appears
+in the Today view.
+
+00:00:08.347 --> 00:00:09.787
+Choose Hand off to agent.
+
+00:00:09.787 --> 00:00:12.475
+Select the source files and pick Claude or Codex.
+
+00:00:12.475 --> 00:00:15.857
+The first run links this task to an issue on the
+tracker.
+
+00:00:16.437 --> 00:00:19.005
+There’s a keyboard shortcut to the same setup.
+
+00:00:19.005 --> 00:00:22.090
+Open the command palette, type “write docs”, and
+press Return.
+
+00:00:22.670 --> 00:00:25.298
+The aliases live in the Markdown definition.
+
+00:00:25.298 --> 00:00:28.070
+“Document this project” opens the same command.
+
+00:00:28.070 --> 00:00:30.542
+You can change those phrases in Settings.
+
+00:00:31.122 --> 00:00:33.930
+Here’s the draft from our sample Beacon project.
+
+00:00:33.930 --> 00:00:36.762
+We started with Claude, then retried with Codex.
+
+00:00:36.762 --> 00:00:40.274
+Both attempts point to issue forty-five on the same
+tracker.
+
+00:00:40.854 --> 00:00:42.786
+Save the draft as a new note.
+
+00:00:42.786 --> 00:00:44.814
+Later, open the task from Inbox.
+
+00:00:44.814 --> 00:00:49.387
+The saved result is linked to that same issue, and
+the source file is untouched.
+

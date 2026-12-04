@@ -1,0 +1,54 @@
+WEBVTT
+
+00:00:00.450 --> 00:00:04.482
+This sample issue asks for a function that adds only
+positive readings.
+
+00:00:04.482 --> 00:00:08.258
+In Desktop, open the command palette and type “Gitea
+to PR”.
+
+00:00:08.838 --> 00:00:12.522
+Choose the local checkout, paste the issue link, and
+enter the base branch.
+
+00:00:12.522 --> 00:00:14.286
+Here we’re using Codex.
+
+00:00:14.286 --> 00:00:16.091
+Run workflow starts the handoff.
+
+00:00:16.671 --> 00:00:18.195
+The agent claimed the issue,
+
+00:00:18.195 --> 00:00:22.419
+added the function and tested it with mixed signs and
+non-positive values.
+
+00:00:22.419 --> 00:00:23.754
+All three tests passed.
+
+00:00:24.334 --> 00:00:26.950
+The run opened pull request two for issue one.
+
+00:00:26.950 --> 00:00:29.561
+The result appears in the panel where we started.
+
+00:00:30.141 --> 00:00:32.421
+A second run reused pull request two.
+
+00:00:32.421 --> 00:00:36.989
+The head commit stayed the same, and the agent
+released its claim and reservation.
+
+00:00:37.569 --> 00:00:40.557
+To request another review, type “structured PR
+review”.
+
+00:00:40.557 --> 00:00:44.193
+Give it the local checkout and the pull request URL.
+
+00:00:44.193 --> 00:00:47.275
+The independent reviewer returns its findings in
+Desktop.
+
