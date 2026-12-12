@@ -22,7 +22,7 @@ The narration uses the Vera synthetic voice, derived from VCTK speaker p229 and 
 
 ## Install on Omarchy
 
-Download `terraphim-ai-desktop-0.5.0-1-x86_64.pkg.tar.zst` and `SHA256SUMS` from the Desktop download page. In your downloads directory, run the following commands. The first checks the files you downloaded against the release manifest. [Desktop downloads](https://terraphim-skills.md/software/terraphim-desktop/)
+Download the Omarchy package and `SHA256SUMS` from the Desktop download page. The film used v0.5.0; the download page carries the current release, so substitute your downloaded filenames in the commands below. The first checks the files you downloaded against the release manifest. [Desktop downloads](https://terraphim-skills.md/software/terraphim-desktop/)
 
 ```sh
 sha256sum --check --ignore-missing SHA256SUMS
@@ -33,7 +33,7 @@ Press **Super+Space** and search for **Terraphim AI Desktop** in the Omarchy lau
 
 ## Install on macOS
 
-Download `terraphim-ai-desktop-v0.5.0-macos-arm64.zip` from the same release. On an Apple silicon Mac, double-click the ZIP in Finder, move **Terraphim AI Desktop** into **Applications**, then open it. Use **⌘K** to bring up the editor commands.
+Download the macOS Apple silicon ZIP from the same page. On an Apple silicon Mac, double-click the ZIP in Finder, move **Terraphim AI Desktop** into **Applications**, then open it. Use **⌘K** to bring up the editor commands.
 
 For the knowledge-graph walkthrough, Desktop needs the separate `terraphim-gpui-editor` helper on its launch path. Follow the helper’s README to make it available on the desktop session’s path. [Knowledge-graph helper source and setup](https://github.com/terraphim/terraphim-gpui-editor) · [Desktop downloads](https://terraphim-skills.md/software/terraphim-desktop/)
 

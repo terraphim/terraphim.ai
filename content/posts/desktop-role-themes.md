@@ -33,6 +33,6 @@ On Omarchy, press **Ctrl+K**, choose **Set theme for current role…** and pick 
 
 If your project already defines a theme for a role, **Use role setting** restores that choice on your device.
 
-The Apple silicon macOS app and x86-64 Omarchy package are available from the Desktop download page. [Get Terraphim Desktop](https://terraphim-skills.md/software/terraphim-desktop/)
+The current Desktop release, with the Apple silicon macOS app and x86-64 Omarchy package, is available from the download page. [Get Terraphim Desktop](https://terraphim-skills.md/software/terraphim-desktop/)
 
 Narrated with the synthetic Vera voice from Kyutai Pocket TTS using KevinAHM’s ONNX export. The reference recording is VCTK speaker p229, enhanced by ai-coustics. The model and original reference recording are licensed under CC BY 4.0. [Pocket TTS](https://huggingface.co/kyutai/pocket-tts) · [ONNX export](https://huggingface.co/KevinAHM/pocket-tts-onnx) · [Vera reference](https://huggingface.co/kyutai/tts-voices/tree/323332d33f997de8394f24a193e1a76df720e01a/vctk) · [VCTK](https://datashare.ed.ac.uk/handle/10283/3443) · [Licence](https://creativecommons.org/licenses/by/4.0/)

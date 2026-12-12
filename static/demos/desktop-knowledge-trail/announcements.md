@@ -14,4 +14,4 @@ Who can call the rollback? Follow one checklist row to the source in Terraphim A
 
 ## For teams installing the release
 
-Desktop 0.2.0 build 3 is available for Apple silicon Macs and Linux x86-64 GTK. Download your platform archive from the [Desktop download page](https://terraphim-skills.md/software/terraphim-desktop/) and check it against SHA256SUMS. For Markdown project commands, use the matching helper and configure your model service. Try the handover example first, then add a command to a trusted project’s .terraphim/commands folder.
+Desktop 0.2.0 build 3 is available for Apple silicon Macs and Linux x86-64 GTK. Download the current release for your platform from the [Desktop download page](https://terraphim-skills.md/software/terraphim-desktop/) and check it against SHA256SUMS. For Markdown project commands, use the matching helper and configure your model service. Try the handover example first, then add a command to a trusted project’s .terraphim/commands folder.

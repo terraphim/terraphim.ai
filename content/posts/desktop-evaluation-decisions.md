@@ -45,4 +45,4 @@ Nine checks passed on the original receipts. Two negative controls show what the
 | 1:18 · One-time approval | Inspect the destination, choose **Approve once in Gitea** and submit the prepared command in the source conversation. | One approval. The agent posts one result on the disposable issue. |
 | 1:39 · Stale revision | Compare the two revisions and choose **Request fresh review**. | A follow-up comment. The request stays pending. |
 
-The Apple silicon macOS ZIP, x86-64 Omarchy package and SHA-256 checksums are available from the Desktop download page. [Get Terraphim Desktop](https://terraphim-skills.md/software/terraphim-desktop/)
+The current Desktop release, with the Apple silicon macOS ZIP, x86-64 Omarchy package and SHA-256 checksums, is available from the download page. [Get Terraphim Desktop](https://terraphim-skills.md/software/terraphim-desktop/)

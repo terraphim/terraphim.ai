@@ -64,4 +64,4 @@ To see how three roles interpret the same release decision, try the [Engineer, A
 
 ## Get Desktop 0.6.0
 
-We verified role creation, switching with an unsaved draft, and restoring the selected role after relaunch in the packaged macOS and Omarchy apps. The notarised Apple silicon app, the x86-64 Omarchy package and their checksums are available from the Desktop download page. [Download Terraphim Desktop](https://terraphim-skills.md/software/terraphim-desktop/)
+We verified role creation, switching with an unsaved draft, and restoring the selected role after relaunch in the packaged macOS and Omarchy apps. The current Desktop release, with the notarised Apple silicon app, the x86-64 Omarchy package and their checksums, is available from the download page. [Download Terraphim Desktop](https://terraphim-skills.md/software/terraphim-desktop/)
