@@ -22,7 +22,7 @@ The narration uses the Vera synthetic voice, derived from VCTK speaker p229 and 
 
 ## Install on Omarchy
 
-From the member release, download `terraphim-ai-desktop-0.5.0-1-x86_64.pkg.tar.zst` and `SHA256SUMS`. In your downloads directory, run the following commands. The first checks the files you downloaded against the release manifest. [Desktop 0.5.0 downloads](https://git.terraphim.cloud/terraphim/terraphim-ai-desktop-nsh/releases/tag/v0.5.0)
+Download `terraphim-ai-desktop-0.5.0-1-x86_64.pkg.tar.zst` and `SHA256SUMS` from the Desktop download page. In your downloads directory, run the following commands. The first checks the files you downloaded against the release manifest. [Desktop downloads](https://terraphim-skills.md/software/terraphim-desktop/)
 
 ```sh
 sha256sum --check --ignore-missing SHA256SUMS
@@ -35,7 +35,7 @@ Press **Super+Space** and search for **Terraphim AI Desktop** in the Omarchy lau
 
 Download `terraphim-ai-desktop-v0.5.0-macos-arm64.zip` from the same release. On an Apple silicon Mac, double-click the ZIP in Finder, move **Terraphim AI Desktop** into **Applications**, then open it. Use **⌘K** to bring up the editor commands.
 
-For the knowledge-graph walkthrough, Desktop needs the separate `terraphim-gpui-editor` helper on its launch path. Members can follow the Finder environment setup in the release README. On Linux, make the helper available on the desktop session’s path. [Knowledge-graph helper source](https://git.terraphim.cloud/terraphim/terraphim-gpui-editor/src/commit/3d8b20abddaa4d109bc2e2692fd2946c95a73ff7) · [Helper setup for the released version](https://git.terraphim.cloud/terraphim/terraphim-ai-desktop-nsh/src/tag/v0.5.0/README.md)
+For the knowledge-graph walkthrough, Desktop needs the separate `terraphim-gpui-editor` helper on its launch path. Follow the helper’s README to make it available on the desktop session’s path. [Knowledge-graph helper source and setup](https://github.com/terraphim/terraphim-gpui-editor) · [Desktop downloads](https://terraphim-skills.md/software/terraphim-desktop/)
 
 ## Open the handover
 

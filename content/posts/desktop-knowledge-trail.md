@@ -48,4 +48,4 @@ Open the command palette with **⌘K** on macOS or **Ctrl+K** on Linux, then sel
 
 The JSON is ordinary text. A downstream tool can parse it and validate its fields. Updating the role graph is a separate, explicit edit. Project commands use the model service you configure, so choose a trusted project and provider before running one.
 
-The walkthrough is public. The macOS Apple silicon and Linux x86-64 GTK packages, matching command helpers and checksums are available to members of the private Desktop repository. [Open the v0.2.0 release](https://git.terraphim.cloud/terraphim/terraphim-ai-desktop-nsh/releases/tag/v0.2.0)
+The walkthrough is public. The macOS Apple silicon and Linux x86-64 GTK packages, matching command helpers and checksums are available from the Desktop download page. [Get Terraphim Desktop](https://terraphim-skills.md/software/terraphim-desktop/)

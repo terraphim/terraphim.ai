@@ -31,7 +31,7 @@ The film uses the Vera synthetic voice from Kyutai Pocket TTS, based on VCTK spe
 
 ## Compare autocomplete and role search
 
-Desktop uses the `terraphim-gpui-editor` helper to read the roles’ Markdown files. If this is your first knowledge graph, install the helper and make it available to the desktop session before trying the comparison. [Helper setup for v0.6.0](https://git.terraphim.cloud/terraphim/terraphim-ai-desktop-nsh/src/tag/v0.6.0/README.md)
+Desktop uses the `terraphim-gpui-editor` helper to read the roles’ Markdown files. If this is your first knowledge graph, install the helper and make it available to the desktop session before trying the comparison. [Helper source and setup](https://github.com/terraphim/terraphim-gpui-editor)
 
 A new personal role starts empty. To reproduce the film, switch to **Engineering**, choose **Copy role folder** from the palette and save the following as `rollback-lead.md` in that folder.
 
@@ -64,4 +64,4 @@ To see how three roles interpret the same release decision, try the [Engineer, A
 
 ## Get Desktop 0.6.0
 
-We verified role creation, switching with an unsaved draft, and restoring the selected role after relaunch in the packaged macOS and Omarchy apps. Members can sign in for the notarised Apple silicon app, the x86-64 Omarchy package and their checksums. [Download Desktop 0.6.0 for members](https://git.terraphim.cloud/terraphim/terraphim-ai-desktop-nsh/releases/tag/v0.6.0)
+We verified role creation, switching with an unsaved draft, and restoring the selected role after relaunch in the packaged macOS and Omarchy apps. The notarised Apple silicon app, the x86-64 Omarchy package and their checksums are available from the Desktop download page. [Download Terraphim Desktop](https://terraphim-skills.md/software/terraphim-desktop/)
