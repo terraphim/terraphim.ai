@@ -1,12 +1,12 @@
 # Can we release the new search?
 
-A hands-on workbook for Terraphim AI Desktop 0.16.0 · macOS and Omarchy
+A hands-on workbook for Terraphim AI Desktop 0.16.1 · macOS and Omarchy
 
 **Watch alongside the exercise.** Open Onboarding.mp4 in the kit or [watch the guided exercise online](https://terraphim.ai/posts/desktop-onboarding/). The film follows the checklist, the evidence search and the final decision. Use the video chapters to pause and try each step. The transcript includes chapter times.
 
 You own Friday’s release. A colleague says Search is ready. Your job is to check the evidence, decide whether to ship and leave the next person a useful note. The people and results in this exercise are fictional.
 
-**Start here.** Start Desktop with the terraphim-gpui-editor helper available. Put a copy of this file in a writable folder. Open it with **⌘O** on macOS or **Ctrl+O** on Omarchy. In the instructions below, **Mod** means ⌘ or Ctrl respectively. **Mod+K** opens the command palette. **Esc** dismisses it. You can also use **More tools**.
+**Start here.** Desktop v0.16.1 includes the editor. If you use v0.16.0, install terraphim-gpui-editor separately before you start. Put a copy of this file in a writable folder. Open it with **⌘O** on macOS or **Ctrl+O** on Omarchy. In the instructions below, **Mod** means ⌘ or Ctrl respectively. **Mod+K** opens the command palette. **Esc** dismisses it. You can also use **More tools**.
 
 For a five-minute first run, do **First edit**, **Find the evidence** and **Your handover**. The other sections are practice routes you can return to later. Each tells you when you need a helper, an account or a server. Keep the original file so you can repeat an exercise.
 
@@ -25,7 +25,7 @@ On a blank line type a slash and choose a heading, list or quote. Undo the chang
 
 ## Find the evidence
 
-From the document press **Mod+Shift+F**. In **Page**, search for the code made by joining **LIME** and **42** with a hyphen. There are two sample records. Use the arrow keys and **Enter** to open each passage. Which result changes your decision?
+From the document press **Mod+Shift+F**. In **Page**, search for the code made by joining **LIME** and **42** with a hyphen. There are two sample records. Use the arrow keys and **Enter** to open each passage. Choose **Return to page** after each result. Click in the document before typing again. Which result changes your decision?
 
 **LIME-42 · Mac report.** Alex opened Search, selected a result and returned to the same paragraph. The keyboard check passed.
 
@@ -75,7 +75,7 @@ Choose **Plan → Today** for Jo’s check, **This week** for the handover and *
 
 Use a disposable project for practice. In **Task settings**, choose one provider. Complete sign-in outside Desktop and make sure the helper is available when the app starts from Finder or the Linux launcher.
 
-- **Gitea** — Configure GITEA_URL and the signed-in gitea-robot or gtr CLI. Enter owner/repository.
+- **Gitea** — Configure `GITEA_URL` and the signed-in gitea-robot or gtr CLI. Enter owner/repository.
 - **GitHub** — Use an authenticated gh CLI or the official GitHub MCP server. Enter owner/repository.
 - **Linear** — Use lc from linearctl or the official Linear MCP server. Enter the workspace slug, team key and optionally the project UUID for new issues.
 
