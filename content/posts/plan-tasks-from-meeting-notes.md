@@ -13,7 +13,7 @@ Suppose you have ten minutes between meetings and a short list of calls to make.
 
 ## Start with two Markdown files
 
-For this walkthrough, install Desktop and its separate `terraphim-gpui-editor` helper. Put the helper on the desktop session’s `PATH` so the app can open and save Markdown. On macOS, the release README includes the setup for launching from Finder. [Desktop 0.7.0 helper setup for members](https://git.terraphim.cloud/terraphim/terraphim-ai-desktop-nsh/src/tag/v0.7.0/README.md)
+For this walkthrough, install Desktop and its separate `terraphim-gpui-editor` helper. Put the helper on the desktop session’s `PATH` so the app can open and save Markdown. [Desktop downloads](https://terraphim-skills.md/software/terraphim-desktop/) · [Helper source and setup](https://github.com/terraphim/terraphim-gpui-editor)
 
 Create a folder called `Release notes` inside your home directory. Save this as `Meeting.md` in that folder.
 
