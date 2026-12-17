@@ -28,6 +28,6 @@ The shared Markdown page stores the filters. Desktop keeps your timing choices o
 
 ## Get Desktop 0.7.0
 
-The Apple silicon macOS app and the x86-64 Omarchy package are available to Desktop members. Sign in to the release page for the packages and checksums. [Open the members’ release](https://git.terraphim.cloud/terraphim/terraphim-ai-desktop-nsh/releases/tag/v0.7.0)
+The current Desktop release, with the Apple silicon macOS app, the x86-64 Omarchy package and checksums, is available from the download page. [Download Terraphim Desktop](https://terraphim-skills.md/software/terraphim-desktop/)
 
 The film was recorded in the native macOS editor. Vera’s synthetic narration uses Kyutai Pocket TTS and VCTK speaker p229, enhanced by ai-coustics. [Voice credits](https://huggingface.co/kyutai/tts-voices) · [CC BY 4.0 licence](https://creativecommons.org/licenses/by/4.0/)

@@ -14,9 +14,9 @@ A member edits a Markdown note, opens the file chooser, then presses Escape. The
 
 Each film starts from the notarised macOS build of Desktop v0.10.0 and a fresh profile. Open an ordinary Markdown note, choose **Switch role** from the command palette and the Engineer, Architect and Operator are already there. All three read the same words, **check the release**. Their knowledge graphs send you to three different actions. The chooser incident in the worksheets is fictional.
 
-[Download the films and workshops (ZIP)](/demos/role-workshops/terraphim-role-workshops.zip?v=0.10.0) · [Read the transcripts](/demos/role-workshops/transcripts.md?v=0.10.0) · [Desktop v0.10.0 member release](https://git.terraphim.cloud/terraphim/terraphim-ai-desktop-nsh/releases/tag/v0.10.0)
+[Download the films and workshops (ZIP)](/demos/role-workshops/terraphim-role-workshops.zip?v=0.10.0) · [Read the transcripts](/demos/role-workshops/transcripts.md?v=0.10.0) · [Get Terraphim Desktop](https://terraphim-skills.md/software/terraphim-desktop/)
 
-Running the workshops in Desktop v0.10.0 requires the separate `terraphim-gpui-editor` document helper on the app’s launch PATH. The task-helper download does not include it. [Get Desktop for Apple silicon macOS or Omarchy x86-64](https://terraphim-skills.md/software/terraphim-desktop/) · [Member setup instructions for v0.10.0](https://git.terraphim.cloud/terraphim/terraphim-ai-desktop-nsh/src/tag/v0.10.0/README.md)
+Running the workshops in Desktop v0.10.0 requires the separate `terraphim-gpui-editor` document helper on the app’s launch PATH. The task-helper download does not include it. [Get Desktop for Apple silicon macOS or Omarchy x86-64](https://terraphim-skills.md/software/terraphim-desktop/) · [Helper source and setup](https://github.com/terraphim/terraphim-gpui-editor)
 
 ## Engineer · Verify the behaviour
 
@@ -56,7 +56,7 @@ A passing test answers one readiness question. The Operator also needs the inten
 
 ## Run the workshops
 
-**Try the bundled roles first.** Sign in to the [Desktop v0.10.0 member release](https://git.terraphim.cloud/terraphim/terraphim-ai-desktop-nsh/releases/tag/v0.10.0) for the Apple silicon macOS app or the x86-64 Omarchy package. Keep the Markdown helper (`terraphim-gpui-editor`) on Desktop’s launch PATH. Save the [sample note](/demos/role-workshops/fresh-install.md?v=0.10.0) in an ordinary folder outside a Git checkout, or write **check the release** in a Markdown file of your own.
+**Try the bundled roles first.** Download the Apple silicon macOS app or the x86-64 Omarchy package from the [Desktop download page](https://terraphim-skills.md/software/terraphim-desktop/). Keep the Markdown helper (`terraphim-gpui-editor`) on Desktop’s launch PATH. Save the [sample note](/demos/role-workshops/fresh-install.md?v=0.10.0) in an ordinary folder outside a Git checkout, or write **check the release** in a Markdown file of your own.
 
 1. Open the file with **⌘O** on macOS or **Ctrl+O** on Omarchy.
 2. Press **⌘K** or **Ctrl+K**, choose **Switch role**, then select **Terraphim Engineer**.
