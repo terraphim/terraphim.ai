@@ -17,6 +17,7 @@ WIDTHS = (320, 390, 768, 899, 900, 1024, 1200, 1279, 1280, 1366, 1440,
 PAGES = ("/", "/how-tos/synonym-search/", "/how-tos/command-rewriting-howto/")
 DESTINATIONS = (
     ("Home", "/"), ("Editor", "/editor/"),
+    ("Marketplace", "https://terraphim-skills.md/"),
     ("Capabilities", "/capabilities"), ("How-tos", "/how-tos"),
     ("Docs", "https://docs.terraphim.ai/"), ("Rust", "https://terraphim.rs/"),
     ("Releases", "/releases"), ("Install", "/docs/installation"),
@@ -139,7 +140,7 @@ def interactions(page, url):
             assert page.locator(".nav-burger").get_attribute("aria-expanded") == "true"
             menu = page.locator(".nav-mobile-menu")
             menu.wait_for(state="visible")
-            assert menu.locator("a").count() == 10
+            assert menu.locator("a").count() == len(DESTINATIONS)
             tab_to(page, '.nav-mobile-menu a[href$="/docs/donate"]')
             last = menu.locator("a").last
             visible = last.evaluate("""el => {
