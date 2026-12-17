@@ -69,4 +69,4 @@ Type **linear to pr**, select the local GitHub checkout, then enter the Linear i
 
 ## Get Desktop v0.13.0
 
-The Apple silicon macOS app, x86-64 Omarchy package and checksums are available to Desktop members. Sign in to download the build for your machine. [Open the members’ v0.13.0 release](https://git.terraphim.cloud/terraphim/terraphim-ai-desktop-nsh/releases/tag/v0.13.0) · [Get Terraphim Desktop](https://terraphim-skills.md/software/terraphim-desktop/)
+The current Desktop release, with the Apple silicon macOS app, x86-64 Omarchy package and checksums, is available from the download page. [Get Terraphim Desktop](https://terraphim-skills.md/software/terraphim-desktop/)
