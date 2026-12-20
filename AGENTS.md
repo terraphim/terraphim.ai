@@ -41,6 +41,7 @@ A [Zola](https://www.getzola.org/) static site for https://terraphim.ai. No root
 ## Editing constraints
 - The WarpDrive theme uses an OKLCH colour system. Accent colour is amber (`oklch(0.72 0.16 70)`). CSS variable names still say `--warp-blue` but values are amber.
 - Platform detection JS reads `data-version` from the install section and constructs GitHub asset URLs — keep `release_version` in sync with actual GitHub releases.
+- `themes/WarpDrive/static/js/assemble.js` is GENERATED (bun `--minify`, ≤3 KB gzip budget). Edit `scripts/assemble/assemble.src.js` and rebuild with `./scripts/assemble/build-js.sh`.
 
 ## Graph-embeddings explainer (`/docs/graph-embeddings-interactive/`)
 - The Terraphim side runs the **real `terraphim_rolegraph` crate compiled to WASM** — `static/explainers/graph-embeddings/wasm/` (wasm-pack `web` target). `engine.js` is only a JSON adapter; never reimplement algorithm logic in JS.

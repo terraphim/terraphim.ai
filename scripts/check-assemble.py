@@ -344,7 +344,27 @@ def run(args):
               DEFAULT_LEAD in (lead_of(page) or ""))
         ctx.close()
 
-        # ---- 6c. WASM slower than its load budget: pure default page ----
+        # ---- 6c. scrollTop-write scroll also suppresses the swap ----
+        # A programmatic scroll via the scrollTop setter (no scrollTo call)
+        # is caught by the setter wrap / position-delta backstop.
+        ctx = browser.new_context()
+        page = ctx.new_page()
+        page.route("**/assemble/wasm/terraphim_assemble_wasm.js", slow_wasm)
+        ctx.add_init_script("""
+          window.addEventListener('load', () => {
+            const el = document.getElementById('assembleStage');
+            if (el) document.scrollingElement.scrollTop = el.offsetTop + 20;
+          });""")
+        page.goto(base + "/?for=rust", wait_until="load")
+        page.wait_for_timeout(3000)
+        d = page.evaluate("() => window.__terraphimAssemble")
+        check("guard: decision computed (scrollTop write)",
+              d and d["role"] == "rust-engineer", d)
+        check("guard: no swap after scrollTop write",
+              DEFAULT_LEAD in (lead_of(page) or ""))
+        ctx.close()
+
+        # ---- 6d. WASM slower than its load budget: pure default page ----
         ctx = browser.new_context()
         page = ctx.new_page()
         def very_slow_wasm(route):
