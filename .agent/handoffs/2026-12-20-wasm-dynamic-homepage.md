@@ -88,3 +88,20 @@
   never committed/pushed); `public/` (gitignored build output);
   `.cachebro/` (pre-existing, not this session's).
 - df `/`: 1.1T avail before and after (rounding hides the 927 MiB mbx release).
+
+## Follow-up: webkit scroll guard (same day, second session)
+
+- Root cause: `html { scroll-behavior: smooth }` (warp.css:43) animates
+  `scrollTo`, so at decision time scrollY>10 but the stage top is still below
+  the viewport — `scrolledToStage()` alone missed a scroll in flight.
+- Fix: `scrolled` flag latches on first `scroll`/`wheel`/`touchmove`/
+  scroll-key `keydown` (skips INPUT/TEXTAREA/SELECT); auto reveal now
+  requires `!scrolled && !scrolledToStage() && <=AUTO_MS`. Explicit
+  chooser/typed-text (`explicit`) still bypass the guard.
+- New check-assemble.py section 6b: wheel+PageDown intent at
+  DOMContentLoaded with delayed WASM — decision computed, no swap.
+- Results: 28/28 chromium + firefox + webkit(3x); goldens pass; unittest
+  108/109 (same pre-existing bun-env failure); bootstrap gzip 2,580 B
+  (was 2,195 B, budget 3 KB); wasm/explainer/editor hashes unchanged.
+- Cleanup this session: http.server 8799 (site) + 8798 (baseline) killed.
+  Kept: worktree, wasm-spike-tools, public/ (as before — suite inputs).

@@ -49,3 +49,11 @@
 - terraphim-core clone at /home/alex/worktrees/terraphim-core-wasm-spike (main 054de5d) is temporary; build against it but never commit/push to it
 - Pinned hashes to preserve: explainer wasm 4f77e8e7..., editor rolegraph 7002fd7e..., editor 2f167a40... (verify no diff under static/explainers or static/editor at end)
 - Tooling scratch dir: /home/alex/worktrees/wasm-spike-tools/ (zola 0.22.1, playwright venv) — outside repo
+
+## Follow-up session (2026-12-20 ~00:36 UTC): webkit scroll guard
+
+- **Scope**: fix product guard so auto-adapt never applies once the visitor has started scrolling toward the region; root cause = smooth-scroll animation (`scroll-behavior: smooth`, warp.css:43) means `scrolledToStage()` is false while scroll is still animating toward the stage when the delayed-WASM decision lands.
+- **Fix**: latch `scrolled` on first scroll/wheel/touchmove/scroll-keydown before the decision; skip auto reveal when latched; explicit chooser/typed-text still apply. Keep bootstrap <= 3 KB gzip.
+- **Added test**: scroll intent before WASM ready in all three browsers (check-assemble.py).
+- **Re-verify**: zola 0.22.1 build, check-assemble x3 browsers (webkit x3), check-goldens.js, unittest discover, gzip sizes; commit + push refspec only; update PR #75 body if numbers change.
+- gtr/Gitea still unusable (no token); work tracked on GitHub PR 75.

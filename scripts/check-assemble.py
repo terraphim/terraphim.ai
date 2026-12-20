@@ -241,7 +241,28 @@ def run(args):
         check("guard: no swap after scroll", DEFAULT_LEAD in (lead_of(page) or ""))
         ctx.close()
 
-        # ---- 6b. WASM slower than its load budget: pure default page ----
+        # ---- 6b. Scroll intent before the decision also suppresses swap ----
+        # A wheel/keyboard scroll that starts while WASM is still loading
+        # (scroll position not yet near the stage) must suppress the auto
+        # reveal — the guard latches on intent, not only on position.
+        ctx = browser.new_context()
+        page = ctx.new_page()
+        page.route("**/assemble/wasm/terraphim_assemble_wasm.js", slow_wasm)
+        ctx.add_init_script("""
+          window.addEventListener('DOMContentLoaded', () => {
+            window.dispatchEvent(new WheelEvent('wheel', {deltaY: 480}));
+            window.dispatchEvent(new KeyboardEvent('keydown', {key: 'PageDown'}));
+          });""")
+        page.goto(base + "/?for=rust", wait_until="load")
+        page.wait_for_timeout(3000)
+        d = page.evaluate("() => window.__terraphimAssemble")
+        check("guard: decision computed (scroll intent)",
+              d and d["role"] == "rust-engineer", d)
+        check("guard: no swap after scroll intent",
+              DEFAULT_LEAD in (lead_of(page) or ""))
+        ctx.close()
+
+        # ---- 6c. WASM slower than its load budget: pure default page ----
         ctx = browser.new_context()
         page = ctx.new_page()
         def very_slow_wasm(route):

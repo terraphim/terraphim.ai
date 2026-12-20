@@ -15,8 +15,20 @@
   const AUTO_MS = 2000;                  // auto-adapt only within 2 s
   let asm = null, pendingExplicit = null;
 
-  // A swap after the visitor scrolled to the region is never allowed.
-  // Live check (not an observer) so the decision can never race delivery.
+  // A swap once the visitor has started scrolling toward or reached the
+  // region is never allowed. Wheel/touch/key/scroll intent latches on the
+  // first event so a smooth scroll still in flight counts; the live rect
+  // check (not an observer) covers a scroll that pre-dates this script.
+  let scrolled = false;
+  const mark = () => { scrolled = true; };
+  const opts = { passive: true, once: true };
+  for (const ev of ['scroll', 'wheel', 'touchmove']) addEventListener(ev, mark, opts);
+  addEventListener('keydown', (e) => {
+    const tag = e.target && e.target.tagName;
+    if (tag !== 'INPUT' && tag !== 'TEXTAREA' && tag !== 'SELECT'
+        && ['PageDown', 'PageUp', 'ArrowDown', 'ArrowUp', ' ', 'Home', 'End']
+          .indexOf(e.key) !== -1) mark();
+  });
   const scrolledToStage = () =>
     window.scrollY > 10 && stage.getBoundingClientRect().top < window.innerHeight;
 
@@ -62,7 +74,8 @@
       const ta = performance.now();
       const d = JSON.parse(asm.assemble(JSON.stringify(signals())));
       const tb = performance.now();
-      const auto = !explicit && !scrolledToStage() && (performance.now() - t0) <= AUTO_MS;
+      const auto = !explicit && !scrolled && !scrolledToStage()
+        && (performance.now() - t0) <= AUTO_MS;
       if (explicit || auto) render(d.role, d.blocks);
       d.ms = { decide: +(tb - ta).toFixed(3), dom: +(performance.now() - tb).toFixed(3) };
       window.__terraphimAssemble = d;      // console-retrievable trace

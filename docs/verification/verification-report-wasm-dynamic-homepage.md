@@ -12,7 +12,7 @@ real compiled bundle; the Python tests run against real zola builds.
 |---|---|---|---|
 | `static/assemble/wasm/terraphim_assemble_wasm_bg.wasm` | ≤ 180 KB | 141,553 B (**138.3 KB**) | pass |
 | `static/assemble/thesaurus.json` + `policy.json` | ≤ 5 KB | 1,135 B (**1.1 KB**) | pass |
-| `themes/WarpDrive/static/js/assemble.js` | ≤ 3 KB | 2,195 B (**2.1 KB**) | pass |
+| `themes/WarpDrive/static/js/assemble.js` | ≤ 3 KB | 2,580 B (**2.5 KB**) | pass |
 | `js/assemble-tier2.js` (lazy, off by default) | — | 1,231 B | n/a |
 | decision → DOM update | ≤ 50 ms | chromium ≤ **1.5 ms**, firefox ≤ 1 ms, webkit ≤ 1 ms; Node mean 0.004 ms / p95 0.006 ms (n=780) | pass |
 | added CLS vs baseline (mobile 390×844) | ≤ 0.01 | **0** (both `new` and `new?for=rust` = 0, baseline = 0) | pass |
@@ -67,11 +67,12 @@ real compiled bundle; the Python tests run against real zola builds.
   fails identically on `origin/main` (needs `bun test`; environment, unrelated).
 - `scripts/check-navigation.py`: **PASS** in chromium, firefox, webkit
   (90 geometry cases each — the added region caused no regressions).
-- `scripts/check-assemble.py`: **26/26 checks in each of the three browsers**
+- `scripts/check-assemble.py`: **28/28 checks in each of the three browsers**
   (no-JS render, WASM-blocked + chooser fallback, `?for=`/utm/referrer/typed
   text, chooser override + localStorage persistence, goldens + in-browser
-  determinism, privacy network capture, scroll guard, slow-WASM default,
-  mobile CLS vs baseline, latency).
+  determinism, privacy network capture, scroll guard + scroll-intent guard,
+  slow-WASM default, mobile CLS vs baseline, latency). Webkit re-run 3×
+  after the scroll-intent latch: 28/28 each time.
 - `zola build` (0.22.1): clean, 79 pages. `zola check`: 23 **pre-existing**
   broken external links, all in `content/posts/` and `content/_index.md`
   (dead `git.terraphim.cloud`/`demo.terraphim-forge.com` targets); none in
