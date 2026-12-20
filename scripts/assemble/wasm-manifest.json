@@ -1,0 +1,8 @@
+{
+  "core_commit": "054de5d8a0bd6cd6b18e3507c8751d5882789f9d",
+  "built_at": "2026-12-20T00:15:07Z",
+  "rustc": "rustc 1.97.1 (8bab26f4f 2026-07-14)",
+  "wasm_pack": "0.15.0",
+  "wasm_sha256": "89b83429f78a55ded49335a8acc9a54387b86d2e6ed2c96e28356baaa8da0454",
+  "note": "sibling of crates/terraphim_automata/wasm; does not touch rolegraph/editor bundles"
+}

@@ -1,0 +1,200 @@
+{
+  "comment": "Golden signal sets for the assemble rule table. Checked by scripts/assemble/check-goldens.js (nodejs wasm build) and replayed in browsers by the Playwright suite. Expected values derived from data/assemble/policy.json: chooser=100, for=10, utm=8, referrer=4, text_concept=3, min_score=3, max_blocks=3, ties -> lexicographically smallest role slug.",
+  "fixtures": [
+    {
+      "name": "empty-signals",
+      "signals": {},
+      "expect": { "role": "default", "score": 0, "blocks": ["quickstart", "capabilities", "editor"] }
+    },
+    {
+      "name": "blank-signals",
+      "signals": { "chooser": "", "for_param": "", "utm_content": "", "referrer_host": "", "text": "   " },
+      "expect": { "role": "default", "score": 0, "blocks": ["quickstart", "capabilities", "editor"] }
+    },
+    {
+      "name": "text-no-concepts",
+      "signals": { "text": "just browsing, hello world" },
+      "expect": { "role": "default", "score": 0, "blocks": ["quickstart", "capabilities", "editor"] }
+    },
+    {
+      "name": "chooser-default-value-falls-through",
+      "signals": { "chooser": "default" },
+      "expect": { "role": "default", "score": 0, "blocks": ["quickstart", "capabilities", "editor"] }
+    },
+    {
+      "name": "chooser-rust",
+      "signals": { "chooser": "rust-engineer" },
+      "expect": { "role": "rust-engineer", "score": 100, "blocks": ["quickstart", "explainer", "editor"] }
+    },
+    {
+      "name": "chooser-cto",
+      "signals": { "chooser": "platform-cto" },
+      "expect": { "role": "platform-cto", "score": 100, "blocks": ["capabilities", "comparison", "quickstart"] }
+    },
+    {
+      "name": "chooser-agents",
+      "signals": { "chooser": "ai-agent-builder" },
+      "expect": { "role": "ai-agent-builder", "score": 100, "blocks": ["mcp-hooks", "quickstart", "editor"] }
+    },
+    {
+      "name": "chooser-operator",
+      "signals": { "chooser": "system-operator" },
+      "expect": { "role": "system-operator", "score": 100, "blocks": ["installation", "quickstart", "capabilities"] }
+    },
+    {
+      "name": "chooser-analyst",
+      "signals": { "chooser": "analyst" },
+      "expect": { "role": "analyst", "score": 100, "blocks": ["capabilities", "explainer", "quickstart"] }
+    },
+    {
+      "name": "chooser-beats-everything",
+      "signals": { "chooser": "analyst", "for_param": "rust", "utm_content": "exec", "referrer_host": "github.com", "text": "cargo tokio kubernetes" },
+      "expect": { "role": "analyst", "score": 100, "blocks": ["capabilities", "explainer", "quickstart"] }
+    },
+    {
+      "name": "chooser-unknown-falls-through",
+      "signals": { "chooser": "wizard", "for_param": "ops" },
+      "expect": { "role": "system-operator", "score": 10, "blocks": ["installation", "quickstart", "capabilities"] }
+    },
+    {
+      "name": "for-rust-alias",
+      "signals": { "for_param": "rust" },
+      "expect": { "role": "rust-engineer", "score": 10, "blocks": ["quickstart", "explainer", "editor"] }
+    },
+    {
+      "name": "for-rust-direct-slug",
+      "signals": { "for_param": "rust-engineer" },
+      "expect": { "role": "rust-engineer", "score": 10, "blocks": ["quickstart", "explainer", "editor"] }
+    },
+    {
+      "name": "for-cto",
+      "signals": { "for_param": "cto" },
+      "expect": { "role": "platform-cto", "score": 10, "blocks": ["capabilities", "comparison", "quickstart"] }
+    },
+    {
+      "name": "for-agents",
+      "signals": { "for_param": "agents" },
+      "expect": { "role": "ai-agent-builder", "score": 10, "blocks": ["mcp-hooks", "quickstart", "editor"] }
+    },
+    {
+      "name": "for-devops",
+      "signals": { "for_param": "devops" },
+      "expect": { "role": "system-operator", "score": 10, "blocks": ["installation", "quickstart", "capabilities"] }
+    },
+    {
+      "name": "for-researcher",
+      "signals": { "for_param": "researcher" },
+      "expect": { "role": "analyst", "score": 10, "blocks": ["capabilities", "explainer", "quickstart"] }
+    },
+    {
+      "name": "for-uppercase-folded",
+      "signals": { "for_param": "RUST" },
+      "expect": { "role": "rust-engineer", "score": 10, "blocks": ["quickstart", "explainer", "editor"] }
+    },
+    {
+      "name": "for-unknown",
+      "signals": { "for_param": "nonsense" },
+      "expect": { "role": "default", "score": 0, "blocks": ["quickstart", "capabilities", "editor"] }
+    },
+    {
+      "name": "utm-agentcamp",
+      "signals": { "utm_content": "agentcamp" },
+      "expect": { "role": "ai-agent-builder", "score": 8, "blocks": ["mcp-hooks", "quickstart", "editor"] }
+    },
+    {
+      "name": "utm-exec",
+      "signals": { "utm_content": "exec" },
+      "expect": { "role": "platform-cto", "score": 8, "blocks": ["capabilities", "comparison", "quickstart"] }
+    },
+    {
+      "name": "utm-rustdev",
+      "signals": { "utm_content": "rustdev" },
+      "expect": { "role": "rust-engineer", "score": 8, "blocks": ["quickstart", "explainer", "editor"] }
+    },
+    {
+      "name": "referrer-github",
+      "signals": { "referrer_host": "github.com" },
+      "expect": { "role": "rust-engineer", "score": 4, "blocks": ["quickstart", "explainer", "editor"] }
+    },
+    {
+      "name": "referrer-www-github-casefold",
+      "signals": { "referrer_host": "WWW.GITHUB.COM" },
+      "expect": { "role": "rust-engineer", "score": 4, "blocks": ["quickstart", "explainer", "editor"] }
+    },
+    {
+      "name": "referrer-docs-terraphim",
+      "signals": { "referrer_host": "docs.terraphim.ai" },
+      "expect": { "role": "system-operator", "score": 4, "blocks": ["installation", "quickstart", "capabilities"] }
+    },
+    {
+      "name": "referrer-hn",
+      "signals": { "referrer_host": "news.ycombinator.com" },
+      "expect": { "role": "platform-cto", "score": 4, "blocks": ["capabilities", "comparison", "quickstart"] }
+    },
+    {
+      "name": "referrer-unknown",
+      "signals": { "referrer_host": "example.org" },
+      "expect": { "role": "default", "score": 0, "blocks": ["quickstart", "capabilities", "editor"] }
+    },
+    {
+      "name": "text-rust-multi-synonym-one-concept",
+      "signals": { "text": "I spend my days fighting the borrow checker in cargo" },
+      "expect": { "role": "rust-engineer", "score": 3, "blocks": ["quickstart", "explainer", "editor"] }
+    },
+    {
+      "name": "text-rust-uppercase",
+      "signals": { "text": "CARGO TOKIO SERDE" },
+      "expect": { "role": "rust-engineer", "score": 3, "blocks": ["quickstart", "explainer", "editor"] }
+    },
+    {
+      "name": "text-operator",
+      "signals": { "text": "kubernetes monitoring on-call runbook" },
+      "expect": { "role": "system-operator", "score": 3, "blocks": ["installation", "quickstart", "capabilities"] }
+    },
+    {
+      "name": "text-agents",
+      "signals": { "text": "I build ai agents with mcp and llm tool use" },
+      "expect": { "role": "ai-agent-builder", "score": 3, "blocks": ["mcp-hooks", "quickstart", "editor"] }
+    },
+    {
+      "name": "text-cto",
+      "signals": { "text": "platform engineering governance and roadmap" },
+      "expect": { "role": "platform-cto", "score": 3, "blocks": ["capabilities", "comparison", "quickstart"] }
+    },
+    {
+      "name": "text-analyst",
+      "signals": { "text": "my obsidian zettelkasten research notes" },
+      "expect": { "role": "analyst", "score": 3, "blocks": ["capabilities", "explainer", "quickstart"] }
+    },
+    {
+      "name": "text-tie-rust-vs-ops-sorted",
+      "signals": { "text": "rust and kubernetes" },
+      "expect": { "role": "rust-engineer", "score": 3, "blocks": ["quickstart", "explainer", "editor"] }
+    },
+    {
+      "name": "text-tie-analyst-vs-ops-sorted",
+      "signals": { "text": "analyst does devops" },
+      "expect": { "role": "analyst", "score": 3, "blocks": ["capabilities", "explainer", "quickstart"] }
+    },
+    {
+      "name": "combined-for-referrer-text",
+      "signals": { "for_param": "rust", "referrer_host": "github.com", "text": "cargo" },
+      "expect": { "role": "rust-engineer", "score": 17, "blocks": ["quickstart", "explainer", "editor"] }
+    },
+    {
+      "name": "competing-for-beats-text",
+      "signals": { "for_param": "ops", "text": "rust cargo" },
+      "expect": { "role": "system-operator", "score": 10, "blocks": ["installation", "quickstart", "capabilities"] }
+    },
+    {
+      "name": "competing-for-beats-utm",
+      "signals": { "for_param": "rust", "utm_content": "exec" },
+      "expect": { "role": "rust-engineer", "score": 10, "blocks": ["quickstart", "explainer", "editor"] }
+    },
+    {
+      "name": "competing-referrer-beats-text",
+      "signals": { "referrer_host": "github.com", "text": "kubernetes runbook" },
+      "expect": { "role": "rust-engineer", "score": 4, "blocks": ["quickstart", "explainer", "editor"] }
+    }
+  ]
+}
