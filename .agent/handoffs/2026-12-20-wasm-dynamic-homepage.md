@@ -125,3 +125,14 @@
   terraphim-core-wasm-spike clone (build-only), public/, .cachebro/,
   the python http.server on :8879 and /tmp/r2-* playwright artifacts.
 - tmux sessions left alone per task instructions.
+
+## Notes for the Next Session — session-end cleanup (Round 2)
+
+- `python -m http.server 8879` (started by this session for Playwright): **killed**.
+- `mbx gc` (1.28.0, roots checked: /home/alex/.cache/mbx -> mbx/targets): **cleaned** — evicted 11,981 objects + 2,642 action results (35.6 GiB logical), 1 target dir (1.2 GiB) released on disk.
+- `terraphim-build cache gc`: ran, no reclaimable output reported.
+- Blaze logs `~/.local/state/session-start/`: none older than 7d — **skipped: nothing to clean**.
+- Repo build output: site repo has no root `Cargo.toml` → cargo clean **skipped: no Cargo.toml**. The mbx-symlinked `target/` under `crates/terraphim_rolegraph/wasm-assemble` in the core clone (created by my builds): symlink removed; mbx gc already reclaimed the managed target.
+- Blaze daemon: **skipped** (no root Cargo.toml in site repo).
+- df `/` before 1,002 GiB avail → after 1.1 TiB avail (~+100 GiB).
+- Kept (per task rules, orchestrator cleans): this worktree, `wasm-spike-tools/` (zola 0.22.1 + playwright venv + downloaded browsers), `wasm-r2-shots/`, `terraphim-core-wasm-spike` clone incl. the `wasm-assemble` crate copy + `pkg-*` outputs, `public/` (suite input), `.cachebro/`, `/tmp/r2-*` playwright artifacts. tmux sessions untouched per task instruction.
