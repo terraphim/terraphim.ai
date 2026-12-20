@@ -136,3 +136,50 @@
 - Blaze daemon: **skipped** (no root Cargo.toml in site repo).
 - df `/` before 1,002 GiB avail → after 1.1 TiB avail (~+100 GiB).
 - Kept (per task rules, orchestrator cleans): this worktree, `wasm-spike-tools/` (zola 0.22.1 + playwright venv + downloaded browsers), `wasm-r2-shots/`, `terraphim-core-wasm-spike` clone incl. the `wasm-assemble` crate copy + `pkg-*` outputs, `public/` (suite input), `.cachebro/`, `/tmp/r2-*` playwright artifacts. tmux sessions untouched per task instruction.
+
+## Follow-up: firefox scroll guard (2026-12-20 ~16:45 CET, commit 61a6e90)
+
+- **Trigger**: orchestrator re-ran check-assemble.py — firefox failed 5/5 at
+  section 6 ("guard: no swap after scroll"); chromium+webkit fine.
+- **Root cause**: under `scroll-behavior: smooth` Firefox queues the first
+  scroll event ~45 ms after `scrollTo()`; the delayed-WASM decision landed
+  while scrollY was still 0 — neither the event latch nor `scrolledToStage()`
+  could see the in-flight scroll.
+- **Fix**: latch programmatic intent — wrap `window.scroll/scrollTo/scrollBy`,
+  Element `scroll/scrollTo/scrollBy/scrollIntoView`, and the `scrollTop`
+  setter (bootstrap is `defer`, in place before any load-time scroll).
+  `parkedAtTop()` replaces `scrolledToStage()`: auto reveal only while
+  scrollY <= 10 and within 10 px of script-start position (covers anchor nav,
+  scrollTop writes between frames, anchoring nudges, pre-script restores).
+  Explicit chooser/typed-text reveals still bypass the guard.
+- **Layout change**: `themes/WarpDrive/static/js/assemble.js` is now GENERATED
+  (bun `--minify`). Source of truth: `scripts/assemble/assemble.src.js`;
+  rebuild: `./scripts/assemble/build-js.sh` (fails over the 3 KB gzip budget).
+  gzip 1,936 B (was 3,049 B). AGENTS.md updated.
+- **New check 6c**: scrollTop-write scroll, delayed WASM — decision computed,
+  no swap. Checks now 48/browser.
+- **Verified**: check-assemble 48/48 firefox x5, chromium x3, webkit x3;
+  check-navigation 90 x3; goldens 235/235; cargo 21/21; unittest 111/112
+  (same pre-existing bun-env failure); zola 0.22.1 clean; CLS 0; pinned
+  explainer/editor hashes unchanged. RESULT: /home/alex/worktrees/wasm-r2-RESULT.md
+  ("Follow-up: firefox scroll guard").
+- **Resume**: `git apply` not needed; serve `public/` (zola build --base-url
+  http://127.0.0.1:8879, then `cd public && python3 -m http.server 8879`) and
+  run the suite per Round 2 resume procedure. When editing the bootstrap,
+  edit `assemble.src.js`, run `build-js.sh`, then zola build.
+- Kept (per task rules — orchestrator cleans): this worktree,
+  wasm-spike-tools/, wasm-r2-shots/, terraphim-core-wasm-spike clone,
+  public/, .cachebro/.
+
+## Notes for the Next Session — session-end cleanup (firefox-guard follow-up)
+
+- `python3 -m http.server 8879` (started by this session for Playwright): **killed** (verified: port closed).
+- Scratch files: `/tmp/r2fix-*` artifacts/script/log, `/tmp/pr75-body.md`, `/tmp/wasm-r2fix-http.log` — **deleted**.
+- `mbx gc` (1.28.0, roots `/home/alex/.cache/mbx -> /home/alex/.cache/mbx/targets`): **cleaned** — 34 objects, 8 session streams, 10 source trees, 1 target dir; **822.6 MiB released on disk**.
+- Dangling mbx `target` symlink in the core clone's wasm-assemble crate (created by this session's `cargo test`, target already reclaimed by mbx gc): **removed**.
+- `terraphim-build cache gc`: ran, no output — nothing reported.
+- Blaze logs `~/.local/state/session-start/` >7d: none — **skipped: nothing to clean**.
+- Blaze daemon / cargo clean on site repo: **skipped: no root Cargo.toml** (Zola site).
+- Boss Mode target: not applicable.
+- df `/` before 1.1T avail → after 1.1T avail (mbx release within rounding).
+- Kept (per task rules — orchestrator cleans up): this worktree, `/home/alex/worktrees/wasm-spike-tools/` (zola 0.22.1 + playwright venv), `wasm-r2-shots/`, `terraphim-core-wasm-spike` clone (build-only), `public/` (suite input), `.cachebro/` (pre-existing). tmux sessions untouched per task instruction.
