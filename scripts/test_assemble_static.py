@@ -14,7 +14,7 @@ import unittest
 from pathlib import Path
 
 REPO = Path(__file__).resolve().parent.parent
-ROLES = ["rust-engineer", "platform-cto", "ai-agent-builder", "system-operator", "analyst"]
+ROLES = ["rust-engineer", "platform-cto", "ai-agent-builder", "ai-agents", "system-operator", "analyst"]
 DEFAULT_LEAD = "The fastest way in: run the quickstart"
 TITLE = "Terraphim AI - Privacy-Preserving AI Assistant"
 DESCRIPTION = "Local-first knowledge graph search engine built in Rust and WebAssembly."
@@ -51,7 +51,7 @@ class AssembleStaticTest(unittest.TestCase):
 
     def test_default_variant_visible_in_stage(self):
         stage = re.search(
-            r'<div class="assemble-stage"[^>]*>(.*?)</div>\s*<div class="assemble-variants"',
+            r'<div class="assemble-stage"[^>]*>(.*?)</div>\s*<p class="assemble-engine"[^>]*></p>\s*<div class="assemble-variants"',
             self.html,
             re.S,
         )
@@ -60,6 +60,27 @@ class AssembleStaticTest(unittest.TestCase):
 
     def test_every_variant_block_ids_present(self):
         self.assertGreaterEqual(self.html.count('class="assemble-card"'), 6 * 3)
+
+    def test_role_strip_in_hero(self):
+        hero = re.search(r'<section class="hero"[^>]*>(.*?)</section>', self.html, re.S)
+        self.assertIsNotNone(hero, "hero section not found")
+        self.assertIn('class="role-strip"', hero.group(1))
+        self.assertIn('id="assembleRole"', hero.group(1))
+        self.assertIn('id="assembleText"', hero.group(1))
+        self.assertIn('id="assembleSearchBtn"', hero.group(1))
+        self.assertIn('value="ai-agents"', hero.group(1))
+
+    def test_engine_indicator_reserved(self):
+        self.assertIn('class="assemble-engine" id="assembleEngine" aria-hidden="true"',
+                      self.html)
+
+    def test_ai_agents_variant_cards(self):
+        variant = re.search(
+            r'data-assemble-variant="ai-agents".*?</template>', self.html, re.S)
+        self.assertIsNotNone(variant, "ai-agents variant template missing")
+        for href in ("/capabilities/mcp-server/", "/docs/terraphim_config/",
+                     "/docs/crates/", "/docs/quickstart/", "/capabilities/"):
+            self.assertIn(f'href="{href}"', variant.group(0), f"{href} missing")
 
     def test_seo_head_unchanged(self):
         title = re.search(r"<title>(.*?)</title>", self.html, re.S)

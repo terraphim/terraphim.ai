@@ -2,21 +2,22 @@
 # Rebuild the assemble WASM bundle vendored into static/assemble/wasm/.
 #
 # The wrapper crate (../assemble-wasm/) is copied into a terraphim-core
-# checkout as crates/terraphim_automata/wasm-assemble/ (sibling of the
-# existing crates/terraphim_automata/wasm/ bindings) and built with
-# wasm-pack for both `web` and `nodejs` targets. The script also stages
-# the visitor-roles thesaurus and the policy JSON into static/assemble/
-# and records provenance in scripts/assemble/wasm-manifest.json.
+# checkout as crates/terraphim_rolegraph/wasm-assemble/ — a sibling of
+# the existing crates/terraphim_rolegraph/wasm/ bindings — and built
+# with wasm-pack for both `web` and `nodejs` targets. The script also
+# stages the visitor-roles thesaurus and the policy JSON into
+# static/assemble/ and records provenance in
+# scripts/assemble/wasm-manifest.json.
 #
 # Usage: ./scripts/assemble/build-wasm.sh /path/to/terraphim-core
 set -euo pipefail
 
 CORE="${1:?path to a terraphim-core checkout}"
 SITE="$(cd "$(dirname "$0")/../.." && pwd)"
-DEST="$CORE/crates/terraphim_automata/wasm-assemble"
+DEST="$CORE/crates/terraphim_rolegraph/wasm-assemble"
 
 CORE_COMMIT="$(git -C "$CORE" rev-parse HEAD)"
-CORE_DIRTY="$(git -C "$CORE" status --porcelain -- crates/terraphim_automata crates/terraphim_types | head -5)"
+CORE_DIRTY="$(git -C "$CORE" status --porcelain -- crates/terraphim_rolegraph crates/terraphim_automata crates/terraphim_types | head -5)"
 if [[ -n "$CORE_DIRTY" ]]; then
   echo "warning: terraphim-core checkout has uncommitted changes under the algorithm crates:" >&2
   echo "$CORE_DIRTY" >&2
@@ -52,7 +53,7 @@ cat > "$SITE/scripts/assemble/wasm-manifest.json" <<EOF
   "rustc": "$RUSTC",
   "wasm_pack": "$WASM_PACK",
   "wasm_sha256": "$WASM_SHA",
-  "note": "sibling of crates/terraphim_automata/wasm; does not touch rolegraph/editor bundles"
+  "note": "sibling of crates/terraphim_rolegraph/wasm; does not touch explainer/editor bundles"
 }
 EOF
 

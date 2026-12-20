@@ -1,15 +1,31 @@
 {
-  "version": 1,
-  "roles": ["rust-engineer", "platform-cto", "ai-agent-builder", "system-operator", "analyst"],
+  "version": 2,
+  "roles": [
+    "rust-engineer",
+    "platform-cto",
+    "ai-agent-builder",
+    "ai-agents",
+    "system-operator",
+    "analyst"
+  ],
   "default_role": "default",
   "min_score": 3,
   "max_blocks": 3,
+  "role_query": {
+    "rust-engineer": "rust engineer cargo wasm",
+    "platform-cto": "platform engineering governance roadmap",
+    "ai-agent-builder": "ai agent mcp llm",
+    "ai-agents": "agent runtime tool calling autonomous agent",
+    "system-operator": "infrastructure monitoring runbook",
+    "analyst": "analyst research knowledge management"
+  },
   "role_concepts": {
     "200": "rust-engineer",
     "201": "platform-cto",
     "202": "ai-agent-builder",
     "203": "system-operator",
-    "204": "analyst"
+    "204": "analyst",
+    "205": "ai-agents"
   },
   "for_map": {
     "rust": "rust-engineer",
@@ -29,7 +45,12 @@
     "sre": "system-operator",
     "devops": "system-operator",
     "analyst": "analyst",
-    "researcher": "analyst"
+    "researcher": "analyst",
+    "ai-agents": "ai-agents",
+    "ai-agent": "ai-agents",
+    "agent": "ai-agents",
+    "bot": "ai-agents",
+    "mcp": "ai-agents"
   },
   "utm_map": {
     "rust": "rust-engineer",
@@ -45,7 +66,9 @@
     "devops": "system-operator",
     "system-operator": "system-operator",
     "analyst": "analyst",
-    "research": "analyst"
+    "research": "analyst",
+    "ai-agents": "ai-agents",
+    "mcp": "ai-agents"
   },
   "referrer_map": {
     "github.com": "rust-engineer",
@@ -67,11 +90,194 @@
     "text_concept": 3
   },
   "blocks": {
-    "rust-engineer": ["quickstart", "explainer", "editor", "installation", "releases"],
-    "platform-cto": ["capabilities", "comparison", "quickstart", "community", "releases"],
-    "ai-agent-builder": ["mcp-hooks", "quickstart", "editor", "explainer", "community"],
-    "system-operator": ["installation", "quickstart", "capabilities", "releases", "community"],
-    "analyst": ["capabilities", "explainer", "quickstart", "editor", "community"]
+    "rust-engineer": [
+      "quickstart",
+      "explainer",
+      "editor",
+      "installation",
+      "releases"
+    ],
+    "platform-cto": [
+      "capabilities",
+      "comparison",
+      "quickstart",
+      "community",
+      "releases"
+    ],
+    "ai-agent-builder": [
+      "mcp-hooks",
+      "quickstart",
+      "editor",
+      "explainer",
+      "community"
+    ],
+    "system-operator": [
+      "installation",
+      "quickstart",
+      "capabilities",
+      "releases",
+      "community"
+    ],
+    "analyst": [
+      "capabilities",
+      "explainer",
+      "quickstart",
+      "editor",
+      "community"
+    ],
+    "ai-agents": [
+      "mcp-server",
+      "terraphim-config",
+      "crates",
+      "quickstart",
+      "capabilities"
+    ]
   },
-  "default_blocks": ["quickstart", "capabilities", "editor"]
+  "default_blocks": [
+    "quickstart",
+    "capabilities",
+    "editor"
+  ],
+  "block_docs": {
+    "capabilities": {
+      "title": "Capabilities",
+      "text": "Ten capability notes grounded in the actual codebase, not marketing. | Full map of grounded features verified against the codebase. | Local-first search, haystacks, role graphs — what it actually does. | Role-based knowledge graphs and exact-match search across your notes.",
+      "href": "/capabilities/",
+      "roles": [
+        "platform-cto",
+        "ai-agents",
+        "system-operator",
+        "analyst"
+      ]
+    },
+    "community": {
+      "title": "Community",
+      "text": "Open development in the open — roadmap, discussions and issues. | Agent-building patterns shared in the open. | Operational discussions, issues and contributions. | How researchers and knowledge workers use Terraphim.",
+      "href": "/#community",
+      "roles": [
+        "platform-cto",
+        "ai-agent-builder",
+        "system-operator",
+        "analyst"
+      ]
+    },
+    "comparison": {
+      "title": "What you keep vs what they take",
+      "text": "The honest table: zero telemetry, zero subscriptions, zero exfiltration.",
+      "href": "/#comparison",
+      "roles": [
+        "platform-cto"
+      ]
+    },
+    "crates": {
+      "title": "Crates & WASM surface",
+      "text": "Rust and WebAssembly primitives for deterministic matching and retrieval.",
+      "href": "/docs/crates/",
+      "roles": [
+        "ai-agents"
+      ]
+    },
+    "editor": {
+      "title": "Editor preview",
+      "text": "Role-scoped editing with the live knowledge graph in a WASM editor. | See role-scoped knowledge graphs while you write agent memory. | Write with your knowledge graph watching for missed connections.",
+      "href": "/editor/",
+      "roles": [
+        "rust-engineer",
+        "ai-agent-builder",
+        "analyst"
+      ]
+    },
+    "explainer": {
+      "title": "Graph embeddings, interactively",
+      "text": "The real terraphim_rolegraph crate compiled to WASM, running in your browser. | Why symbolic embeddings beat opaque vectors for agent recall. | See how documents become a navigable knowledge graph, in your browser.",
+      "href": "/docs/graph-embeddings-interactive/",
+      "roles": [
+        "rust-engineer",
+        "ai-agent-builder",
+        "analyst"
+      ]
+    },
+    "installation": {
+      "title": "Install",
+      "text": "Cargo, Homebrew, curl or binaries — every platform, no account. | Cargo, Homebrew, curl, binaries — Linux, macOS, Windows, containers.",
+      "href": "/docs/installation/",
+      "roles": [
+        "rust-engineer",
+        "system-operator"
+      ]
+    },
+    "mcp-hooks": {
+      "title": "MCP server and hooks",
+      "text": "Expose Terraphim search over MCP; rewrite agent commands through the KG.",
+      "href": "/capabilities/mcp-server/",
+      "roles": [
+        "ai-agent-builder"
+      ]
+    },
+    "mcp-server": {
+      "title": "MCP server",
+      "text": "Connect directly over Model Context Protocol for grounded search and hooks.",
+      "href": "/capabilities/mcp-server/",
+      "roles": [
+        "ai-agents"
+      ]
+    },
+    "quickstart": {
+      "title": "Quickstart",
+      "text": "cargo install terraphim_agent, first knowledge graph in five minutes. | Evaluate in five minutes: install, build a role, run a search. | Ground an agent in five minutes — install and define a role. | Install terraphim-agent and query local knowledge graphs from any shell. | Index your ops notes in five minutes, query them from the CLI. | Index a research folder in five minutes.",
+      "href": "/docs/quickstart/",
+      "roles": [
+        "rust-engineer",
+        "platform-cto",
+        "ai-agent-builder",
+        "ai-agents",
+        "system-operator",
+        "analyst"
+      ]
+    },
+    "releases": {
+      "title": "Releases",
+      "text": "What shipped, when. Changelog with honest version notes.",
+      "href": "/releases/",
+      "roles": [
+        "rust-engineer",
+        "platform-cto",
+        "system-operator"
+      ]
+    },
+    "terraphim-config": {
+      "title": "Role & config schema",
+      "text": "Machine-readable role definitions, haystacks, and thesaurus configs.",
+      "href": "/docs/terraphim_config/",
+      "roles": [
+        "ai-agents"
+      ]
+    }
+  },
+  "role_meta": {
+    "rust-engineer": {
+      "title": "Rust engineer",
+      "lead": "Written in Rust and shipped as WASM — the same Aho-Corasick engine you can read in crates.io source. Start with the quickstart or look under the bonnet."
+    },
+    "platform-cto": {
+      "title": "Platform / CTO",
+      "lead": "Local-first by construction: visitor data never leaves the machine. That is an architecture property, not a policy promise — here is the evidence."
+    },
+    "ai-agent-builder": {
+      "title": "AI agent builder",
+      "lead": "Your agents need grounded memory, not another vector store. Terraphim gives coding agents a deterministic knowledge graph — MCP server, hooks, exact matching."
+    },
+    "ai-agents": {
+      "title": "AI Agents",
+      "lead": "Structured, deterministic entry points for AI agents — connect over MCP, inspect role schemas, or query local knowledge graphs with zero telemetry."
+    },
+    "system-operator": {
+      "title": "System operator",
+      "lead": "Sub-millisecond search over runbooks and incident notes, with zero external calls to instrument or explain in your change log."
+    },
+    "analyst": {
+      "title": "Analyst",
+      "lead": "Connect the notes you already have. Terraphim finds the links between reports, datasets and research — on your machine, not someone's cloud."
+    }
+  }
 }

@@ -2,8 +2,8 @@
 /* eslint-disable */
 
 /**
- * Compiled matcher + loaded policy. Construct once, call `assemble`
- * per decision.
+ * A live `terraphim_rolegraph::RoleGraph` + loaded policy. Construct
+ * once; `assemble` and `suggest` query the real graph per call.
  */
 export class AssembleWasm {
     free(): void;
@@ -11,9 +11,12 @@ export class AssembleWasm {
     /**
      * Decide the variant for a signals JSON object:
      * `{chooser, for_param, utm_content, referrer_host, text}` ->
-     * `{role, score, blocks[], trace[]}`.
+     * `{role, score, blocks[], block_ranks{}, matched_concepts[],
+     *  query, engine, graph_nodes, graph_edges, graph_docs, trace[]}`.
      *
      * Deterministic: same inputs, same output, including the trace.
+     * The role comes from the rule table; the block order comes from a
+     * real `RoleGraph::query_graph` call over the indexed corpus.
      */
     assemble(signals_json: string): string;
     /**
@@ -23,9 +26,21 @@ export class AssembleWasm {
      */
     find_matches(text: string): string;
     /**
-     * Build from the visitor-roles thesaurus JSON and the policy JSON.
+     * Build the graph from the visitor-roles thesaurus JSON and the
+     * policy JSON, then index every block and role document.
      */
     constructor(thesaurus_json: string, policy_json: string);
+    /**
+     * `{nodes, edges, documents}` — live graph stats for the
+     * "Powered by Terraphim RoleGraph" indicator.
+     */
+    stats(): string;
+    /**
+     * RoleGraph-ranked block suggestions for the site search popup:
+     * `suggest(text, role_or_null, limit)` -> `[{block, title, href,
+     * graph_rank, roles}]` ordered by the graph query on `text`.
+     */
+    suggest(query: string, role: any, limit: number): string;
 }
 
 export function init(): void;
@@ -40,14 +55,16 @@ export interface InitOutput {
     readonly assemblewasm_assemble: (a: number, b: number, c: number) => [number, number, number, number];
     readonly assemblewasm_find_matches: (a: number, b: number, c: number) => [number, number, number, number];
     readonly assemblewasm_new: (a: number, b: number, c: number, d: number) => [number, number, number];
+    readonly assemblewasm_stats: (a: number) => [number, number, number, number];
+    readonly assemblewasm_suggest: (a: number, b: number, c: number, d: any, e: number) => [number, number, number, number];
     readonly init: () => void;
     readonly version: () => [number, number];
+    readonly __wbindgen_malloc: (a: number, b: number) => number;
+    readonly __wbindgen_realloc: (a: number, b: number, c: number, d: number) => number;
     readonly __wbindgen_free: (a: number, b: number, c: number) => void;
     readonly __wbindgen_exn_store: (a: number) => void;
     readonly __externref_table_alloc: () => number;
     readonly __wbindgen_externrefs: WebAssembly.Table;
-    readonly __wbindgen_malloc: (a: number, b: number) => number;
-    readonly __wbindgen_realloc: (a: number, b: number, c: number, d: number) => number;
     readonly __externref_table_dealloc: (a: number) => void;
     readonly __wbindgen_start: () => void;
 }

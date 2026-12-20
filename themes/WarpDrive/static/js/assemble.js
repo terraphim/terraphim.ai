@@ -69,6 +69,17 @@
     return true;
   };
 
+  // "Powered by Terraphim RoleGraph" line: space is reserved in the
+  // markup; shown only once a decision has been applied to the stage.
+  const engine = document.getElementById('assembleEngine');
+  const showEngine = (d) => {
+    if (!engine || d.engine !== 'terraphim_rolegraph') return;
+    engine.textContent = 'Powered by Terraphim RoleGraph · ' + d.graph_nodes +
+      ' nodes · ' + d.graph_edges + ' edges · ' + d.ms.decide + ' ms';
+    engine.classList.add('is-on');
+    engine.removeAttribute('aria-hidden');
+  };
+
   const decideAndApply = (explicit) => {
     try {
       const ta = performance.now();
@@ -76,8 +87,16 @@
       const tb = performance.now();
       const auto = !explicit && !scrolled && !scrolledToStage()
         && (performance.now() - t0) <= AUTO_MS;
-      if (explicit || auto) render(d.role, d.blocks);
       d.ms = { decide: +(tb - ta).toFixed(3), dom: +(performance.now() - tb).toFixed(3) };
+      if ((explicit || auto) && render(d.role, d.blocks)) {
+        showEngine(d);
+        // site.js bridge: role + graph-ranked suggestions (local only).
+        window.__terraphimAsm = {
+          role: d.role,
+          query: d.query,
+          suggest: (q, n) => JSON.parse(asm.suggest(q, d.role, n || 3)),
+        };
+      }
       window.__terraphimAssemble = d;      // console-retrievable trace
       console.info('[terraphim assemble]', JSON.stringify(d));
       if (d.role !== 'default') tier2(d);
@@ -129,6 +148,19 @@
     input.addEventListener('input', () => {
       clearTimeout(deb);
       deb = setTimeout(() => run(true), 450);   // typed text is visitor-initiated
+    });
+  }
+
+  // The strip's magnifier opens the search popup (role hint + ranked
+  // suggestions handled by site.js via window.__terraphimAsm).
+  const searchBtn = document.getElementById('assembleSearchBtn');
+  if (searchBtn) {
+    searchBtn.addEventListener('click', () => {
+      const modal = document.getElementById('search-modal');
+      if (!modal) return;
+      modal.classList.add('is-active');
+      const q = modal.querySelector('#search');
+      if (q) { q.dispatchEvent(new Event('input')); q.focus(); }
     });
   }
 

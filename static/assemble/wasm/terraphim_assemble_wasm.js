@@ -1,8 +1,8 @@
 /* @ts-self-types="./terraphim_assemble_wasm.d.ts" */
 
 /**
- * Compiled matcher + loaded policy. Construct once, call `assemble`
- * per decision.
+ * A live `terraphim_rolegraph::RoleGraph` + loaded policy. Construct
+ * once; `assemble` and `suggest` query the real graph per call.
  */
 export class AssembleWasm {
     __destroy_into_raw() {
@@ -18,9 +18,12 @@ export class AssembleWasm {
     /**
      * Decide the variant for a signals JSON object:
      * `{chooser, for_param, utm_content, referrer_host, text}` ->
-     * `{role, score, blocks[], trace[]}`.
+     * `{role, score, blocks[], block_ranks{}, matched_concepts[],
+     *  query, engine, graph_nodes, graph_edges, graph_docs, trace[]}`.
      *
      * Deterministic: same inputs, same output, including the trace.
+     * The role comes from the rule table; the block order comes from a
+     * real `RoleGraph::query_graph` call over the indexed corpus.
      * @param {string} signals_json
      * @returns {string}
      */
@@ -72,7 +75,8 @@ export class AssembleWasm {
         }
     }
     /**
-     * Build from the visitor-roles thesaurus JSON and the policy JSON.
+     * Build the graph from the visitor-roles thesaurus JSON and the
+     * policy JSON, then index every block and role document.
      * @param {string} thesaurus_json
      * @param {string} policy_json
      */
@@ -95,6 +99,59 @@ export class AssembleWasm {
         this.__wbg_ptr = ret[0];
         AssembleWasmFinalization.register(this, this.__wbg_ptr, this);
         return this;
+    }
+    /**
+     * `{nodes, edges, documents}` — live graph stats for the
+     * "Powered by Terraphim RoleGraph" indicator.
+     * @returns {string}
+     */
+    stats() {
+        let deferred2_0;
+        let deferred2_1;
+        try {
+            const ret = wasm.assemblewasm_stats(this.__wbg_ptr);
+            var ptr1 = ret[0];
+            var len1 = ret[1];
+            if (ret[3]) {
+                ptr1 = 0; len1 = 0;
+                throw takeFromExternrefTable0(ret[2]);
+            }
+            deferred2_0 = ptr1;
+            deferred2_1 = len1;
+            return getStringFromWasm0(ptr1, len1);
+        } finally {
+            wasm.__wbindgen_free(deferred2_0, deferred2_1, 1);
+        }
+    }
+    /**
+     * RoleGraph-ranked block suggestions for the site search popup:
+     * `suggest(text, role_or_null, limit)` -> `[{block, title, href,
+     * graph_rank, roles}]` ordered by the graph query on `text`.
+     * @param {string} query
+     * @param {any} role
+     * @param {number} limit
+     * @returns {string}
+     */
+    suggest(query, role, limit) {
+        let deferred4_0;
+        let deferred4_1;
+        try {
+            const val2 = +limit;
+            const ptr0 = passStringToWasm0(query, wasm.__wbindgen_malloc, wasm.__wbindgen_realloc);
+            const len0 = WASM_VECTOR_LEN;
+            const ret = wasm.assemblewasm_suggest(this.__wbg_ptr, ptr0, len0, role, val2);
+            var ptr3 = ret[0];
+            var len3 = ret[1];
+            if (ret[3]) {
+                ptr3 = 0; len3 = 0;
+                throw takeFromExternrefTable0(ret[2]);
+            }
+            deferred4_0 = ptr3;
+            deferred4_1 = len3;
+            return getStringFromWasm0(ptr3, len3);
+        } finally {
+            wasm.__wbindgen_free(deferred4_0, deferred4_1, 1);
+        }
     }
 }
 if (Symbol.dispose) AssembleWasm.prototype[Symbol.dispose] = AssembleWasm.prototype.free;
@@ -121,6 +178,14 @@ export function version() {
 function __wbg_get_imports() {
     const import0 = {
         __proto__: null,
+        __wbg___wbindgen_string_get_7ce8eee7fd327545: function(arg0, arg1) {
+            const obj = arg1;
+            const ret = typeof(obj) === 'string' ? obj : undefined;
+            var ptr1 = isLikeNone(ret) ? 0 : passStringToWasm0(ret, wasm.__wbindgen_malloc, wasm.__wbindgen_realloc);
+            var len1 = WASM_VECTOR_LEN;
+            getDataViewMemory0().setInt32((arg0 >>> 0) + 4 * 1, len1, true);
+            getDataViewMemory0().setInt32((arg0 >>> 0) + 4 * 0, ptr1, true);
+        },
         __wbg___wbindgen_throw_4c88d8bf264fd984: function(arg0, arg1) {
             throw new Error(getStringFromWasm0(arg0, arg1));
         },
@@ -230,6 +295,10 @@ function handleError(f, args) {
         const idx = addToExternrefTable0(e);
         wasm.__wbindgen_exn_store(idx);
     }
+}
+
+function isLikeNone(x) {
+    return x === undefined || x === null;
 }
 
 function passStringToWasm0(arg, malloc, realloc) {

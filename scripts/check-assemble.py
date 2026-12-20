@@ -26,15 +26,18 @@ LEADS = {
     "rust-engineer": "Written in Rust and shipped as WASM",
     "platform-cto": "Local-first by construction",
     "ai-agent-builder": "grounded memory",
+    "ai-agents": "Structured, deterministic entry points for AI agents",
     "system-operator": "Sub-millisecond search over runbooks",
     "analyst": "Connect the notes you already have",
 }
+# RoleGraph-ranked orders (authored lists are candidates; the graph decides).
 EXPECTED_BLOCKS = {
-    "rust-engineer": ["quickstart", "explainer", "editor"],
-    "platform-cto": ["capabilities", "comparison", "quickstart"],
-    "ai-agent-builder": ["mcp-hooks", "quickstart", "editor"],
-    "system-operator": ["installation", "quickstart", "capabilities"],
-    "analyst": ["capabilities", "explainer", "quickstart"],
+    "rust-engineer": ["installation", "quickstart", "explainer"],
+    "platform-cto": ["community", "quickstart", "releases"],
+    "ai-agent-builder": ["quickstart", "editor", "explainer"],
+    "ai-agents": ["quickstart", "capabilities", "mcp-server"],
+    "system-operator": ["quickstart", "capabilities", "community"],
+    "analyst": ["quickstart", "community", "capabilities"],
     "default": ["quickstart", "capabilities", "editor"],
 }
 
@@ -112,7 +115,7 @@ def run(args):
         html = page.content()
         check("no-js: default lead visible", DEFAULT_LEAD in (lead_of(page) or ""))
         variants = ["default", "rust-engineer", "platform-cto",
-                    "ai-agent-builder", "system-operator", "analyst"]
+                    "ai-agent-builder", "ai-agents", "system-operator", "analyst"]
         check("no-js: all variants in HTML",
               all(f'data-assemble-variant="{v}"' in html for v in variants))
         ctx.close()
@@ -154,6 +157,32 @@ def run(args):
         check("for-param: trace present", any(t.startswith("r2:") for t in d["trace"]), d["trace"])
         check("for-param: block order", blocks_of(page) == EXPECTED_BLOCKS["rust-engineer"],
               blocks_of(page))
+        # Round 2: the decision must carry real RoleGraph evidence.
+        check("rolegraph: engine id", d.get("engine") == "terraphim_rolegraph", d.get("engine"))
+        check("rolegraph: populated graph",
+              d.get("graph_nodes", 0) > 0 and d.get("graph_edges", 0) > 0
+              and d.get("graph_docs", 0) > 0,
+              {k: d.get(k) for k in ("graph_nodes", "graph_edges", "graph_docs")})
+        check("rolegraph: non-zero block ranks",
+              any(v > 0 for v in (d.get("block_ranks") or {}).values()), d.get("block_ranks"))
+        check("rolegraph: matched concepts",
+              len(d.get("matched_concepts") or []) > 0, d.get("matched_concepts"))
+        check("rolegraph: graph trace lines",
+              any(t.startswith("g1:") for t in d["trace"])
+              and any(t.startswith("g2:") for t in d["trace"]), d["trace"])
+        # The indicator must be visible inside the Start here region.
+        ind = page.query_selector("#assembleEngine")
+        ind_txt = (ind.text_content() or "") if ind else ""
+        check("indicator: visible after decision",
+              ind is not None and "Powered by Terraphim RoleGraph" in ind_txt
+              and "nodes" in ind_txt and "edges" in ind_txt and ind.is_visible(),
+              ind_txt)
+        # The styled selector must be inside the first viewport.
+        box = page.eval_on_selector(".role-strip",
+            "el => { const r = el.getBoundingClientRect(); return {top: r.top, h: r.height, vis: getComputedStyle(el).visibility}; }")
+        check("selector: in first viewport (desktop)",
+              box["top"] >= -1 and box["top"] + box["h"] <= page.viewport_size["height"],
+              box)
         latency_for = d["ms"]["decide"] + d["ms"]["dom"]
         # Chooser beats inferred signals, in 100% of cases (single-shot per browser here,
         # 100% guarantee is structural: r1 early-returns before scoring).
@@ -199,6 +228,59 @@ def run(args):
         d = page.evaluate("() => window.__terraphimAssemble")
         check("referrer host: role+trace", d["role"] == "rust-engineer"
               and any(t.startswith("r4:") for t in d["trace"]), d["trace"])
+        ctx.close()
+
+        # ---- 4b. ai-agents role via ?for= aliases + role-scoped search popup ----
+        ctx = browser.new_context()
+        page = ctx.new_page()
+        for param in ("ai-agents", "mcp"):
+            page.goto(base + f"/?for={param}", wait_until="load")
+            wait_variant(page, LEADS["ai-agents"])
+            d = page.evaluate("() => window.__terraphimAssemble")
+            check(f"for={param}: role ai-agents", d["role"] == "ai-agents", d)
+            check(f"for={param}: block order",
+                  blocks_of(page) == EXPECTED_BLOCKS["ai-agents"], blocks_of(page))
+        # Search popup integration: role hint + RoleGraph-ranked suggestions.
+        page.keyboard.press("Control+k")
+        page.wait_for_selector("#search-modal.is-active", timeout=3000)
+        hint = page.query_selector("#search-role-hint")
+        check("search: role hint visible",
+              hint is not None and hint.is_visible()
+              and "ai agents" in (hint.text_content() or "").lower(),
+              hint.text_content() if hint else None)
+        sugg = page.eval_on_selector_all(
+            "#search-role-suggest .search-role-suggest-link",
+            "els => els.map(e => ({href: e.getAttribute('href'), text: e.textContent}))")
+        check("search: role suggestions present",
+              len(sugg) >= 1 and all(x["href"] for x in sugg), sugg)
+        # Typing feeds the popup; existing elasticlunr results still render
+        # and the thesaurus term keeps RoleGraph suggestions populated.
+        page.fill("#search", "mcp")
+        page.wait_for_selector(".search-results__items .search-result", timeout=5000)
+        check("search: elasticlunr results still work", True)
+        sugg2 = page.eval_on_selector_all(
+            "#search-role-suggest .search-role-suggest-link", "els => els.length")
+        check("search: suggestions update while typing", sugg2 >= 1, sugg2)
+        page.keyboard.press("Escape")
+        check("search: Escape closes popup",
+              page.eval_on_selector("#search-modal",
+                  "el => !el.classList.contains('is-active')"))
+        # The role strip's magnifier opens the same popup.
+        page.click("#assembleSearchBtn")
+        page.wait_for_selector("#search-modal.is-active", timeout=3000)
+        check("search: role-strip button opens popup", True)
+        page.keyboard.press("Escape")
+        ctx.close()
+
+        # ---- 4c. Selector visible in the first viewport on mobile ----
+        ctx = browser.new_context(viewport={"width": 390, "height": 844},
+                                  is_mobile=True, has_touch=True)
+        page = ctx.new_page()
+        page.goto(base + "/", wait_until="load")
+        box = page.eval_on_selector(".role-strip",
+            "el => { const r = el.getBoundingClientRect(); return {top: r.top, h: r.height}; }")
+        check("selector: in first viewport (mobile)",
+              box["top"] >= -1 and box["top"] + box["h"] <= 844, box)
         ctx.close()
 
         # ---- 5. Golden-set conformance + determinism in-browser ----

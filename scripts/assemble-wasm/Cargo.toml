@@ -3,7 +3,7 @@ name = "terraphim-assemble-wasm"
 version = "0.1.0"
 edition = "2021"
 authors = ["Terraphim Contributors"]
-description = "WebAssembly rule-table assembly for per-visitor page variants"
+description = "WebAssembly RoleGraph assembly for per-visitor page variants"
 license = "Apache-2.0"
 repository = "https://github.com/terraphim/terraphim.ai"
 
@@ -14,7 +14,8 @@ repository = "https://github.com/terraphim/terraphim.ai"
 crate-type = ["cdylib", "rlib"]
 
 [dependencies]
-terraphim_automata = { path = ".." }
+terraphim_rolegraph = { path = ".." }
+terraphim_automata = { path = "../../terraphim_automata" }
 terraphim_types = { path = "../../terraphim_types" }
 wasm-bindgen = { version = "0.2", features = ["serde-serialize"] }
 serde = { version = "1.0", features = ["derive"] }
