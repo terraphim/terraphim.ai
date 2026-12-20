@@ -105,3 +105,23 @@
   (was 2,195 B, budget 3 KB); wasm/explainer/editor hashes unchanged.
 - Cleanup this session: http.server 8799 (site) + 8798 (baseline) killed.
   Kept: worktree, wasm-spike-tools, public/ (as before — suite inputs).
+
+## Round 2 session (2026-12-20 ~16:30 CET): RoleGraph + search + selector + ai-agents
+
+- Commit `7212185` pushed to GitHub (refspec only); PR #75 body updated with a
+  full Round 2 section. RESULT: /home/alex/worktrees/wasm-r2-RESULT.md.
+- All four upgrades done: real terraphim_rolegraph crate (same pattern as
+  explainer/rolegraph-wasm; build dest crates/terraphim_rolegraph/wasm-assemble
+  in the 054de5d core clone), search popup integration via window.__terraphimAsm
+  bridge, hero `.role-strip` selector (first viewport, desktop+mobile), card
+  contrast fix, ai-agents role (concept 205, 9 thesaurus terms, for/utm aliases).
+- Verified: 21/21 cargo tests, 47 goldens + 235/235 determinism,
+  check-assemble 46/46 x3 browsers, check-navigation 90x3, unittest 111/112
+  (1 pre-existing bun-env failure), zola 0.22.1 clean, CLS 0, wasm 174,949 B.
+- Documented decision: typed "ai agents"/"mcp" -> 202 (builder); 205 vocabulary
+  is agent-runtime terms; ?for= aliases map ai-agents at signal level.
+- Kept (per task rules — orchestrator cleans up): this worktree,
+  /home/alex/worktrees/wasm-spike-tools/ (zola+venv), wasm-r2-shots/,
+  terraphim-core-wasm-spike clone (build-only), public/, .cachebro/,
+  the python http.server on :8879 and /tmp/r2-* playwright artifacts.
+- tmux sessions left alone per task instructions.
