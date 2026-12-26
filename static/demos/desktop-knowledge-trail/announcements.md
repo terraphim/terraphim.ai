@@ -2,7 +2,7 @@
 
 ## Website release notice
 
-Terraphim AI Desktop 0.2.0 brings a knowledge trail to the Markdown editor. Follow a checklist line into its role definition, search matching passages with a keyboard-driven treemap and carry a citation back to the draft. Project commands can return copyable text, including JSON. Watch the walkthrough on the public blog. The macOS and Linux packages are available to Desktop repository members. [Read the post and watch the film](https://terraphim.ai/posts/desktop-knowledge-trail/)
+Terraphim AI Desktop 0.2.0 brings a knowledge trail to the Markdown editor. Follow a checklist line into its role definition, search matching passages with a keyboard-driven treemap and carry a citation back to the draft. Project commands can return copyable text, including JSON. Watch the walkthrough on the public blog. Version 0.2.0 was released for macOS and Linux. Get the current release from the [Desktop download page](https://terraphim-skills.md/software/terraphim-desktop/). [Read the post and watch the film](https://terraphim.ai/posts/desktop-knowledge-trail/)
 
 ## Community announcement
 
