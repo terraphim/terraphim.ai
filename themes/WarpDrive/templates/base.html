@@ -183,6 +183,16 @@
   <footer class="footer">
     <div class="footer-brand">Terraphim AI</div>
     <div class="footer-sub">Privacy-Preserving AI Assistant</div>
+    {% if config.extra.marketplace_links %}
+    <nav class="footer-links footer-marketplace" aria-label="Terraphim Marketplace">
+      {% for item in config.extra.marketplace_links %}
+      <a href="{{ item.url }}">
+        <i class="fa-solid {{ item.icon }}" aria-hidden="true"></i> {{ item.name }}
+      </a>
+      {% endfor %}
+    </nav>
+    <p class="footer-sub">Check each Marketplace page for current availability.</p>
+    {% endif %}
     <div class="footer-links">
       {% if config.extra.social.github %}
       <a href="https://github.com/{{ config.extra.social.github }}" target="_blank" rel="noopener">

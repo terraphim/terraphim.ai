@@ -41,4 +41,6 @@ It's written for senior developers, engineering managers and architects who need
 
 The book is out now on Kindle: [amazon.com](https://www.amazon.com/dp/B0HMZBWH5Q) and [amazon.co.uk](https://www.amazon.co.uk/dp/B0HMZBWH5Q).
 
+Marketplace pages: [Context Engineering](https://terraphim-skills.md/books/context-engineering/) · [Books](https://terraphim-skills.md/books/). Kindle is the released edition.
+
 Which older discipline do you think AI teams have forgotten most?

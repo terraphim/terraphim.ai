@@ -57,6 +57,7 @@ navbar_items = [
     { code = "en", nav_items = [
         { url = "$BASE_URL/", name = "Home" },
         { url = "$BASE_URL/editor/", name = "Editor" },
+        { url = "https://terraphim-skills.md/", name = "Marketplace" },
         { url = "$BASE_URL/capabilities", name = "Capabilities" },
         { url = "$BASE_URL/how-tos", name = "How-tos" },
         { url = "https://docs.terraphim.ai", name = "Docs" },
@@ -66,6 +67,16 @@ navbar_items = [
         { url = "$BASE_URL/#community", name = "Community" },
         { url = "$BASE_URL/docs/donate", name = "Donate" },
     ] },
+]
+
+# Marketplace destinations shown in the footer of every page.
+marketplace_links = [
+    { url = "https://terraphim-skills.md/", name = "Marketplace home", icon = "fa-store" },
+    { url = "https://terraphim-skills.md/skills/", name = "Skills", icon = "fa-wand-magic-sparkles" },
+    { url = "https://terraphim-skills.md/software/terraphim-desktop/", name = "Terraphim Desktop", icon = "fa-desktop" },
+    { url = "https://terraphim-skills.md/software/terraphim-proxy/", name = "Terraphim Proxy", icon = "fa-route" },
+    { url = "https://terraphim-skills.md/books/", name = "Books", icon = "fa-book" },
+    { url = "https://terraphim-skills.md/books/context-engineering/", name = "Context Engineering", icon = "fa-book-open" },
 ]
 
 [extra.favicon]
