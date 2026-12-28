@@ -136,6 +136,18 @@
   <main id="main">
     {% block content %}
     {% endblock %}
+    {% if canonical_path == "/" %}
+    <section class="section" aria-labelledby="book-title">
+      <div class="section-inner">
+        <div class="section-overline">New book</div>
+        <h2 class="section-title" id="book-title">Mind Management in the Age of AI</h2>
+        <p class="section-subtitle">
+          Your assistant has found yesterday’s instructions. Has somebody already done the job?
+          <a class="inline-link" href="{{ get_url(path='@/posts/mind-management-ai.md') }}">Try the handover from Chapter 7</a>.
+        </p>
+      </div>
+    </section>
+    {% endif %}
   </main>
 
   <!-- Search modal -->
@@ -190,6 +202,9 @@
         <i class="fa-solid {{ item.icon }}" aria-hidden="true"></i> {{ item.name }}
       </a>
       {% endfor %}
+      <a href="https://terraphim-skills.md/books/mind-management-ai/">
+        <i class="fa-solid fa-book-open" aria-hidden="true"></i> Mind Management in the Age of AI
+      </a>
     </nav>
     <p class="footer-sub">Check each Marketplace page for current availability.</p>
     {% endif %}
