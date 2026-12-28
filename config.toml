@@ -77,6 +77,7 @@ marketplace_links = [
     { url = "https://terraphim-skills.md/software/terraphim-proxy/", name = "Terraphim Proxy", icon = "fa-route" },
     { url = "https://terraphim-skills.md/books/", name = "Books", icon = "fa-book" },
     { url = "https://terraphim-skills.md/books/context-engineering/", name = "Context Engineering", icon = "fa-book-open" },
+    { url = "https://terraphim-skills.md/books/mind-management-ai/", name = "Mind Management in the Age of AI", icon = "fa-book-open" },
 ]
 
 [extra.favicon]
