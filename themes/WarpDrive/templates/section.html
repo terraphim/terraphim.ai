@@ -70,5 +70,8 @@
     {% endif %}
   </article>
   {% endfor %}
+  {% if section.path == "/how-tos/" %}
+  {% include "newsletter.html" %}
+  {% endif %}
 </div>
 {% endblock %}
