@@ -113,6 +113,8 @@
   if (searchInput && typeof elasticlunr !== 'undefined') {
     var searchIndex = null;
     var resultsContainer = searchModal ? searchModal.querySelector('.search-results__items') : null;
+    var roleHint = document.getElementById('search-role-hint');
+    var roleSuggest = document.getElementById('search-role-suggest');
 
     function loadIndex() {
       if (searchIndex) return;
@@ -121,9 +123,51 @@
       }
     }
 
+    /* RoleGraph bridge: when a role decision was applied, the popup shows
+       a role hint and role-scoped suggestions ranked by the real
+       terraphim_rolegraph running in WASM (window.__terraphimAsm, set by
+       js/assemble.js). All local; nothing extra leaves the browser. */
+    function roleBridge() {
+      var b = window.__terraphimAsm;
+      return b && b.role && b.role !== 'default' && typeof b.suggest === 'function' ? b : null;
+    }
+
+    function renderRoleHint() {
+      var b = roleBridge();
+      if (!roleHint) return;
+      if (!b) { roleHint.hidden = true; roleHint.textContent = ''; return; }
+      var label = b.role.replace(/-/g, ' ');
+      roleHint.textContent = 'Role: ' + label + ' — cards and suggestions ranked by Terraphim RoleGraph';
+      roleHint.hidden = false;
+    }
+
+    function renderRoleSuggestions(query) {
+      var b = roleBridge();
+      if (!roleSuggest) return;
+      roleSuggest.innerHTML = '';
+      if (!b) { roleSuggest.hidden = true; return; }
+      var items = [];
+      try { items = b.suggest(query || b.query || '', 3) || []; } catch (e) { items = []; }
+      if (!items.length) { roleSuggest.hidden = true; return; }
+      var head = document.createElement('p');
+      head.className = 'search-role-suggest-head';
+      head.textContent = 'From your role';
+      roleSuggest.appendChild(head);
+      items.forEach(function (s) {
+        var a = document.createElement('a');
+        a.className = 'search-role-suggest-link';
+        a.href = s.href;
+        a.innerHTML = '<span class="search-role-suggest-title">' + s.title + '</span>' +
+          '<span class="search-role-suggest-rank">graph rank ' + s.graph_rank + '</span>';
+        roleSuggest.appendChild(a);
+      });
+      roleSuggest.hidden = false;
+    }
+
     function doSearch(query) {
       if (!searchIndex || !resultsContainer) return;
       resultsContainer.innerHTML = '';
+      renderRoleSuggestions(query);
 
       if (query.length < 2) return;
 
@@ -155,11 +199,14 @@
 
     searchInput.addEventListener('input', function () {
       loadIndex();
+      renderRoleHint();
       doSearch(this.value);
     });
 
     searchInput.addEventListener('focus', function () {
       loadIndex();
+      renderRoleHint();
+      renderRoleSuggestions(this.value);
     });
   }
 

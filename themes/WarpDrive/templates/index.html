@@ -4,6 +4,28 @@
 
 <!-- ---- HERO ---- -->
 <section class="hero" id="hero">
+  <div class="role-strip">
+    <label class="assemble-chooser" for="assembleRole">
+      <i class="fa-solid fa-compass" aria-hidden="true"></i>
+      Show this page for:
+    </label>
+    <select id="assembleRole" class="assemble-select" autocomplete="off">
+      <option value="default" selected>Everyone</option>
+      <option value="rust-engineer">Rust engineers</option>
+      <option value="platform-cto">Platform leads &amp; CTOs</option>
+      <option value="ai-agent-builder">AI agent builders</option>
+      <option value="ai-agents">AI Agents</option>
+      <option value="system-operator">System operators</option>
+      <option value="analyst">Analysts &amp; researchers</option>
+    </select>
+    <input type="text" id="assembleText" class="assemble-input" maxlength="200"
+           placeholder="What are you working on?" autocomplete="off"
+           aria-label="What are you working on?">
+    <button type="button" id="assembleSearchBtn" class="role-strip-search"
+            title="Search with this role" aria-label="Search with this role">
+      <i class="fa-solid fa-magnifying-glass" aria-hidden="true"></i>
+    </button>
+  </div>
   <img src="{{ get_url(path='images/terraphim_logo.png') }}" alt="" class="hero-logo" aria-hidden="true">
   <div class="hero-overline">
     <i class="fa-solid fa-satellite" aria-hidden="true"></i>
@@ -55,6 +77,76 @@
     </div>
   </div>
 </section>
+
+<!-- ---- ASSEMBLE / START HERE ----
+     Per-visitor assembly: every role variant below is pre-rendered into the
+     static HTML (no cloaking — crawlers and no-JS visitors see the same
+     markup, with the default variant visible). js/assemble.js loads the
+     assemble WASM lazily after first paint and only reveals/reorders the
+     pre-rendered blocks inside the fixed-height stage.
+-->
+<section class="assemble" id="assemble" aria-label="Start here">
+  <div class="section-inner">
+    <div class="assemble-stage" id="assembleStage">
+      <div class="assemble-variant">
+        <p class="assemble-lead">The fastest way in: run the quickstart, skim the capabilities, or open the live editor preview.</p>
+        <div class="assemble-cards">
+          <a class="assemble-card" data-block="quickstart" href="/docs/quickstart/">
+            <span class="assemble-card-title">Quickstart</span>
+            <span class="assemble-card-text">Five minutes from zero to your first knowledge-graph search.</span>
+          </a>
+          <a class="assemble-card" data-block="capabilities" href="/capabilities/">
+            <span class="assemble-card-title">Capabilities</span>
+            <span class="assemble-card-text">What the engine actually does, grounded in the codebase.</span>
+          </a>
+          <a class="assemble-card" data-block="editor" href="/editor/">
+            <span class="assemble-card-title">Editor preview</span>
+            <span class="assemble-card-text">Write with a live knowledge graph beside the text.</span>
+          </a>
+        </div>
+      </div>
+    </div>
+    <p class="assemble-engine" id="assembleEngine" aria-hidden="true"></p>
+    <div class="assemble-variants" hidden>
+      <template data-assemble-variant="default">
+      <div class="assemble-variant">
+        <p class="assemble-lead">The fastest way in: run the quickstart, skim the capabilities, or open the live editor preview.</p>
+        <div class="assemble-cards">
+          <a class="assemble-card" data-block="quickstart" href="/docs/quickstart/">
+            <span class="assemble-card-title">Quickstart</span>
+            <span class="assemble-card-text">Five minutes from zero to your first knowledge-graph search.</span>
+          </a>
+          <a class="assemble-card" data-block="capabilities" href="/capabilities/">
+            <span class="assemble-card-title">Capabilities</span>
+            <span class="assemble-card-text">What the engine actually does, grounded in the codebase.</span>
+          </a>
+          <a class="assemble-card" data-block="editor" href="/editor/">
+            <span class="assemble-card-title">Editor preview</span>
+            <span class="assemble-card-text">Write with a live knowledge graph beside the text.</span>
+          </a>
+        </div>
+      </div>
+      </template>
+      {% for slug in ["rust-engineer", "platform-cto", "ai-agent-builder", "ai-agents", "system-operator", "analyst"] %}
+      {% set assemble_page = get_page(path="roles/" ~ slug ~ ".md") %}
+      <template data-assemble-variant="{{ assemble_page.extra.role }}">
+      <div class="assemble-variant">
+        <p class="assemble-lead">{{ assemble_page.extra.lead }}</p>
+        <div class="assemble-cards">
+          {% for card in assemble_page.extra.cards %}
+          <a class="assemble-card" data-block="{{ card.id }}" href="{{ card.href | safe }}">
+            <span class="assemble-card-title">{{ card.title }}</span>
+            <span class="assemble-card-text">{{ card.text }}</span>
+          </a>
+          {% endfor %}
+        </div>
+      </div>
+      </template>
+      {% endfor %}
+    </div>
+  </div>
+</section>
+<script defer src="/js/assemble.js"></script>
 
 <!-- ---- HYPERDRIVE STATS ---- -->
 <section class="hyperdrive" id="hyperdrive" aria-label="Hyperdrive status">
