@@ -66,7 +66,12 @@ The downloads block is bounded by a single marker pair:
 The first generated update inserts the markers around the existing
 "Current downloads" block when it matches the known seven-row structure.
 Afterwards the region between the markers is regenerated from the admitted
-snapshot; anything outside is byte-preserved. Marker-free files whose block
+snapshot; anything outside is byte-preserved.
+
+"Verified release links as of <date>" records when the links last changed. A
+run whose regenerated region differs from the current one only in that date
+keeps the existing bytes: it plans no write, `--check` reports no drift, and
+the proposal step makes no commit and dispatches no CI. Marker-free files whose block
 does not match the expected structure, and files with duplicate or unbalanced
 markers, are refused.
 
@@ -84,7 +89,19 @@ markers, are refused.
 
 # Target another repository checkout
 ./scripts/update-release.sh --target terraphim-ai --root ../terraphim-ai
+
+# Pull request gate: fail only on drift the branch introduced
+./scripts/update-release.sh --check --root ../head --base-root ../merge-base
 ```
+
+With `--base-root`, a drifted file passes only when the merge base drifts on
+it too and the branch left it unchanged (ignoring the verification date).
+Such drift is printed as "pre-existing drift" and listed under
+`pre_existing_drift` in the receipt (outcome `pre-existing-drift`). A branch
+that edits a drifting managed file is held to the current releases. Both trees
+are planned from one snapshot. `validate.yml` runs this check on pull requests
+against the merge base of the branch head and the base branch tip, so a branch
+cut before a release is not failed for the release that landed after it.
 
 Exit codes: `0` success or already-current, `1` drift found in `--check`,
 `2` rejected inputs (conflicting metadata, downgrades, incomplete channels
@@ -104,6 +121,17 @@ proposes a normal reviewed pull request on branch `bot/release-updater`
 Generated commits in terraphim-clients must read back `verified` before the
 PR is touched — an unverified signature is a visible failure, never a silent
 unsigned fallback.
+
+The plan is derived from the default branch, so while a proposal is unmerged
+every run would propose it again. When `bot/release-updater` exists, the
+proposal step compares each planned file with the branch copy, ignoring the
+verification date, and drops files the branch already carries. If nothing is
+left and the managed PR is open, the outcome is `current`: no commit and no
+validation dispatch. If the PR is not open, it is opened on the existing
+branch head without a new commit.
+
+The website workflow runs daily (`17 4 * * *`) and on the
+`terraphim-release-published` repository_dispatch.
 
 If the update branch was changed by an unexpected actor or its head moved,
 the writer refuses and comments on the PR; a human resolves it. It never

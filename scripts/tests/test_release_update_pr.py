@@ -74,7 +74,14 @@ def base_transport(t: FakeTransport,
               {"object": {"sha": branch_head}})
         t.set(("GET", f"/repos/{REPO}/commits/{branch_head}"),
               {"author": {"login": branch_actor}})
+    head = branch_head or MAIN_SHA
+    t.set(("GET", f"/repos/{REPO}/contents/README.md"),
+          {"sha": "f" * 40})
+    t.set(("PUT", f"/repos/{REPO}/contents/README.md"),
+          {"commit": {"sha": NEW_COMMIT}})
     t.set(("GET", f"/repos/{REPO}/commits/{NEW_COMMIT}"),
+          {"parents": [{"sha": head}]})
+    t.set(("GET", f"/repos/{REPO}/git/commits/{NEW_COMMIT}"),
           {"verification": {"verified": verified,
                             "reason": "valid" if verified else "unsigned"}})
     t.set(("GET", f"/repos/{REPO}/pulls"),
@@ -188,19 +195,162 @@ class ProposalTests(unittest.TestCase):
         self.assertTrue(any(c.method == "POST" and "labels" in c.url
                             for c in t.calls))
 
-    def test_commit_uses_expected_head_and_base64(self):
+    def test_single_file_commit_via_contents_api(self):
+        # single-file plans commit via PUT /contents (GitHub-signed) with
+        # base64 content and the file sha on the update branch
         t = FakeTransport()
         base_transport(t, branch_head=PROPOSAL_SHA)
         pr.propose_update(REPO, plan(), transport=t)
-        gql = next(c for c in t.calls if c.graphql)
-        inp = gql.body["variables"]["input"]
-        self.assertEqual(inp["expectedHeadOid"], PROPOSAL_SHA)
-        self.assertEqual(inp["branch"]["repositoryNameWithOwner"], REPO)
+        put = next(c for c in t.calls if c.method == "PUT")
+        self.assertEqual(put.url, f"/repos/{REPO}/contents/README.md")
+        self.assertEqual(put.body["branch"], pr.UPDATE_BRANCH)
+        self.assertEqual(put.body["sha"], "f" * 40)
         import base64
-        self.assertEqual(
-            base64.b64decode(
-                inp["fileChanges"]["additions"][0]["contents"]),
-            b"readme bytes")
+        self.assertEqual(base64.b64decode(put.body["content"]), b"readme bytes")
+        self.assertFalse(any(c.graphql for c in t.calls))
+
+    def test_parent_mismatch_after_contents_commit_refuses(self):
+        # a moved branch between the head check and the PUT is caught by the
+        # parent readback and refused
+        t = FakeTransport()
+        base_transport(t, branch_head=PROPOSAL_SHA)
+        t.set(("GET", f"/repos/{REPO}/commits/{NEW_COMMIT}"),
+              {"parents": [{"sha": "0" * 40}]})
+        r = pr.propose_update(REPO, plan(), transport=t, require_signed=True)
+        self.assertEqual(r.outcome, "refused")
+        self.assertIn("moved", r.reason)
+        self.assertFalse(any(c.method == "POST" and c.url.endswith("/pulls")
+                             for c in t.calls))
+
+    def test_multi_file_signed_plan_refuses(self):
+        f1 = u.PlannedFile(path="README.md", original_sha256="0" * 64,
+                           proposed_sha256="1" * 64, proposed_bytes=b"a")
+        f2 = u.PlannedFile(path="OTHER.md", original_sha256="0" * 64,
+                           proposed_sha256="1" * 64, proposed_bytes=b"b")
+        p = u.UpdatePlan(target="terraphim-clients",
+                         checked_at="2026-10-18T00:00:00Z",
+                         admitted={"clients": "v1.21.22"}, files=(f1, f2))
+        t = FakeTransport()
+        base_transport(t, branch_head=PROPOSAL_SHA)
+        # the update branch has neither proposed version yet
+        t.not_found.add(("GET", f"/repos/{REPO}/contents/OTHER.md"))
+        r = pr.propose_update(REPO, p, transport=t, require_signed=True)
+        self.assertEqual(r.outcome, "refused")
+        self.assertIn("one", r.reason)
+
+
+README_DEC_2 = (b"# Site\n<!-- terraphim-downloads:start -->\n"
+                b"Verified release links as of 2 December 2026. Core services\n"
+                b"| Cursor plugin | [v0.2.7](u) | x |\n"
+                b"<!-- terraphim-downloads:end -->\n")
+README_DEC_3 = README_DEC_2.replace(b"2 December", b"3 December")
+
+
+def readme_plan(proposed: bytes):
+    f = u.PlannedFile(path="README.md", original_sha256="0" * 64,
+                      proposed_sha256="1" * 64, proposed_bytes=proposed)
+    return u.UpdatePlan(target="terraphim-clients",
+                        checked_at="2026-12-03T02:00:00Z",
+                        admitted={"cursor": "v0.2.7"}, files=(f,))
+
+
+def branch_readme(t: FakeTransport, content: bytes):
+    import base64
+    t.set(("GET", f"/repos/{REPO}/contents/README.md"),
+          {"sha": "f" * 40, "encoding": "base64",
+           "content": base64.encodebytes(content).decode()})
+
+
+class BotBranchComparisonTests(unittest.TestCase):
+    """The plan is derived from main; an open proposal on the update branch
+    must not be re-committed and re-dispatched when only the date differs."""
+
+    def test_date_only_difference_is_current_no_commit_no_dispatch(self):
+        t = FakeTransport()
+        base_transport(t, branch_head=PROPOSAL_SHA, open_pr=our_pr())
+        branch_readme(t, README_DEC_2)
+        r = pr.propose_update(REPO, readme_plan(README_DEC_3), transport=t,
+                              require_signed=True,
+                              validation_workflow="ci.yml")
+        self.assertEqual(r.outcome, "current")
+        self.assertEqual(r.pr_number, 7)
+        self.assertIsNone(r.commit_sha)
+        self.assertEqual(r.dispatched_workflows, [])
+        self.assertFalse(any(c.method == "PUT" for c in t.calls))
+        self.assertFalse(any(c.graphql for c in t.calls))
+        self.assertFalse(any("dispatches" in c.url for c in t.calls))
+
+    def test_link_difference_still_commits_and_dispatches(self):
+        t = FakeTransport()
+        base_transport(t, branch_head=PROPOSAL_SHA, open_pr=our_pr())
+        branch_readme(t, README_DEC_2.replace(b"v0.2.7", b"v0.2.6"))
+        r = pr.propose_update(REPO, readme_plan(README_DEC_3), transport=t,
+                              validation_workflow="ci.yml")
+        self.assertEqual(r.outcome, "reused")
+        self.assertEqual(r.commit_sha, NEW_COMMIT)
+        self.assertEqual(r.dispatched_workflows, ["ci.yml"])
+        put = next(c for c in t.calls if c.method == "PUT")
+        import base64
+        self.assertEqual(base64.b64decode(put.body["content"]), README_DEC_3)
+
+    def test_current_branch_without_open_pr_opens_pr_without_commit(self):
+        t = FakeTransport()
+        base_transport(t, branch_head=PROPOSAL_SHA, open_pr=None)
+        branch_readme(t, README_DEC_2)
+        r = pr.propose_update(REPO, readme_plan(README_DEC_3), transport=t,
+                              validation_workflow="ci.yml")
+        self.assertEqual(r.outcome, "proposed")
+        self.assertEqual(r.pr_number, 7)
+        self.assertEqual(r.commit_sha, PROPOSAL_SHA)
+        self.assertEqual(r.dispatched_workflows, ["ci.yml"])
+        self.assertFalse(any(c.method == "PUT" for c in t.calls))
+        self.assertTrue(any(c.method == "POST" and c.url.endswith("/pulls")
+                            for c in t.calls))
+
+    def test_current_unsigned_branch_without_open_pr_refused_when_signed(self):
+        t = FakeTransport()
+        base_transport(t, branch_head=PROPOSAL_SHA, open_pr=None)
+        branch_readme(t, README_DEC_2)
+        t.set(("GET", f"/repos/{REPO}/git/commits/{PROPOSAL_SHA}"),
+              {"verification": {"verified": False, "reason": "unsigned"}})
+        r = pr.propose_update(REPO, readme_plan(README_DEC_3), transport=t,
+                              require_signed=True,
+                              validation_workflow="ci.yml")
+        self.assertEqual(r.outcome, "refused")
+        self.assertFalse(r.commit_verified)
+        self.assertEqual(r.dispatched_workflows, [])
+        self.assertFalse(any(c.method == "POST" and c.url.endswith("/pulls")
+                             for c in t.calls))
+        self.assertFalse(any("dispatches" in c.url for c in t.calls))
+
+    def test_current_signed_branch_without_open_pr_opens_pr_when_signed(self):
+        t = FakeTransport()
+        base_transport(t, branch_head=PROPOSAL_SHA, open_pr=None)
+        branch_readme(t, README_DEC_2)
+        t.set(("GET", f"/repos/{REPO}/git/commits/{PROPOSAL_SHA}"),
+              {"verification": {"verified": True, "reason": "valid"}})
+        r = pr.propose_update(REPO, readme_plan(README_DEC_3), transport=t,
+                              require_signed=True,
+                              validation_workflow="ci.yml")
+        self.assertEqual(r.outcome, "proposed")
+        self.assertTrue(r.commit_verified)
+        self.assertEqual(r.dispatched_workflows, ["ci.yml"])
+        self.assertFalse(any(c.method == "PUT" for c in t.calls))
+
+    def test_new_branch_is_not_compared(self):
+        # no update branch yet: the proposal goes ahead from main
+        t = FakeTransport()
+        base_transport(t, branch_head=None)
+        r = pr.propose_update(REPO, readme_plan(README_DEC_3), transport=t)
+        self.assertEqual(r.outcome, "proposed")
+        self.assertEqual(r.commit_sha, NEW_COMMIT)
+
+    def test_branch_file_without_inline_content_counts_as_different(self):
+        t = FakeTransport()
+        base_transport(t, branch_head=PROPOSAL_SHA, open_pr=our_pr())
+        r = pr.propose_update(REPO, readme_plan(README_DEC_3), transport=t)
+        self.assertEqual(r.outcome, "reused")
+        self.assertEqual(r.commit_sha, NEW_COMMIT)
 
 
 class TransportTests(unittest.TestCase):

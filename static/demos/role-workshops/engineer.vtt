@@ -1,0 +1,92 @@
+WEBVTT
+
+1
+00:00:00.785 --> 00:00:02.921
+A member cancels the Markdown chooser.
+
+2
+00:00:02.921 --> 00:00:04.963
+Their open note disappears.
+
+3
+00:00:05.005 --> 00:00:07.900
+As the engineer, what would convince you
+the fix works?
+
+4
+00:00:08.962 --> 00:00:12.082
+On first launch, open an ordinary Markdown
+note.
+
+5
+00:00:12.135 --> 00:00:13.735
+All three roles are built in.
+
+6
+00:00:13.735 --> 00:00:16.512
+You can skip the repository, the
+configuration file,
+
+7
+00:00:16.535 --> 00:00:18.545
+and the workshop import.
+
+8
+00:00:18.552 --> 00:00:22.235
+Open the command palette and switch to
+Terraphim Engineer.
+
+9
+00:00:22.235 --> 00:00:24.562
+Select the phrase “check the release”.
+
+10
+00:00:24.562 --> 00:00:28.105
+Edit Alternatives opens “Verify a behaviour
+change”.
+
+11
+00:00:28.162 --> 00:00:30.837
+“Run the regression” is another way to find
+that action.
+
+12
+00:00:34.827 --> 00:00:38.988
+Read the knowledge graph from verification
+to candidate preparation.
+
+13
+00:00:38.988 --> 00:00:43.480
+Preparing a release candidate depends on
+verifying the behaviour change.
+
+14
+00:00:43.537 --> 00:00:46.512
+It needs the change set and a verification
+report.
+
+15
+00:00:47.567 --> 00:00:51.087
+In the workshop, open the sample note.
+
+16
+00:00:51.257 --> 00:00:53.979
+Open the chooser again, then cancel.
+
+17
+00:00:53.979 --> 00:00:56.737
+Check the text and the saved file.
+
+18
+00:00:56.860 --> 00:00:59.342
+Record the revision and both observations.
+
+19
+00:01:00.410 --> 00:01:03.923
+Hand the operator a candidate manifest
+linked to that report.
+
+20
+00:01:03.923 --> 00:01:06.655
+Someone else can identify exactly what you
+tested.

@@ -16,6 +16,12 @@ on:
 permissions:
   contents: read
 
+# A new push to a pull request supersedes its running validation. Pushes to
+# main and manual runs get a group of their own, so they are never cancelled.
+concurrency:
+  group: validate-${{ github.event_name == 'pull_request' && format('pr-{0}', github.event.pull_request.number) || format('run-{0}', github.run_id) }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+
 env:
   ZOLA_VERSION: "0.22.1"
 
@@ -124,11 +130,32 @@ jobs:
     steps:
       - name: Checkout repository
         uses: actions/checkout@v6
+        with:
+          fetch-depth: 0
 
+      # The checkout is the pull request merge commit: parent 1 is the base
+      # branch tip, parent 2 the branch head. The tooling runs from this
+      # checkout; the head and its merge base are only data.
+      - name: Export the branch head and its merge base
+        run: |
+          base_tip="$(git rev-parse HEAD^1)"
+          head_sha="$(git rev-parse HEAD^2)"
+          merge_base="$(git merge-base "$base_tip" "$head_sha")"
+          echo "base tip ${base_tip}, head ${head_sha}, merge base ${merge_base}"
+          git worktree add --detach "$RUNNER_TEMP/head" "$head_sha"
+          git worktree add --detach "$RUNNER_TEMP/merge-base" "$merge_base"
+
+      # Fails only on drift this branch introduced. Drift the merge base
+      # already had, in a file the branch left unchanged, is reported in the
+      # log and the receipt; the scheduled updater proposes the fix for main.
       - name: Detect drift between managed fields and admitted releases
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
-        run: python3 scripts/update_release.py --target website --check --receipt drift-receipt.json
+        run: |
+          python3 scripts/update_release.py --target website --check \
+            --root "$RUNNER_TEMP/head" \
+            --base-root "$RUNNER_TEMP/merge-base" \
+            --receipt drift-receipt.json
 
       - name: Upload drift receipt
         if: always()

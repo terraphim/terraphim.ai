@@ -1,0 +1,43 @@
+WEBVTT
+
+00:00:00.450 --> 00:00:04.638
+Our sample Linear ticket asks for one change: rename
+a workshop heading.
+
+00:00:04.638 --> 00:00:08.130
+Open the Desktop command palette and type “Linear to
+PR”.
+
+00:00:08.710 --> 00:00:13.882
+Choose the local GitHub checkout, enter the Linear
+issue key, and set the base branch to main.
+
+00:00:13.882 --> 00:00:16.006
+Select the agent and run the workflow.
+
+00:00:16.586 --> 00:00:19.154
+The agent changed the heading to “Workshop handoff”.
+
+00:00:19.154 --> 00:00:21.710
+A regression test checks the exact wording.
+
+00:00:21.710 --> 00:00:23.967
+It passed on the commit pushed to GitHub.
+
+00:00:24.547 --> 00:00:26.539
+Desktop reported pull request one.
+
+00:00:26.539 --> 00:00:31.545
+The agent added the link and the full commit
+identifier to the original Linear ticket.
+
+00:00:32.125 --> 00:00:34.345
+We ran it again from the same window.
+
+00:00:34.345 --> 00:00:37.585
+The retry found the open pull request and reused it.
+
+00:00:37.585 --> 00:00:41.255
+One pull request, one commit, and one delivery
+comment on the ticket.
+

@@ -6,6 +6,8 @@ date = 2026-04-04
 
 # Graph Embeddings
 
+> **Try it live:** [Graph Embeddings, Explained Interactively](/docs/graph-embeddings-interactive/) runs the actual `terraphim_rolegraph` Rust crate compiled to WebAssembly in your browser — matching, indexing and scoring with no server round-trips.
+
 Terraphim uses a fundamentally different approach to semantic search compared to traditional vector embeddings. Instead of dense numerical vectors, Terraphim leverages **graph structure embeddings** where ranking is determined by the number of synonyms and related concepts connected to a query term in the knowledge graph.
 
 ## What are Graph Embeddings in Terraphim?
@@ -35,9 +37,11 @@ total_rank = node.rank + edge.rank + document_rank
 ```
 
 Where:
-- **node.rank**: Number of connections to other concepts in the graph
-- **edge.rank**: Number of documents containing both connected concepts
-- **document.rank**: Base ranking score of the document
+- **node.rank**: Set to 1 when the first indexed pair creates the node, then up by one for each later endpoint update: once per pair that touches the concept, twice when the pair is the concept followed by itself
+- **edge.rank**: Currently always 1; it is set when the edge is created and not updated
+- **document_rank**: The per-document count stored on the edge for that pair (`edge.doc_hash[doc]`)
+
+The sum is taken once per edge that touches a matched concept and appears in the document, so documents with more distinct neighbours of the query concept score higher. Two known counting defects (first occurrence stored as 1 or 2 depending on insertion order; removal not fully restoring node rank) are described in [Counts That Are Really Length](/posts/counts-that-are-really-length/).
 
 ### Query Expansion
 
@@ -174,5 +178,5 @@ Enable graph embeddings in your config:
 ## Next Steps
 
 - [Quickstart Guide](/docs/quickstart) - Get started with Terraphim
-- [Configuration Guide](/docs/terraphim_config) - Configure roles and knowledge graphs
+- [Configuration Guide](/docs/terraphim-config/) - Configure roles and knowledge graphs
 - [Installation Guide](/docs/installation) - Install Terraphim on your system
