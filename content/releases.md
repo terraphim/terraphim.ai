@@ -10,11 +10,29 @@ paginate_by = 10
 
 Stay up-to-date with the latest Terraphim AI releases.
 
-## Latest Release: v1.21.22
+## Terraphim AI Desktop 0.7.0
 
-**Released:** 15 October 2026
+Gather Markdown checkboxes and linked Gitea, GitHub and Linear issues in a live task view. Plan a call for Today or Someday and follow its source back to the meeting. [Watch the 57-second release film](@/posts/desktop-070-live-task-views.md) · [Build the planner from two Markdown files](@/posts/plan-tasks-from-meeting-notes.md)
 
-[GitHub Releases](https://github.com/terraphim/terraphim-clients/releases/tag/v1.21.22) | [Release Notes](https://github.com/terraphim/terraphim-clients/releases/tag/v1.21.22)
+## Terraphim AI Desktop 0.6.0
+
+Create a personal knowledge role without leaving an unsaved document. Watch Engineering and Operations complete the same prefix and return different definitions for the same search after a role switch. [Watch the narrated demo and try it in your own draft](@/posts/desktop-060-command-palette-roles.md)
+
+## Terraphim AI Desktop 0.5.0
+
+Version 0.5.0 was released as an Apple silicon app, an Omarchy package and a portable Linux GTK build. Get the current release from the [Desktop download page](https://terraphim-skills.md/software/terraphim-desktop/). The public walkthrough follows a role switch from a Markdown checklist into its knowledge graph. [Installation and film](@/posts/desktop-050-macos-omarchy.md) · [Two-role handover tutorial](@/posts/change-desktop-knowledge-role.md)
+
+## Terraphim AI Desktop 0.2.0
+
+Terraphim AI Desktop 0.2.0 brings a knowledge trail to the Markdown editor. Follow a checklist line into its role definition, search matching passages with a keyboard-driven treemap and carry a citation back to the draft. Project commands can return copyable text, including JSON. Watch the walkthrough on the public blog. Version 0.2.0 was released for macOS and Linux. Get the current release from the [Desktop download page](https://terraphim-skills.md/software/terraphim-desktop/). [Read the post and watch the film](@/posts/desktop-knowledge-trail.md)
+
+<a href="/demos/desktop-knowledge-trail/announcements.md" download>Download the release announcements (Markdown)</a>
+
+## Latest Release: v3.1.3
+
+**Released:** 28 December 2026
+
+[GitHub Releases](https://github.com/terraphim/terraphim-clients/releases/tag/v3.1.3) | [Release Notes](https://github.com/terraphim/terraphim-clients/releases/tag/v3.1.3)
 
 ### Self-Update (recommended)
 
@@ -48,14 +66,14 @@ are still served for pre-1.21.15 clients.
 Download the latest archive for your platform directly:
 
 ```bash
-curl -fsSLO "https://downloads.terraphim.ai/terraphim-agent/terraphim-agent-1.21.22-x86_64-unknown-linux-gnu.tar.gz"
-tar -xzf terraphim-agent-1.21.22-*.tar.gz
+curl -fsSLO "https://downloads.terraphim.ai/terraphim-agent/terraphim-agent-3.1.3-x86_64-unknown-linux-gnu.tar.gz"
+tar -xzf terraphim-agent-3.1.3-*.tar.gz
 sudo mv terraphim-agent /usr/local/bin/
 ```
 
 ### Available Binaries
 
-v1.21.22 ships across three client tools:
+v3.1.3 ships across three client tools:
 
 - **`terraphim-agent`** — full CLI + REPL + TUI
 - **`terraphim-grep`** — intelligent hybrid search with RLM fallback
@@ -94,30 +112,27 @@ All Linux and macOS archives are **Ed25519-signed** and verified on install by t
 
 ### Installation
 
-{{< tabs >}}
-{{< tab "Self-update" >}}
+#### Self-update
 ```bash
 # Already have terraphim-agent?  Update in-place.
 terraphim-agent update
 terraphim-grep update
 ```
-{{< /tab >}}
-{{< tab "Universal installer" >}}
+
+#### Universal installer
 ```bash
 curl -fsSL https://raw.githubusercontent.com/terraphim/terraphim-ai/main/scripts/install.sh | bash
 ```
-{{< /tab >}}
-{{< tab "Cargo" >}}
+
+#### Cargo
 ```bash
 cargo install terraphim_agent --features repl-full
 ```
-{{< /tab >}}
-{{< tab "Homebrew" >}}
+
+#### Homebrew
 ```bash
 brew tap terraphim/terraphim && brew install terraphim-agent
 ```
-{{< /tab >}}
-{{< /tabs >}}
 
 [Installation Guide](/docs/installation)
 
@@ -131,7 +146,7 @@ View complete release history on [GitHub Releases (terraphim-clients)](https://g
 
 Stable releases are recommended for production use. They are thoroughly tested and signed. The self-updater fetches signed archives from `downloads.terraphim.ai` by default.
 
-**Latest Stable:** v1.21.22
+**Latest Stable:** v3.1.3
 
 ### Development
 
