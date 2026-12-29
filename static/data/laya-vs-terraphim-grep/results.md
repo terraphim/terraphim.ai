@@ -13,7 +13,7 @@ Data: 41 public items from the 28 Dec 2026 digest (3 RSS, 38 X), plus 16 synthet
 
 AUROC: Laya 0.590, recorded terraphim-grep score 0.753, rerun terraphim-grep score 0.665. Laya Brier score 0.270; 10-bin ECE 0.143.
 
-Laya's accuracy minus the recorded terraphim-grep accuracy was +26.8 percentage points (paired bootstrap 95% interval +7.3 to +46.3). Laya alone was correct on 15 items and the recorded baseline alone on 4. Laya discarded 15 irrelevant items that the intake filter had kept, but also discarded 4 of 10 relevant items.
+Laya's accuracy minus the recorded terraphim-grep accuracy was +26.8 percentage points (paired bootstrap 95% interval +7.3 to +46.3). Laya alone was correct on 15 items and the recorded baseline alone on 4. Using forced predictions at a relevance probability threshold of 0.5, Laya classified 15 irrelevant items retained by intake as irrelevant. It also classified 4 of 10 relevant items as irrelevant. At the configured confidence threshold of 0.8, it abstained on 39 of 41 relevance questions.
 
 On the 34 items without CJK characters, Laya accuracy was 50.0%, balanced accuracy 51.8% and recall 55.6%; recorded terraphim-grep accuracy was 26.5%. Only 2/41 relevance predictions reached confidence 0.8; all 2 were correct.
 
