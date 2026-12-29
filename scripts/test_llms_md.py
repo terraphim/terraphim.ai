@@ -1,5 +1,6 @@
 """Run: python3 -m unittest discover -s <this directory> -p 'test_llms_md.py'"""
 
+import re
 import sys
 import tempfile
 import unittest
@@ -281,6 +282,27 @@ class LlmsMdTest(unittest.TestCase):
                       (self.site / "jump.md").read_text())
         self.assertEqual(self.errors(),
                          ["jump.md: broken link https://example.test/jump.html#setup"])
+
+    def test_copy_button_labels_stay_out_of_commands(self):
+        shell = "curl -fsSL https://example.test/install.sh | bash"
+        chained = "brew tap a/b && brew install c"
+        full = "cargo install agent --features repl-full"
+        line = ('<div class="command-line"><span class="prompt-symbol">$</span>\n'
+                '<span class="prompt-text">{}</span>\n'
+                '<button class="copy-btn"{}>copy</button></div>')
+        rows = [(shell, f' data-copy="{shell}"'),
+                (chained, ' data-copy="brew tap a/b &amp;&amp; brew install c"'),
+                ("cargo install agent ...", f' data-copy="{full}"'),
+                ("pip install automata", "")]
+        self.write("install.html", "<html><body><main><h1>Install</h1>"
+                   + "".join(line.format(text, attr) for text, attr in rows)
+                   + "</main></body></html>")
+        self.build()
+        md = (self.site / "install.md").read_text()
+        self.assertEqual(re.findall(r"^\$ `(.*)`$", md, re.M),
+                         [shell, chained, full, "pip install automata"])
+        self.assertNotIn(" copy", md)
+        self.assertEqual(self.errors(), [])
 
     def test_new_page_without_markdown_fails(self):
         self.build()

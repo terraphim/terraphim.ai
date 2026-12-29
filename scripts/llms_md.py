@@ -79,11 +79,32 @@ def walk(node):
             yield from walk(kid)
 
 
+def class_names(node):
+    return set((node.attrs.get("class") or "").split())
+
+
+def copy_control(node):
+    """A copy-to-clipboard button: its label is not part of what it copies."""
+    return "copy-btn" in class_names(node) or (node.tag == "button" and "data-copy" in node.attrs)
+
+
+def restore_commands(tree):
+    """Make each command line show exactly what its copy button copies."""
+    for line in walk(tree):
+        if "command-line" not in class_names(line):
+            continue
+        copies = [n.attrs["data-copy"] for n in walk(line)
+                  if copy_control(n) and n.attrs.get("data-copy")]
+        texts = [n for n in walk(line) if "prompt-text" in class_names(n)]
+        if len(copies) == 1 and len(texts) == 1:
+            texts[0].kids = [copies[0]]
+
+
 def hidden(node):
     # The `hidden` attribute is not a reason to drop content: tab panels and
     # download lists carry it until a script reveals them.
     return (node.tag in DROP or node.attrs.get("aria-hidden") == "true"
-            or bool(DROP_CLASSES & set((node.attrs.get("class") or "").split())))
+            or copy_control(node) or bool(DROP_CLASSES & class_names(node)))
 
 
 # Tables that mark yes/partial/no with an icon alone would otherwise lose it.
@@ -162,7 +183,7 @@ def inline_element(node, base, space):
         return f" {' '.join(text_of(node).split())};"
     if tag == "img":
         return image(node, base)
-    if tag in ("code", "kbd", "samp"):
+    if tag in ("code", "kbd", "samp") or "prompt-text" in class_names(node):
         return code_span(node)
     if tag in BLOCK:
         return "\n\n" + blocks(node, base) + "\n\n"
@@ -316,6 +337,7 @@ def pages(site, excludes):
                and re.match(r"\s*[0-5]\s*;\s*url=", n.attrs.get("content", ""), re.I)
                for n in walk(tree)):
             continue
+        restore_commands(tree)
         url = rel[: -len("index.html")] if path.name == "index.html" else rel
         sibling = url.rstrip("/") + ".md"
         shipped = (url.endswith("/") and (site / sibling).is_file()
