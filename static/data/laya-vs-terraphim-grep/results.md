@@ -43,7 +43,7 @@ Verdict: **not supported**. Keep the existing intake filter.
 
 Laya's real-item accuracy minus the primary baseline was -12.2 percentage points (paired bootstrap 95% interval -26.8 to +2.4). Laya alone was correct on 3 real items and the baseline alone on 8.
 
-Reversing the options changed 17/57 topic predictions (29.8%), including 13/41 real items. Real-item topic ECE was 0.160. Only 3/41 real topic predictions reached confidence 0.8, with accuracy 66.7%. Laya never assigned "other" to a real item, although 11 of 41 real items had that reference label; it assigned fpf-systems-thinking to 6 real items, none of which had that reference label.
+The reversed-option pass changed 17/57 topic predictions (29.8%), including 13/41 real items. Repeated predictions were consistent on the checked subset. Because the reversed pass omitted the relevance question, the experiment does not isolate the effect of option order. Real-item topic ECE was 0.160. Only 3/41 real topic predictions reached confidence 0.8, with accuracy 66.7%. Laya never assigned "other" to a real item, although 11 of 41 real items had that reference label; it assigned fpf-systems-thinking to 6 real items, none of which had that reference label.
 
 Laya agreed with the stored digest topics on 48.8% of real items. The rerun terraphim-grep topics agreed with the primary baseline on 80.5%.
 
@@ -57,7 +57,7 @@ Criteria:
 - reversal changes at most 20 percent: **fail**
 - repeat consistent: **pass**
 
-Verdict: **not supported**. Laya did better on the simple synthetic controls, but was worse than terraphim-grep on real news and too sensitive to option order.
+Verdict: **not supported**. Laya did better on the simple synthetic controls, but was worse than terraphim-grep on real news and exceeded the reversed-pass change limit (which does not isolate option order).
 
 ## Runtime and verification
 

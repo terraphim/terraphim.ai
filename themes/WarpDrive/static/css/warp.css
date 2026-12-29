@@ -1789,6 +1789,21 @@ main { padding-top: 52px; }
   background: oklch(0.10 0.015 260 / 0.3);
 }
 
+.table-scroll {
+  max-width: 100%;
+  overflow-x: auto;
+  margin-bottom: 1.5rem;
+}
+
+.table-scroll:focus-visible {
+  outline: 2px solid var(--warp-blue);
+  outline-offset: 2px;
+}
+
+.prose .table-scroll table {
+  margin-bottom: 0;
+}
+
 .prose hr {
   border: none;
   border-top: 1px solid var(--border);

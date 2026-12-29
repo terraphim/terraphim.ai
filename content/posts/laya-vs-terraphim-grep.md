@@ -29,12 +29,16 @@ An earlier internal test from October 2026 found that a quantised Laya checkpoin
 We froze the [protocol](/data/laya-vs-terraphim-grep/experiment/protocol.md), [inputs](/data/laya-vs-terraphim-grep/experiment/inputs.json), [labels](/data/laya-vs-terraphim-grep/experiment/labels.json), [questions](/data/laya-vs-terraphim-grep/experiment/questions.json), and [reversed option order](/data/laya-vs-terraphim-grep/experiment/questions-reversed.json) before inference:
 
 - **Data:** 41 public items from one day's digest (3 RSS, 38 X; private email items excluded), every one of which had already passed the `terraphim-grep` intake threshold, plus 16 synthetic controls, two per topic.
-- **Laya:** v0.7.0 (`convaiinnovations/laya`, default 512-token context), zero-shot on CPU with 4 threads, with no fine-tuning, prompt tuning, or calibration. Each item got one relevance question, one eight-way topic question, and a second topic pass with reversed option order.
+- **Laya:** v0.7.0 (`convaiinnovations/laya`, default 512-token context), zero-shot on CPU with 4 threads, with no fine-tuning, prompt tuning, or calibration. Each item got one relevance question, one eight-way topic question, and a second, topic-only pass with reversed option order.
 - **terraphim-grep:** v1.21.22 expanding role-thesaurus concepts to synonyms, matching on word boundaries, and scoring from role weights, concept weights, and title hits, followed by deterministic topic mapping.
+
+The comparison scores Laya's forced predictions irrespective of abstention: an item counts as relevant at a relevance probability of 0.5 or more, and takes the highest-probability topic. At the configured confidence threshold (`min_confidence=0.8`), Laya marked 39 of 41 real relevance answers and 38 of 41 real topic answers as abstained, so it covered only 2 and 3 real items respectively.
 
 ## Relevance
 
 Of the 41 real items, 10 were labelled relevant in the daily review and 31 not relevant. Because every item had already cleared the intake threshold, items that intake rejected are absent from the evaluation. The recorded keep decision therefore had 24.4% precision and accuracy (31 false positives), and its 100% recall is only conditional retention within the accepted sample. It is not intake recall and says nothing about the intake false-negative rate. All recall and AUROC figures below are likewise conditional on this sample.
+
+<div class="table-scroll" tabindex="0" role="region" aria-label="Relevance results by system, scrollable table">
 
 | System | Accuracy | Balanced acc. | Recall (accepted sample) | AUROC |
 |---|---:|---:|---:|---:|
@@ -43,11 +47,15 @@ Of the 41 real items, 10 were labelled relevant in the daily review and 31 not r
 | terraphim-grep (rerun) | 43.9% | 52.7% | 70.0% (7/10) | 0.665 |
 | Always not relevant | 75.6% | 50.0% | 0.0% (0/10) | - |
 
-Laya dropped 15 irrelevant items that intake kept, raising raw accuracy over the recorded keep decision. It also missed 4 of 10 relevant items, and its ranking (AUROC 0.590) trailed both the recorded `terraphim-grep` score (0.753) and the rerun score on stored text (0.665). Excluding the 7 items with CJK characters gave 50.0% accuracy and 55.6% recall for Laya.
+</div>
+
+Laya's forced predictions dropped 15 irrelevant items that intake kept, raising raw accuracy over the recorded keep decision. It also missed 4 of 10 relevant items, and its ranking (AUROC 0.590) trailed both the recorded `terraphim-grep` score (0.753) and the rerun score on stored text (0.665). Excluding the 7 items with CJK characters gave 50.0% accuracy and 55.6% recall for Laya.
 
 The two `terraphim-grep` rows come from different runs. "Recorded" is the score and keep decision stored in the digest, held in [labels.json](/data/laya-vs-terraphim-grep/experiment/labels.json). "Rerun" is [baseline.py](/data/laya-vs-terraphim-grep/experiment/baseline.py) tagging the stored title and snippet again and applying the pipeline's threshold, with results in [baseline.json](/data/laya-vs-terraphim-grep/experiment/results/baseline.json). Of the 41 scores, 23 differ, all of them lower in the rerun, and the rerun kept 27 items against all 41 in the recorded decision. The package does not capture the exact input or configuration used at intake, so it cannot show why the scores differ.
 
 ## Topics and order sensitivity
+
+<div class="table-scroll" tabindex="0" role="region" aria-label="Topic results by set and system, scrollable table">
 
 | Set and system | Correct | Accuracy | Macro-F1 |
 |---|---:|---:|---:|
@@ -59,9 +67,11 @@ The two `terraphim-grep` rows come from different runs. "Recorded" is the score 
 | Synthetic, terraphim-grep | 10/16 | 62.5% | 0.614 |
 | Synthetic, Laya (reversed) | 9/16 | 56.2% | 0.468 |
 
+</div>
+
 Laya beat `terraphim-grep` on the synthetic controls (13/16 vs 10/16), but trailed on real items (16/41 vs 21/41 recorded and 23/41 rerun), just two items above the majority-class baseline (14/41). It never picked `other` on a real item despite 11 of 41 carrying that label, and assigned `fpf-systems-thinking` to 6 real items when none belonged there.
 
-Reversing option order changed 17 of 57 Laya predictions (29.8%), including 13 of 41 real items. Repeated runs with the same order were identical, so the shift came from option position rather than sampling noise.
+The reversed-option pass changed 17 of 57 topic predictions (29.8%), including 13 of 41 real items. Repeated predictions were consistent on the checked subset. Because the reversed pass omitted the relevance question, the experiment does not isolate the effect of option order.
 
 ## Runtime and memory
 
@@ -106,4 +116,4 @@ This does not rerun either classifier. From the public files, `verify.py` runs 1
 
 We are keeping `terraphim-grep` for news intake and topic assignment. Among items that intake had already accepted, explicit, inspectable knowledge-graph matching ranked relevance and assigned topics better than a zero-shot local decision model, and errors can be fixed directly in the thesaurus. This test did not measure how many relevant items intake misses.
 
-That is not a general claim that thesaurus matching beats learned models. Laya is Apache-2.0, runs locally, and handled the synthetic controls well. A fair follow-up would use several days of independently labelled news, separate splits for fine-tuning and calibration, and an option-order check from day one.
+That is not a general claim that thesaurus matching beats learned models. Laya is Apache-2.0, runs locally, and handled the synthetic controls well. A fair follow-up would use several days of independently labelled news, separate splits for fine-tuning and calibration, and an option-order check that changes nothing but the order.
