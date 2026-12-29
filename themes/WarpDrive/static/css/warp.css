@@ -1538,6 +1538,27 @@ main { padding-top: 52px; }
   transition: border-color var(--transition);
 }
 
+#community .newsletter { margin-top: 1.5rem; }
+
+.newsletter-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+}
+
+@media (max-width: 540px) {
+  .newsletter-links .btn {
+    width: 100%;
+    justify-content: center;
+    padding-inline: 0.75rem;
+  }
+}
+
+.newsletter-links a:focus-visible {
+  outline: 2px solid var(--warp-bright);
+  outline-offset: 3px;
+}
+
 .post-card:hover {
   border-color: var(--border-bright);
 }

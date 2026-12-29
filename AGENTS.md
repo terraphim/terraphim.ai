@@ -8,6 +8,10 @@ A [Zola](https://www.getzola.org/) static site for https://terraphim.ai. No root
 - `zola serve` — local dev server.
 - `./scripts/update-release.sh` — fetches the latest GitHub release via `gh` and updates version strings across `config.toml`, content, and theme files. Run before `zola build` when a new release drops.
 
+## Markdown versions and llms.txt
+- Every published page must have a Markdown version that is linked from `llms.txt`. CI and deploy run `bash scripts/llms-md.sh public <base-url>` after `zola build` and fail otherwise.
+- New pages are covered automatically. Only non-content files may be excluded, with the reason, in `scripts/llms-md.sh`.
+
 ## Deploy
 - Target: Cloudflare Pages.
 - Config: `wrangler.toml` (`pages_build_output_dir = "public"`).

@@ -54,6 +54,9 @@ jobs:
       - name: Verify generated editor assets before deployment
         run: python3 scripts/import-editor.py --verify --destination public/editor --manifest-sha256 "$EDITOR_MANIFEST_SHA256"
 
+      - name: Generate and verify Markdown pages and llms.txt
+        run: bash scripts/llms-md.sh public https://terraphim.ai
+
       - name: Load secrets from 1Password
         id: op-load-secrets
         uses: 1password/load-secrets-action@v2

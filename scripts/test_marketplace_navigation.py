@@ -19,8 +19,9 @@ DEEP_LINKS = [
     ("Terraphim Proxy", MARKET + "software/terraphim-proxy/"),
     ("Books", MARKET + "books/"),
     ("Context Engineering", MARKET + "books/context-engineering/"),
+    ("Mind Management in the Age of AI", MARKET + "books/mind-management-ai/"),
 ]
-REGIONS = ("topbar-nav", "nav-mobile-menu", "footer-marketplace", "prose")
+REGIONS = ("topbar-nav", "nav-mobile-menu", "footer-marketplace", "prose", "section-subtitle")
 VOID = {"area", "base", "br", "col", "embed", "hr", "img", "input", "link",
         "meta", "source", "track", "wbr"}
 
@@ -114,6 +115,11 @@ class MarketplaceNavigationTest(unittest.TestCase):
             MARKET + "books/",
             MARKET + "books/context-engineering/",
         }, links)
+
+    def test_homepage_leads_to_book_announcement_and_direct_edition(self):
+        post = "posts/mind-management-ai"
+        self.assertIn("https://terraphim.ai/" + post + "/", self.hrefs("", "section-subtitle"))
+        self.assertIn(MARKET + "books/mind-management-ai/", self.hrefs(post))
 
     def test_onboarding_stays_public_and_links_to_desktop(self):
         links = self.hrefs("posts/desktop-onboarding")
