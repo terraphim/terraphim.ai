@@ -1,0 +1,23 @@
+{
+  "checks": {
+    "frozen_files_unchanged": true,
+    "complete_unique_outputs": true,
+    "public_sources_only": true,
+    "inputs_match_public_source": true,
+    "relevance_labels_match_source": true,
+    "valid_probabilities": true,
+    "relevance_counts": true,
+    "auroc": true,
+    "brier": true,
+    "relevance_ece": true,
+    "topic_metrics": true,
+    "option_reversal": true,
+    "repeat_consistency": true,
+    "verdicts": true,
+    "pinned_code_and_cpu": true,
+    "model_hashes": true
+  },
+  "all_passed": true,
+  "max_repeat_relevance_difference": 0.0,
+  "scope": "Independent recomputation from saved predictions; the full model run was not repeated."
+}

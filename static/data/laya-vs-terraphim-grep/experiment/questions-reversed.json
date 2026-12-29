@@ -1,0 +1,16 @@
+{
+  "topic": {
+    "type": "choice",
+    "instructions": "What is the main topic of this news item?",
+    "criteria": {
+      "other": "something else, such as games, films, music, food, sports or general commentary",
+      "fpf-systems-thinking": "First Principles Framework and systems thinking",
+      "multi-agent-orchestration": "AI agents, coding agents, agent tools and coordination between agents",
+      "agent-security": "security, privacy attacks, vulnerabilities and safety of AI",
+      "rust": "Rust programming language and WebAssembly",
+      "local-first-deterministic-ai": "local offline AI, privacy, deterministic verification and evaluation",
+      "agent-memory": "memory and persistence for AI agents",
+      "knowledge-graphs": "knowledge graphs, ontologies, search and information retrieval"
+    }
+  }
+}

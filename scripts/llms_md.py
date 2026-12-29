@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Generate and verify Markdown versions of built HTML pages, plus llms.txt.
 
-  llms_md.py build SITE_DIR --base-url URL --title T --summary S [--exclude GLOB]...
+  llms_md.py build SITE_DIR --base-url URL --title T --summary S [--exclude GLOB]... [--list PATH]...
   llms_md.py check SITE_DIR --base-url URL [--exclude GLOB]...
 
 SITE_DIR is the built output that gets deployed, so new pages are covered
@@ -390,7 +390,16 @@ def page_sections(base, found, head):
     return sections
 
 
-def build(site, base, title, summary, excludes, authored=()):
+def listed_items(site, base, listed, head):
+    """llms.txt items for named Markdown files that are not page versions."""
+    for rel in listed:
+        link = urljoin(base, quote(rel))
+        if f"]({link})" not in head:
+            heading = re.search(r"^# +(.+)", (site / rel).read_text(encoding="utf-8"), re.M)
+            yield f"- [{label(heading[1] if heading else rel)}]({link})"
+
+
+def build(site, base, title, summary, excludes, authored=(), listed=()):
     found = list(pages(site, excludes))
     for path in stale_markdown(site, base, {md_rel for _, md_rel, _, _ in found}):
         path.unlink()
@@ -400,6 +409,8 @@ def build(site, base, title, summary, excludes, authored=()):
     for page in found:
         write_markdown(site, base, page, authored)
     sections = page_sections(base, found, head)
+    if items := list(listed_items(site, base, listed, head)):
+        sections.setdefault("Supplementary", []).extend(items)
     head = head or f"# {title}\n\n> {summary}"
     order = sorted(sections, key=lambda s: (s != "Pages", s))
     body = "\n\n".join(f"## {s}\n\n" + "\n".join(sections[s]) for s in order)
@@ -732,6 +743,8 @@ def main(argv=None):
     ap.add_argument("--title", default="")
     ap.add_argument("--summary", default="")
     ap.add_argument("--exclude", action="append", default=[])
+    ap.add_argument("--list", action="append", default=[],
+                    help="Markdown path to index in llms.txt as it is (build only)")
     ap.add_argument("--authored", action="append", default=[],
                     help="HTML glob whose existing Markdown is a hand-written source")
     ap.add_argument("--external-path", action="append", default=[],
@@ -745,7 +758,8 @@ def main(argv=None):
     if args.command == "build":
         if not args.title or not args.summary:
             ap.error("build needs --title and --summary")
-        n = build(args.site, base, args.title, args.summary, args.exclude, args.authored)
+        n = build(args.site, base, args.title, args.summary, args.exclude, args.authored,
+                  args.list)
         print(f"llms-md: wrote {n} Markdown pages and llms.txt")
         return 0
     known = known_pairs(args.known_broken)

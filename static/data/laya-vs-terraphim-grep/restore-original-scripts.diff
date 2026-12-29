@@ -1,0 +1,211 @@
+--- a/experiment/baseline.py
++++ b/experiment/baseline.py
+@@ -1,17 +1,11 @@
+ import json, sys, time, tempfile, importlib.util, subprocess, hashlib
+ from pathlib import Path
+ sys.dont_write_bytecode=True
+-def parse_json(text, source="<string>"):
+-    try:
+-        return json.JSONDecoder().decode(text)
+-    except json.JSONDecodeError:
+-        raise ValueError(f"invalid JSON in {source}")
+-
+ B=Path(__file__).resolve().parent
+ W=Path("/workspace/kimiko-workspace")
+ s=importlib.util.spec_from_file_location("nm",W/"bin/news-merge.py")
+ m=importlib.util.module_from_spec(s); s.loader.exec_module(m)
+-items=parse_json((B/"inputs.json").read_text(encoding="utf-8"), "inputs.json")["items"]
++items=json.loads((B/"inputs.json").read_text())["items"]
+ work=[dict(i,_title=i["title"],_text=i["snippet"]) for i in items]
+ t=time.perf_counter()
+ with tempfile.TemporaryDirectory(prefix="baseline-",dir="/workspace/laya-exp") as tmp:
+@@ -25,8 +19,8 @@
+  out[i["id"]]={"relevant":bool(v.get("tags")) and score>=m.THRESHOLD,"score":score,
+                "topic":m.topic_of(v),"tags":v.get("tags",[])}
+ binary=m.x.nt.CFG["terraphim_bin"]
+-meta={"binary":binary,"version":subprocess.check_output([binary,"--version"],text=True,timeout=60).strip(),
++meta={"binary":binary,"version":subprocess.check_output([binary,"--version"],text=True).strip(),
+  "sha256":hashlib.sha256(Path(binary).read_bytes()).hexdigest(),"seconds":elapsed,**stats}
+ (B/"results").mkdir(exist_ok=True)
+-(B/"results/baseline.json").write_text(json.dumps({"metadata":meta,"items":out},indent=2,ensure_ascii=False), encoding="utf-8")
++(B/"results/baseline.json").write_text(json.dumps({"metadata":meta,"items":out},indent=2,ensure_ascii=False))
+ print(json.dumps(meta))
+--- a/experiment/evaluate.py
++++ b/experiment/evaluate.py
+@@ -1,19 +1,13 @@
+ import json, math, statistics, random
+ from pathlib import Path
+ from collections import Counter
+-def parse_json(text, source="<string>"):
+-    try:
+-        return json.JSONDecoder().decode(text)
+-    except json.JSONDecodeError:
+-        raise ValueError(f"invalid JSON in {source}")
+-
+ B=Path(__file__).resolve().parent
+ R=B/"results"
+-def load(p): return parse_json(Path(p).read_text(encoding="utf-8"), p)
++def load(p): return json.loads(Path(p).read_text())
+ items=load(B/"inputs.json")["items"]
+ labels=load(B/"labels.json")
+ base=load(R/"baseline.json")
+-pred={r["id"]:r for r in (parse_json(l,"predictions.jsonl") for l in (R/"predictions.jsonl").read_text(encoding="utf-8").splitlines())}
++pred={r["id"]:r for r in map(json.loads,(R/"predictions.jsonl").read_text().splitlines())}
+ rev={r["id"]:r["result"] for r in load(R/"reversed.json")}
+ rep=load(R/"repeat.json")
+ assert set(pred)=={i["id"] for i in items}
+@@ -138,5 +132,5 @@
+ result={"relevance":rel,"topic":top,"runtime":runtime,
+  "criteria":{"relevance":rc,"topic":tc},
+  "verdict":{"relevance":"pass" if all(rc.values()) else "fail","topic":"pass" if all(tc.values()) else "fail"}}
+-(R/"metrics.json").write_text(json.dumps(result,indent=2,ensure_ascii=False), encoding="utf-8")
++(R/"metrics.json").write_text(json.dumps(result,indent=2,ensure_ascii=False))
+ print(json.dumps(result,indent=2,ensure_ascii=False))
+--- a/experiment/recheck.py
++++ b/experiment/recheck.py
+@@ -2,20 +2,14 @@
+ from pathlib import Path
+ import torch, laya
+ B = Path("/workspace/laya-exp/bundle")
+-def parse_json(text, source="<string>"):
+-    try:
+-        return json.JSONDecoder().decode(text)
+-    except json.JSONDecodeError:
+-        raise ValueError(f"invalid JSON in {source}")
+-
+ torch.set_num_threads(4)
+ torch.manual_seed(0)
+ agent = laya.load(str(B/"model"), device="cpu")
+-items = parse_json((B/"inputs.json").read_text(encoding="utf-8"), "inputs.json")["items"]
+-q = parse_json((B/"questions.json").read_text(encoding="utf-8"), "questions.json")
+-rq = parse_json((B/"questions-reversed.json").read_text(encoding="utf-8"), "questions-reversed.json")
+-pred = {r["id"]: r["result"] for r in (parse_json(l, "predictions.jsonl") for l in (B/"results/predictions.jsonl").read_text(encoding="utf-8").splitlines())}
+-rev = {r["id"]: r["result"] for r in parse_json((B/"results/reversed.json").read_text(encoding="utf-8"), "results/reversed.json")}
++items = json.loads((B/"inputs.json").read_text())["items"]
++q = json.loads((B/"questions.json").read_text())
++rq = json.loads((B/"questions-reversed.json").read_text())
++pred = {r["id"]: r["result"] for r in map(json.loads, (B/"results/predictions.jsonl").read_text().splitlines())}
++rev = {r["id"]: r["result"] for r in json.loads((B/"results/reversed.json").read_text())}
+ selected = [items[10], items[25], items[40], items[41], items[43], items[56]]
+ rows = []
+ for i in selected:
+@@ -28,6 +22,6 @@
+     same = a["topic"]["choice"] == old["topic"]["choice"] and b["topic"]["choice"] == rev[i["id"]]["answers"]["topic"]["choice"]
+     rows.append(dict(id=i["id"], same_topics=same, max_difference=max(d1,d2,d3), passed=same and max(d1,d2,d3)<=.001))
+ out = dict(items=rows, all_passed=all(r["passed"] for r in rows))
+-(B/"results/recheck.json").write_text(json.dumps(out, indent=2)+"\n", encoding="utf-8")
++(B/"results/recheck.json").write_text(json.dumps(out, indent=2)+"\n")
+ print(json.dumps(out))
+ sys.exit(0 if out["all_passed"] else 1)
+--- a/experiment/run_laya.py
++++ b/experiment/run_laya.py
+@@ -5,20 +5,14 @@
+ R = W / "results"
+ R.mkdir(exist_ok=True)
+ 
+-def parse_json(text, source="<string>"):
+-    try:
+-        return json.JSONDecoder().decode(text)
+-    except json.JSONDecodeError:
+-        raise ValueError(f"invalid JSON in {source}")
+-
+ def sha(p):
+     h = hashlib.sha256()
+-    with Path(p).open("rb") as f:
++    with open(p, "rb") as f:
+         for b in iter(lambda: f.read(1 << 20), b""):
+             h.update(b)
+     return h.hexdigest()
+ 
+-for line in (W/"frozen.sha256").read_text(encoding="utf-8").splitlines():
++for line in (W/"frozen.sha256").read_text().splitlines():
+     digest, name = line.split(None, 1)
+     if sha(W/name.strip()) != digest:
+         raise SystemExit("frozen file changed: " + name)
+@@ -32,9 +26,9 @@
+ t0=time.perf_counter()
+ agent=laya.load(str(model), device="cpu")
+ load_s=time.perf_counter()-t0
+-items=parse_json((W/"inputs.json").read_text(encoding="utf-8"), "inputs.json")["items"]
+-questions=parse_json((W/"questions.json").read_text(encoding="utf-8"), "questions.json")
+-reversed_q=parse_json((W/"questions-reversed.json").read_text(encoding="utf-8"), "questions-reversed.json")
++items=json.loads((W/"inputs.json").read_text())["items"]
++questions=json.loads((W/"questions.json").read_text())
++reversed_q=json.loads((W/"questions-reversed.json").read_text())
+ 
+ def predict(text,q):
+     return agent.predict(text,q,min_confidence=0.8)
+@@ -43,7 +37,7 @@
+ predict("Warm-up text.", questions)
+ 
+ out=[]
+-with (R/"predictions.jsonl").open("w", encoding="utf-8") as f:
++with open(R/"predictions.jsonl","w") as f:
+   for n,i in enumerate(items):
+     t=time.perf_counter()
+     res=predict(i["text"],questions)
+@@ -57,17 +51,17 @@
+ for i in items:
+     res=predict(i["text"],reversed_q)
+     rev.append({"id":i["id"],"result":res})
+-(R/"reversed.json").write_text(json.dumps(rev,ensure_ascii=False,indent=1,default=str), encoding="utf-8")
++(R/"reversed.json").write_text(json.dumps(rev,ensure_ascii=False,indent=1,default=str))
+ 
+ repeat=[]
+ for i in items[:5]:
+     repeat.append({"id":i["id"],"result":predict(i["text"],questions)})
+-(R/"repeat.json").write_text(json.dumps(repeat,ensure_ascii=False,indent=1,default=str), encoding="utf-8")
++(R/"repeat.json").write_text(json.dumps(repeat,ensure_ascii=False,indent=1,default=str))
+ 
+ meta={"python":sys.version,"platform":platform.platform(),"laya":getattr(laya,"__version__",None),
+  "torch":torch.__version__,"threads":torch.get_num_threads(),"device":str(getattr(agent,"device","cpu")),
+  "load_seconds":load_s,"max_rss_kib":resource.getrusage(resource.RUSAGE_SELF).ru_maxrss,
+  "model_files":{str(p.relative_to(model)):sha(p) for p in sorted(model.rglob("*")) if p.is_file()},
+- "code_commit":subprocess.check_output(["git","-C",str(W/"repo"),"rev-parse","HEAD"],text=True,timeout=60).strip() if (W/"repo").exists() else None,
+- "pip_freeze":subprocess.check_output([sys.executable,"-m","pip","freeze"],text=True,timeout=300).splitlines() if subprocess.run([sys.executable,"-m","pip","--version"],capture_output=True,timeout=60).returncode==0 else []}
+-(R/"metadata.json").write_text(json.dumps(meta,indent=2,default=str), encoding="utf-8")
++ "code_commit":subprocess.check_output(["git","-C",str(W/"repo"),"rev-parse","HEAD"],text=True).strip() if (W/"repo").exists() else None,
++ "pip_freeze":subprocess.check_output([sys.executable,"-m","pip","freeze"],text=True).splitlines() if subprocess.run([sys.executable,"-m","pip","--version"],capture_output=True).returncode==0 else []}
++(R/"metadata.json").write_text(json.dumps(meta,indent=2,default=str))
+--- a/experiment/verify.py
++++ b/experiment/verify.py
+@@ -4,27 +4,21 @@
+ 
+ B = Path(__file__).resolve().parent
+ R = B / "results"
+-def parse_json(text, source="<string>"):
+-    try:
+-        return json.JSONDecoder().decode(text)
+-    except json.JSONDecodeError:
+-        raise ValueError(f"invalid JSON in {source}")
+-
+-def load(p): return parse_json(Path(p).read_text(encoding="utf-8"), p)
++def load(p): return json.loads(Path(p).read_text())
+ def sha(p):
+     h = hashlib.sha256()
+-    with Path(p).open("rb") as f:
++    with open(p, "rb") as f:
+         for chunk in iter(lambda: f.read(1 << 20), b""):
+             h.update(chunk)
+     return h.hexdigest()
+ 
+ checks = {}
+-frozen = [l.split(None, 1) for l in (B/"frozen.sha256").read_text(encoding="utf-8").splitlines()]
++frozen = [l.split(None, 1) for l in (B/"frozen.sha256").read_text().splitlines()]
+ checks["frozen_files_unchanged"] = all(sha(B/n.strip()) == h for h, n in frozen)
+ items = load(B/"inputs.json")["items"]
+ labels = load(B/"labels.json")
+ base = load(R/"baseline.json")["items"]
+-rows = [parse_json(l, "predictions.jsonl") for l in (R/"predictions.jsonl").read_text(encoding="utf-8").splitlines()]
++rows = [json.loads(l) for l in (R/"predictions.jsonl").read_text().splitlines()]
+ pred = {r["id"]: r for r in rows}
+ rev = {r["id"]: r["result"] for r in load(R/"reversed.json")}
+ rep = load(R/"repeat.json")
+@@ -154,6 +148,6 @@
+ out = {"checks": checks, "all_passed": all(checks.values()),
+        "max_repeat_relevance_difference": delta,
+        "scope": "Independent recomputation from saved predictions; the full model run was not repeated."}
+-(R/"verification.json").write_text(json.dumps(out, indent=2)+"\n", encoding="utf-8")
++(R/"verification.json").write_text(json.dumps(out, indent=2)+"\n")
+ print(json.dumps(out, indent=2))
+ raise SystemExit(0 if out["all_passed"] else 1)

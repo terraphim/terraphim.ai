@@ -12,7 +12,12 @@ tool="$(dirname "$0")/llms_md.py"
 #   editor/vendor/*.md  third-party licence texts shipped with vendored Shoelace
 excludes=(--exclude 'json/index.html' --exclude 'json-ad/index.html' --exclude 'google2c00462d1b088b8d.html'
   --exclude 'demos/*.md' --exclude 'editor/vendor/*.md')
+# Supplementary documents published beside a post. They are not pages, so each
+# is named here to be indexed; any other unlisted Markdown still fails the check.
+laya=data/laya-vs-terraphim-grep
 python3 "$tool" build "$site" --base-url "$base" "${excludes[@]}" \
+  --list "$laya/results.md" --list "$laya/PUBLICATION-CHANGES.md" \
+  --list "$laya/experiment/README.md" --list "$laya/experiment/protocol.md" \
   --title "Terraphim AI" \
   --summary "Privacy-preserving, local-first AI assistant built on role-based knowledge graphs."
 python3 "$tool" check "$site" --base-url "$base" "${excludes[@]}"

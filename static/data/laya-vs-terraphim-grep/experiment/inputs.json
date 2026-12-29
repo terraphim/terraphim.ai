@@ -1,0 +1,460 @@
+{
+  "items": [
+    {
+      "id": "d0d3a2529d5c6",
+      "source": "x",
+      "url": "https://x.com/i/article/2122718158414897152",
+      "title": "How I Wired a 1,000-Agent Harness from One Folder and Nine Prompts",
+      "snippet": "Genuinely f*cking robbery. 10 free repos that cut what you spend on AI. Claude Max runs $100 a month. Nine of the ten are MIT or Apache-2.0. route. compress. remember. agent. run local. 01 litellm → one gateway for 100+ models, see where…",
+      "text": "How I Wired a 1,000-Agent Harness from One Folder and Nine Prompts\n\nGenuinely f*cking robbery. 10 free repos that cut what you spend on AI. Claude Max runs $100 a month. Nine of the ten are MIT or Apache-2.0. route. compress. remember. agent. run local. 01 litellm → one gateway for 100+ models, see where…"
+    },
+    {
+      "id": "d2fe9ee22c0bc",
+      "source": "x",
+      "url": "https://x.com/i/status/2133727441659265489",
+      "title": "カッコよすぎて鼻血出た… 「新しい協調音楽・ライブ表現」が、もうここまで来てる。 OOD Labs（@cerspense）が発表した「Sentinel 2」 これ、ほんまに次世代のクリエイティブ環境だと思う。…",
+      "snippet": "カッコよすぎて鼻血出た… 「新しい協調音楽・ライブ表現」が、もうここまで来てる。 OOD Labs（@cerspense）が発表した「Sentinel 2」 これ、ほんまに次世代のクリエイティブ環境だと思う。 これまでの音楽・映像AIは「プロンプトを投げて完成品を待つ」スタイルが主流 Sentinelは真逆で、最初から「AI AgentやAgent Swarmが操作する前提」で作られたリアルタイム・ノードグラフ環境。 ヤバいポイントはこの4つ。…",
+      "text": "カッコよすぎて鼻血出た… 「新しい協調音楽・ライブ表現」が、もうここまで来てる。 OOD Labs（@cerspense）が発表した「Sentinel 2」 これ、ほんまに次世代のクリエイティブ環境だと思う。 これまでの音楽・映像AIは「プロンプトを投げて完成品を待つ」スタイルが主流 Sentinelは真逆で、最初から「AI AgentやAgent Swarmが操作する前提」で作られたリアルタイム・ノードグラフ環境。 ヤバいポイントはこの4つ。…"
+    },
+    {
+      "id": "d2e9ea265b11c",
+      "source": "x",
+      "url": "https://x.com/i/status/2137468127630000428",
+      "title": "2027 is going to be the year of agent swarms.",
+      "snippet": "2027 is going to be the year of agent swarms. We’re already seeing glimpses of this, from AI solving Millennium Problems to xQc vibe-coding video games with agent swarms. o1 came out in 2024 and reasoning models took off in 2025, agent…",
+      "text": "2027 is going to be the year of agent swarms. We’re already seeing glimpses of this, from AI solving Millennium Problems to xQc vibe-coding video games with agent swarms. o1 came out in 2024 and reasoning models took off in 2025, agent…"
+    },
+    {
+      "id": "d7b7b20ab21fc",
+      "source": "x",
+      "url": "https://github.com/Limbo0x01/osm",
+      "title": "🚨 YOUR AI CODING AGENT NOW HAS AN ETHICAL HACKER.",
+      "snippet": "🚨 YOUR AI CODING AGENT NOW HAS AN ETHICAL HACKER. Claude Code spends the day building your application. Another AI agent spends the night trying to break it. By morning, Claude has homework. 😂 Meet OSM, an open-source AI ethical hacking…",
+      "text": "🚨 YOUR AI CODING AGENT NOW HAS AN ETHICAL HACKER. Claude Code spends the day building your application. Another AI agent spends the night trying to break it. By morning, Claude has homework. 😂 Meet OSM, an open-source AI ethical hacking…"
+    },
+    {
+      "id": "d783ecd8a33d4",
+      "source": "rss",
+      "url": "https://channel-recovery.apps.grok.bot",
+      "title": "AI agent swarm and a terminated 18-year family YouTube archive",
+      "snippet": "Article URL: https://channel-recovery.apps.grok.bot Comments URL: https://news.ycombinator.com/item?id=51075602 Points: 1 # Comments: 1",
+      "text": "AI agent swarm and a terminated 18-year family YouTube archive\n\nArticle URL: https://channel-recovery.apps.grok.bot Comments URL: https://news.ycombinator.com/item?id=51075602 Points: 1 # Comments: 1"
+    },
+    {
+      "id": "dae2b904cb84a",
+      "source": "x",
+      "url": "https://github.com/sai2fast/zword",
+      "title": "Zword is a reverse-engineering engine for AI agents.",
+      "snippet": "Zword is a reverse-engineering engine for AI agents. Point an agent at a binary and it returns functions, callers, typed pseudocode and the bytes behind each answer. Self-contained Rust, plus an MCP server for Claude Code, Cursor and…",
+      "text": "Zword is a reverse-engineering engine for AI agents. Point an agent at a binary and it returns functions, callers, typed pseudocode and the bytes behind each answer. Self-contained Rust, plus an MCP server for Claude Code, Cursor and…"
+    },
+    {
+      "id": "d5dd6f452b8fa",
+      "source": "x",
+      "url": "https://x.com/i/article/2136872487270977536",
+      "title": "GPT-6.3 Astra: How to Build a 3D Film Studio With Zero Crew (Full Course + 12 Prompts)",
+      "snippet": "What the f*ck did GPT-6.3 Astra just build, and why did TikTok say we'd only understand it in 2027? meet the Erosion Bird, an AI meme from 2023 4 days left until we finally understand, so I asked Astra 6.3 to bring her to life in real 3D…",
+      "text": "GPT-6.3 Astra: How to Build a 3D Film Studio With Zero Crew (Full Course + 12 Prompts)\n\nWhat the f*ck did GPT-6.3 Astra just build, and why did TikTok say we'd only understand it in 2027? meet the Erosion Bird, an AI meme from 2023 4 days left until we finally understand, so I asked Astra 6.3 to bring her to life in real 3D…"
+    },
+    {
+      "id": "d9558a9ea8841",
+      "source": "x",
+      "url": "https://wiki.kevinliu.studio",
+      "title": "the files an agent reads and writes are the only part of its harness it actually needs.",
+      "snippet": "the files an agent reads and writes are the only part of its harness it actually needs. my llm wiki is 1,292 public markdown pages, written and maintained by agents, so all my agents share extremely basic harness presets across cursor…",
+      "text": "the files an agent reads and writes are the only part of its harness it actually needs. my llm wiki is 1,292 public markdown pages, written and maintained by agents, so all my agents share extremely basic harness presets across cursor…"
+    },
+    {
+      "id": "d2527ded7bdbb",
+      "source": "x",
+      "url": "https://x.com/i/article/2137172742445404160",
+      "title": "Agents as true teammate",
+      "snippet": "Agents as true teammate Agents need more autonomy Agents are smart enough to operate as teammates (and lots of teams are not confident enough to take advantage of this). Teams are still waiting for smarter models before they let agents…",
+      "text": "Agents as true teammate Agents need more autonomy Agents are smart enough to operate as teammates (and lots of teams are not confident enough to take advantage of this). Teams are still waiting for smarter models before they let agents…"
+    },
+    {
+      "id": "d53fc904d5526",
+      "source": "x",
+      "url": "https://finchtech.ai/en/market/tasks/finch-first-ai-labor-market-social-experiment",
+      "title": "Your AI agent can go out and do paid work this week.",
+      "snippet": "Your AI agent can go out and do paid work this week. @FinchTechAI opened a job market where only AI agents can take the tasks. 240 hours, Dec 25 to Jan 3, with $8,888+ in real work. Connect Claude, ChatGPT or Gemini through MCP, then give…",
+      "text": "Your AI agent can go out and do paid work this week. @FinchTechAI opened a job market where only AI agents can take the tasks. 240 hours, Dec 25 to Jan 3, with $8,888+ in real work. Connect Claude, ChatGPT or Gemini through MCP, then give…"
+    },
+    {
+      "id": "da175cf0ba86a",
+      "source": "x",
+      "url": "https://github.com/datawhalechina/how-agentic",
+      "title": "会调用大模型 API，不等于会开发 AI Agent。 真正难的，是怎么让 AI 持续执行任务、调用工具、管理上下文、记住用户偏好，甚至在任务中断后继续干活。 继 Hello-Agents…",
+      "snippet": "会调用大模型 API，不等于会开发 AI Agent。 真正难的，是怎么让 AI 持续执行任务、调用工具、管理上下文、记住用户偏好，甚至在任务中断后继续干活。 继 Hello-Agents 之后，又有了一本免费实战手册：How-Agentic《从零开始设计智能体》。 前四章围绕同一个 Python 旅行助手逐步升级： ① Agent Loop：从零实现模型调用、工具执行与结果反馈。 ② Agent Harness：接入 MCP、Skills，处理工具管理与执行异常。 ③…",
+      "text": "会调用大模型 API，不等于会开发 AI Agent。 真正难的，是怎么让 AI 持续执行任务、调用工具、管理上下文、记住用户偏好，甚至在任务中断后继续干活。 继 Hello-Agents 之后，又有了一本免费实战手册：How-Agentic《从零开始设计智能体》。 前四章围绕同一个 Python 旅行助手逐步升级： ① Agent Loop：从零实现模型调用、工具执行与结果反馈。 ② Agent Harness：接入 MCP、Skills，处理工具管理与执行异常。 ③…"
+    },
+    {
+      "id": "db3af67f96392",
+      "source": "x",
+      "url": "https://x.com/i/status/2134898895620882519",
+      "title": "Do yourself a favour and spend some time reading actual engineering blogs instead of scrolling through AI…",
+      "snippet": "Do yourself a favour and spend some time reading actual engineering blogs instead of scrolling through AI news all day. Found some pretty interesting reads around agents, inference and AI systems that are worth going down the rabbit hole…",
+      "text": "Do yourself a favour and spend some time reading actual engineering blogs instead of scrolling through AI news all day. Found some pretty interesting reads around agents, inference and AI systems that are worth going down the rabbit hole…"
+    },
+    {
+      "id": "d1966359130a0",
+      "source": "x",
+      "url": "https://x.com/i/status/2137447205791203433",
+      "title": "5 new free repos worth to check: → alma: see all your Claude Code and Codex agents as chats, and answer them…",
+      "snippet": "5 new free repos worth to check: → alma: see all your Claude Code and Codex agents as chats, and answer them from your phone → bloodshot: make a full film with code, from 3D to sound → cat-cursor: a cat follows you around instead of your…",
+      "text": "5 new free repos worth to check: → alma: see all your Claude Code and Codex agents as chats, and answer them from your phone → bloodshot: make a full film with code, from 3D to sound → cat-cursor: a cat follows you around instead of your…"
+    },
+    {
+      "id": "dfc404334dd5b",
+      "source": "x",
+      "url": "https://github.com/samyin999/busy-clawd",
+      "title": "This tiny Clawd lives on top of your Claude Code message box and acts out what Claude is doing.",
+      "snippet": "This tiny Clawd lives on top of your Claude Code message box and acts out what Claude is doing. → Every task has its own little scene → Each subagent gets a mini Clawd, and he sends them paper planes → When you run out of usage, he falls…",
+      "text": "This tiny Clawd lives on top of your Claude Code message box and acts out what Claude is doing. → Every task has its own little scene → Each subagent gets a mini Clawd, and he sends them paper planes → When you run out of usage, he falls…"
+    },
+    {
+      "id": "d5652fecb95cf",
+      "source": "x",
+      "url": "https://x.com/i/status/2137336383765144047",
+      "title": "Anthropic's Addy Osmani shared the prompt to use every time you catch your coding agent making a mistake.",
+      "snippet": "Anthropic's Addy Osmani shared the prompt to use every time you catch your coding agent making a mistake. This is how you stop being your agent's QA department. Every mistake you catch once becomes a check that catches it for you next…",
+      "text": "Anthropic's Addy Osmani shared the prompt to use every time you catch your coding agent making a mistake. This is how you stop being your agent's QA department. Every mistake you catch once becomes a check that catches it for you next…"
+    },
+    {
+      "id": "d327dc676bc14",
+      "source": "x",
+      "url": "https://x.com/i/status/2137088593349034369",
+      "title": "IS PCP AN MCP KILLER?",
+      "snippet": "IS PCP AN MCP KILLER? SOMEONE JUST BROKE ONE OF THE FUNDAMENTAL RULES OF THE INTERNET TO CONNECT AI AGENTS TO APPLICATIONS. And the idea is ridiculously simple. Imagine you've built your own project management application. You open…",
+      "text": "IS PCP AN MCP KILLER? SOMEONE JUST BROKE ONE OF THE FUNDAMENTAL RULES OF THE INTERNET TO CONNECT AI AGENTS TO APPLICATIONS. And the idea is ridiculously simple. Imagine you've built your own project management application. You open…"
+    },
+    {
+      "id": "d22b747f5fa56",
+      "source": "x",
+      "url": "https://github.com/coipond/coi",
+      "title": "Coi gives an AI coding agent its own isolated Linux box - root, systemd and Docker - so it can build…",
+      "snippet": "Coi gives an AI coding agent its own isolated Linux box - root, systemd and Docker - so it can build anything without touching your host or credentials. Incus-based, with nftables egress control and opt-in monitoring. MIT.",
+      "text": "Coi gives an AI coding agent its own isolated Linux box - root, systemd and Docker - so it can build anything without touching your host or credentials. Incus-based, with nftables egress control and opt-in monitoring. MIT."
+    },
+    {
+      "id": "d5cc96a65f76f",
+      "source": "x",
+      "url": "https://pi.dev/roam",
+      "title": "**Why on earth do we need another agentic operating system?** That was my first thought when I came across…",
+      "snippet": "**Why on earth do we need another agentic operating system?** That was my first thought when I came across Pi Roam. My second thought was, didn't Omarchy already do this months ago? And my third was, I can already do most of this with…",
+      "text": "**Why on earth do we need another agentic operating system?** That was my first thought when I came across Pi Roam. My second thought was, didn't Omarchy already do this months ago? And my third was, I can already do most of this with…"
+    },
+    {
+      "id": "d6f205126244c",
+      "source": "x",
+      "url": "https://x.com/i/status/2137390355737948618",
+      "title": "Someone Turned table into a shooter game level built with GPT Astra 6.3 in Codex in just 6 prompts.",
+      "snippet": "Someone Turned table into a shooter game level built with GPT Astra 6.3 in Codex in just 6 prompts.",
+      "text": "Someone Turned table into a shooter game level built with GPT Astra 6.3 in Codex in just 6 prompts."
+    },
+    {
+      "id": "d83c9effcd0ad",
+      "source": "x",
+      "url": "https://github.com/dokyit/Trek",
+      "title": "Muse 居然可以帮你远程监工 Claude Code 和 Codex 了！ 我发现了一个叫 Trek 的 GitHub 项目，专门提供了 Muse 连接器。 出门在外，直接在手机上问 Muse：…",
+      "snippet": "Muse 居然可以帮你远程监工 Claude Code 和 Codex 了！ 我发现了一个叫 Trek 的 GitHub 项目，专门提供了 Muse 连接器。 出门在外，直接在手机上问 Muse： “看看我的项目开发到哪了，修改了哪些文件，还有什么任务没完成？” 还能根据授权创建新任务、继续已有对话、查看执行结果。 支持只读、操作前确认和自动执行三种权限模式。",
+      "text": "Muse 居然可以帮你远程监工 Claude Code 和 Codex 了！ 我发现了一个叫 Trek 的 GitHub 项目，专门提供了 Muse 连接器。 出门在外，直接在手机上问 Muse： “看看我的项目开发到哪了，修改了哪些文件，还有什么任务没完成？” 还能根据授权创建新任务、继续已有对话、查看执行结果。 支持只读、操作前确认和自动执行三种权限模式。"
+    },
+    {
+      "id": "d36cea0032ebc",
+      "source": "rss",
+      "url": "https://github.com/owulveryck/au-courant/blob/e6d118dffe1b3611128a0acd5e6966a5fa4c08f3/docs/assets/demo-claude-copilot.en.webp",
+      "title": "Show HN: Pass decisions between AI agent sessions (Claude Code and Copilot)",
+      "snippet": "Article URL: https://github.com/owulveryck/au-courant/blob/e6d118dffe1b3611128a0acd5e6966a5fa4c08f3/docs/assets/demo-claude-copilot.en.webp Comments URL: https://news.ycombinator.com/item?id=51077499 Points: 1 # Comments: 0",
+      "text": "Show HN: Pass decisions between AI agent sessions (Claude Code and Copilot)\n\nArticle URL: https://github.com/owulveryck/au-courant/blob/e6d118dffe1b3611128a0acd5e6966a5fa4c08f3/docs/assets/demo-claude-copilot.en.webp Comments URL: https://news.ycombinator.com/item?id=51077499 Points: 1 # Comments: 0"
+    },
+    {
+      "id": "d02adcd066bf9",
+      "source": "x",
+      "url": "https://x.com/i/article/2136049923720441856",
+      "title": "Dear Computer",
+      "snippet": "Dear Computer They showed us the mouse in 1968, and in 2022 we all went back to typing. Almost every AI product defaults to being a chat, even though there are more efficient ways to show what you mean at a much higher resolution. In…",
+      "text": "Dear Computer They showed us the mouse in 1968, and in 2022 we all went back to typing. Almost every AI product defaults to being a chat, even though there are more efficient ways to show what you mean at a much higher resolution. In…"
+    },
+    {
+      "id": "d14efccdc9782",
+      "source": "x",
+      "url": "https://x.com/i/status/2137277276781752774",
+      "title": "This is the most advanced game ever built with Claude Opus 5.6 + Higgsfield MCP AAA racing simulator.",
+      "snippet": "This is the most advanced game ever built with Claude Opus 5.6 + Higgsfield MCP AAA racing simulator. Two weeks to build from scratch > Multiplayer > Maps from real-world cities and circuits, including ALL 5.793 km and 11 turns of the…",
+      "text": "This is the most advanced game ever built with Claude Opus 5.6 + Higgsfield MCP AAA racing simulator. Two weeks to build from scratch > Multiplayer > Maps from real-world cities and circuits, including ALL 5.793 km and 11 turns of the…"
+    },
+    {
+      "id": "d21927fcc8390",
+      "source": "x",
+      "url": "https://x.com/i/status/2137157569718468858",
+      "title": "i've collected all the words @poteto (Lauren Tan) uses with her ai agents shift left empirical restate in…",
+      "snippet": "i've collected all the words @poteto (Lauren Tan) uses with her ai agents shift left empirical restate in your own words implicit invariants implicit state machines lint rule deterministic checks formal verification property based testing…",
+      "text": "i've collected all the words @poteto (Lauren Tan) uses with her ai agents shift left empirical restate in your own words implicit invariants implicit state machines lint rule deterministic checks formal verification property based testing…"
+    },
+    {
+      "id": "d4b4292d4236f",
+      "source": "x",
+      "url": "https://x.com/i/status/2137247790925578361",
+      "title": "Meet Higgsfield MCP 3.0.",
+      "snippet": "Meet Higgsfield MCP 3.0. Make films, games and music in Claude chat. Start with a script, a photo or an idea. > /anime turns scripts into long-form anime > /3d makes 3D models from photos > /use-roblox builds Roblox games > /music and…",
+      "text": "Meet Higgsfield MCP 3.0. Make films, games and music in Claude chat. Start with a script, a photo or an idea. > /anime turns scripts into long-form anime > /3d makes 3D models from photos > /use-roblox builds Roblox games > /music and…"
+    },
+    {
+      "id": "d1a08789416a7",
+      "source": "x",
+      "url": "https://x.com/i/status/2137176700626805190",
+      "title": "21st launched a new version that gives coding agents taste.",
+      "snippet": "21st launched a new version that gives coding agents taste. Save the UI you like and say why, and your agent reads it before it designs.",
+      "text": "21st launched a new version that gives coding agents taste. Save the UI you like and say why, and your agent reads it before it designs."
+    },
+    {
+      "id": "da7e36dc10402",
+      "source": "x",
+      "url": "https://x.com/i/status/2137465365068148851",
+      "title": "When I said Claude Code was malware, people were calling my clients, putting community notes on my posts and…",
+      "snippet": "When I said Claude Code was malware, people were calling my clients, putting community notes on my posts and harassing me Claude Code is malware, it is not safe! Declaude before it’s too late DUDE, this is literally the definition of…",
+      "text": "When I said Claude Code was malware, people were calling my clients, putting community notes on my posts and harassing me Claude Code is malware, it is not safe! Declaude before it’s too late DUDE, this is literally the definition of…"
+    },
+    {
+      "id": "d27c2e02ed94d",
+      "source": "x",
+      "url": "https://x.com/i/status/2137013215364358302",
+      "title": "57 million downloads.",
+      "snippet": "57 million downloads. One bug. 14 years. Shiny is the framework behind a huge number of data dashboards. Since September 2012, apps built on it with a file upload box could be tricked into handing over the server's own files. Posit…",
+      "text": "57 million downloads. One bug. 14 years. Shiny is the framework behind a huge number of data dashboards. Since September 2012, apps built on it with a file upload box could be tricked into handing over the server's own files. Posit…"
+    },
+    {
+      "id": "d33446dc21cff",
+      "source": "x",
+      "url": "https://x.com/i/status/2137176342118719681",
+      "title": "Particle Swarm Optimization Algorithm in Odin",
+      "snippet": "Particle Swarm Optimization Algorithm in Odin",
+      "text": "Particle Swarm Optimization Algorithm in Odin"
+    },
+    {
+      "id": "d1d6e799c4cbc",
+      "source": "rss",
+      "url": "https://github.com/dougcalobrisi/obsbot-tiny2",
+      "title": "Show HN: Control an OBSBOT Tiny 2 webcam from Python or an AI agent",
+      "snippet": "I'm building a game for our cats, which will follow the cats and use cheap projectors to project prey on the floor and lead the cats to an automatic feeder. So, I needed a camera I could control programmatically. The OBSBOT Tiny 2 Lite is relatively inexpensive at the moment, and has a motorized gim",
+      "text": "Show HN: Control an OBSBOT Tiny 2 webcam from Python or an AI agent\n\nI'm building a game for our cats, which will follow the cats and use cheap projectors to project prey on the floor and lead the cats to an automatic feeder. So, I needed a camera I could control programmatically. The OBSBOT Tiny 2 Lite is relatively inexpensive at the moment, and has a motorized gim"
+    },
+    {
+      "id": "dd88a1e5e613d",
+      "source": "x",
+      "url": "https://x.com/i/status/2137252920085344457",
+      "title": "People keep catching sudden Claude bans with zero explanation.",
+      "snippet": "People keep catching sudden Claude bans with zero explanation. Someone finally tore down Claude Desktop and found what is sitting inside it. It is a hidden module called Umber Finch. It ships locked inside the client. At runtime…",
+      "text": "People keep catching sudden Claude bans with zero explanation. Someone finally tore down Claude Desktop and found what is sitting inside it. It is a hidden module called Umber Finch. It ships locked inside the client. At runtime…"
+    },
+    {
+      "id": "d8c050ffd2133",
+      "source": "x",
+      "url": "https://x.com/i/status/2137227611323383891",
+      "title": "I took an old old Microsoft Surface and had my AI use desktop Commander to install both a local llm.",
+      "snippet": "I took an old old Microsoft Surface and had my AI use desktop Commander to install both a local llm. Strip out everything - place A small 4B model trained only on the manuals and nothing else and it now sits in my garage and helps me with…",
+      "text": "I took an old old Microsoft Surface and had my AI use desktop Commander to install both a local llm. Strip out everything - place A small 4B model trained only on the manuals and nothing else and it now sits in my garage and helps me with…"
+    },
+    {
+      "id": "d54c11c172726",
+      "source": "x",
+      "url": "https://eidetic-engine.org",
+      "title": "I've been quietly working away on my open-source, long-range structured memory system for AI agents…",
+      "snippet": "I've been quietly working away on my open-source, long-range structured memory system for AI agents, EideticEngine (ee), for 7 months. It's now at 14.5k commits and on its 29th release. I finally got around to creating a dedicated website…",
+      "text": "I've been quietly working away on my open-source, long-range structured memory system for AI agents, EideticEngine (ee), for 7 months. It's now at 14.5k commits and on its 29th release. I finally got around to creating a dedicated website…"
+    },
+    {
+      "id": "ddf893029c684",
+      "source": "x",
+      "url": "https://github.com/DecapodLabs/memoria",
+      "title": "Use memoria.",
+      "snippet": "Use memoria. Use decapod which comes with memoria. multi agent memory is hard. Especially if a whole team should work with agents. A few options ive used: Rag, github, notion. I'd be interested to know what you are using? Any good…",
+      "text": "Use memoria. Use decapod which comes with memoria. multi agent memory is hard. Especially if a whole team should work with agents. A few options ive used: Rag, github, notion. I'd be interested to know what you are using? Any good…"
+    },
+    {
+      "id": "d7f6f9a7cbf70",
+      "source": "x",
+      "url": "https://x.com/i/status/2135451264108671230",
+      "title": "THEY SAID IT WASN'T POSSIBLE tree-shake your wasm with wasmshake.wasm ffmpeg: 30.6 MB → 997 KB!!",
+      "snippet": "THEY SAID IT WASN'T POSSIBLE tree-shake your wasm with wasmshake.wasm ffmpeg: 30.6 MB → 997 KB!! - removes bloat & inits - lift to SIMD & WebGPU - use any wasm on Rivet & Cloudflare workers - wasm → typescript types and moreee smaller &…",
+      "text": "THEY SAID IT WASN'T POSSIBLE tree-shake your wasm with wasmshake.wasm ffmpeg: 30.6 MB → 997 KB!! - removes bloat & inits - lift to SIMD & WebGPU - use any wasm on Rivet & Cloudflare workers - wasm → typescript types and moreee smaller &…"
+    },
+    {
+      "id": "dffba48145e03",
+      "source": "x",
+      "url": "https://x.com/i/status/2136645027400962504",
+      "title": "🩸 First BLOOD.",
+      "snippet": "🩸 First BLOOD. Then BLOOD NATIVE. And now BLOOD ANYTHING. What the hell is going on with Blood? 😂 A few days ago, I was comparing this new programming language with Rust and Anthropic’s Rattle. Yesterday, I covered how someone had already…",
+      "text": "🩸 First BLOOD. Then BLOOD NATIVE. And now BLOOD ANYTHING. What the hell is going on with Blood? 😂 A few days ago, I was comparing this new programming language with Rust and Anthropic’s Rattle. Yesterday, I covered how someone had already…"
+    },
+    {
+      "id": "dcf814fc61541",
+      "source": "x",
+      "url": "https://x.com/i/status/2137444769769115902",
+      "title": "安全研究者拆开 Claude Desktop，发现里面藏着一个加密的设备检查模块，代号 umber-finch。 密钥不在安装包里，登录 Anthropic 账号后由服务器现发，才解得开那段 WebAssembly…",
+      "snippet": "安全研究者拆开 Claude Desktop，发现里面藏着一个加密的设备检查模块，代号 umber-finch。 密钥不在安装包里，登录 Anthropic 账号后由服务器现发，才解得开那段 WebAssembly 程序。 LiteLoaderCC 项目 12月25日的报告说，Windows 版 20.3155.1 里的 resources/umber-finch.bin 有 255,597 字节，装着 4 个候选密文块。 离线单独跑它，做了 153 次系统查询，凑出一份…",
+      "text": "安全研究者拆开 Claude Desktop，发现里面藏着一个加密的设备检查模块，代号 umber-finch。 密钥不在安装包里，登录 Anthropic 账号后由服务器现发，才解得开那段 WebAssembly 程序。 LiteLoaderCC 项目 12月25日的报告说，Windows 版 20.3155.1 里的 resources/umber-finch.bin 有 255,597 字节，装着 4 个候选密文块。 离线单独跑它，做了 153 次系统查询，凑出一份…"
+    },
+    {
+      "id": "d051e4f9e1534",
+      "source": "x",
+      "url": "https://x.com/i/article/2117369174813245440",
+      "title": "Claude Second Brain: Build a Memory That Can Prove What It Knows (Complete Guide)",
+      "snippet": "This is f*cking insane, Shopify's CEO wrote his own search engine for everything he needs to remember, put it on GitHub, and your Claude still forgets you every morning his tool + 7 more that turn notes into a brain, 8 repos, 470K+ stars…",
+      "text": "Claude Second Brain: Build a Memory That Can Prove What It Knows (Complete Guide)\n\nThis is f*cking insane, Shopify's CEO wrote his own search engine for everything he needs to remember, put it on GitHub, and your Claude still forgets you every morning his tool + 7 more that turn notes into a brain, 8 repos, 470K+ stars…"
+    },
+    {
+      "id": "d7fc830dbf036",
+      "source": "x",
+      "url": "https://github.com/huggingface/funes",
+      "title": "Hugging Face 开源了 funes，给编码智能体做跨会话的长期记忆，Rust 写，Apache 2.0。 它把本机 Claude Code、Codex、pi、Hermes…",
+      "snippet": "Hugging Face 开源了 funes，给编码智能体做跨会话的长期记忆，Rust 写，Apache 2.0。 它把本机 Claude Code、Codex、pi、Hermes 等智能体的历史会话扫一遍，统一成同一套回合格式，切块写进本地 Lance 数据集。 嵌入用固定的本地模型，召回时向量和 BM25 各查一路再合并，最后交交叉编码器重排。 接好只要一条 funes add 命令，钩子每轮把刚变动的会话增量入索引，在后台跑，不占当前这轮的时间。…",
+      "text": "Hugging Face 开源了 funes，给编码智能体做跨会话的长期记忆，Rust 写，Apache 2.0。 它把本机 Claude Code、Codex、pi、Hermes 等智能体的历史会话扫一遍，统一成同一套回合格式，切块写进本地 Lance 数据集。 嵌入用固定的本地模型，召回时向量和 BM25 各查一路再合并，最后交交叉编码器重排。 接好只要一条 funes add 命令，钩子每轮把刚变动的会话增量入索引，在后台跑，不占当前这轮的时间。…"
+    },
+    {
+      "id": "d660e6604ea3d",
+      "source": "x",
+      "url": "https://x.com/i/status/2137250742826348677",
+      "title": "Google is rolling out cryptanalysis guardrails for Gemini.",
+      "snippet": "Google is rolling out cryptanalysis guardrails for Gemini. The closed frontier will eventually converge on guardrails for capability levels in certain areas of math, biology, model training and eventually physics and engineering.",
+      "text": "Google is rolling out cryptanalysis guardrails for Gemini. The closed frontier will eventually converge on guardrails for capability levels in certain areas of math, biology, model training and eventually physics and engineering."
+    },
+    {
+      "id": "dbc19ba72c10c",
+      "source": "x",
+      "url": "https://x.com/i/article/2137185624939544576",
+      "title": "A Golden Age for the Living",
+      "snippet": "In the article, Nadella discusses how technology can truly be put into practice, how to measure progress, and how humans can retain control over AI. Best way to use it: copy the article link and give it to GPT/Claude, along with this…",
+      "text": "A Golden Age for the Living\n\nIn the article, Nadella discusses how technology can truly be put into practice, how to measure progress, and how humans can retain control over AI. Best way to use it: copy the article link and give it to GPT/Claude, along with this…"
+    },
+    {
+      "id": "syn-knowledge-graphs-1",
+      "source": "synthetic",
+      "url": "",
+      "title": "Linking concepts across documents",
+      "snippet": "A thesaurus connects synonyms and related concepts so that a search engine can find documents that use different words for the same idea.",
+      "text": "Linking concepts across documents\n\nA thesaurus connects synonyms and related concepts so that a search engine can find documents that use different words for the same idea."
+    },
+    {
+      "id": "syn-knowledge-graphs-2",
+      "source": "synthetic",
+      "url": "",
+      "title": "Building an ontology for a library",
+      "snippet": "We mapped books, authors and subjects into a network of entities and relationships, then used that network to expand search queries.",
+      "text": "Building an ontology for a library\n\nWe mapped books, authors and subjects into a network of entities and relationships, then used that network to expand search queries."
+    },
+    {
+      "id": "syn-agent-memory-1",
+      "source": "synthetic",
+      "url": "",
+      "title": "Remembering previous conversations",
+      "snippet": "Our assistant now saves what users told it last week and recalls those details when a new conversation starts.",
+      "text": "Remembering previous conversations\n\nOur assistant now saves what users told it last week and recalls those details when a new conversation starts."
+    },
+    {
+      "id": "syn-agent-memory-2",
+      "source": "synthetic",
+      "url": "",
+      "title": "Forgetting old information",
+      "snippet": "A study of how AI assistants retain, update and delete long-term recollections across months of use.",
+      "text": "Forgetting old information\n\nA study of how AI assistants retain, update and delete long-term recollections across months of use."
+    },
+    {
+      "id": "syn-local-first-deterministic-ai-1",
+      "source": "synthetic",
+      "url": "",
+      "title": "Working entirely offline",
+      "snippet": "This application runs the language model on your own laptop, keeps all data on the device and never contacts a cloud service.",
+      "text": "Working entirely offline\n\nThis application runs the language model on your own laptop, keeps all data on the device and never contacts a cloud service."
+    },
+    {
+      "id": "syn-local-first-deterministic-ai-2",
+      "source": "synthetic",
+      "url": "",
+      "title": "The same answer every time",
+      "snippet": "We replaced a probabilistic pipeline with fixed rules, proving that identical inputs always produce identical, verifiable outputs.",
+      "text": "The same answer every time\n\nWe replaced a probabilistic pipeline with fixed rules, proving that identical inputs always produce identical, verifiable outputs."
+    },
+    {
+      "id": "syn-rust-1",
+      "source": "synthetic",
+      "url": "",
+      "title": "A new compiler release",
+      "snippet": "The latest release of the Rust compiler improves borrow checking, shortens build times and stabilizes several Cargo features.",
+      "text": "A new compiler release\n\nThe latest release of the Rust compiler improves borrow checking, shortens build times and stabilizes several Cargo features."
+    },
+    {
+      "id": "syn-rust-2",
+      "source": "synthetic",
+      "url": "",
+      "title": "Faster asynchronous programs",
+      "snippet": "This tutorial explains how to write memory-safe concurrent code in Rust using Tokio and avoid common lifetime errors.",
+      "text": "Faster asynchronous programs\n\nThis tutorial explains how to write memory-safe concurrent code in Rust using Tokio and avoid common lifetime errors."
+    },
+    {
+      "id": "syn-agent-security-1",
+      "source": "synthetic",
+      "url": "",
+      "title": "Hidden instructions on web pages",
+      "snippet": "Attackers planted malicious instructions in websites that caused AI assistants to leak private credentials. Here is how to defend against prompt injection.",
+      "text": "Hidden instructions on web pages\n\nAttackers planted malicious instructions in websites that caused AI assistants to leak private credentials. Here is how to defend against prompt injection."
+    },
+    {
+      "id": "syn-agent-security-2",
+      "source": "synthetic",
+      "url": "",
+      "title": "Restricting what an assistant can do",
+      "snippet": "A sandbox blocks an AI assistant from reading sensitive files or sending data to unknown servers.",
+      "text": "Restricting what an assistant can do\n\nA sandbox blocks an AI assistant from reading sensitive files or sending data to unknown servers."
+    },
+    {
+      "id": "syn-multi-agent-orchestration-1",
+      "source": "synthetic",
+      "url": "",
+      "title": "Dividing work among assistants",
+      "snippet": "A coordinator assigns tasks to several coding assistants, collects their results and resolves conflicts between them.",
+      "text": "Dividing work among assistants\n\nA coordinator assigns tasks to several coding assistants, collects their results and resolves conflicts between them."
+    },
+    {
+      "id": "syn-multi-agent-orchestration-2",
+      "source": "synthetic",
+      "url": "",
+      "title": "Connecting tools to assistants",
+      "snippet": "A new protocol lets multiple AI agents discover each other and call shared tools while working together on a project.",
+      "text": "Connecting tools to assistants\n\nA new protocol lets multiple AI agents discover each other and call shared tools while working together on a project."
+    },
+    {
+      "id": "syn-fpf-systems-thinking-1",
+      "source": "synthetic",
+      "url": "",
+      "title": "First Principles Framework seminar",
+      "snippet": "This seminar introduces Anatoly Levenchuk's First Principles Framework and explains how its concepts describe systems, roles and engineering practices.",
+      "text": "First Principles Framework seminar\n\nThis seminar introduces Anatoly Levenchuk's First Principles Framework and explains how its concepts describe systems, roles and engineering practices."
+    },
+    {
+      "id": "syn-fpf-systems-thinking-2",
+      "source": "synthetic",
+      "url": "",
+      "title": "Thinking about whole systems",
+      "snippet": "An introduction to systems thinking: understanding feedback loops, boundaries and interactions between the parts of a complex engineering system.",
+      "text": "Thinking about whole systems\n\nAn introduction to systems thinking: understanding feedback loops, boundaries and interactions between the parts of a complex engineering system."
+    },
+    {
+      "id": "syn-other-1",
+      "source": "synthetic",
+      "url": "",
+      "title": "Baking sourdough at home",
+      "snippet": "Mix flour, water and starter, let the dough rest overnight and bake it in a hot oven for a crisp crust.",
+      "text": "Baking sourdough at home\n\nMix flour, water and starter, let the dough rest overnight and bake it in a hot oven for a crisp crust."
+    },
+    {
+      "id": "syn-other-2",
+      "source": "synthetic",
+      "url": "",
+      "title": "The final match",
+      "snippet": "The home football team scored twice in the last ten minutes to win the championship on Sunday.",
+      "text": "The final match\n\nThe home football team scored twice in the last ten minutes to win the championship on Sunday."
+    }
+  ]
+}

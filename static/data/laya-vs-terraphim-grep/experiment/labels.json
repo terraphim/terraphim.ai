@@ -1,0 +1,451 @@
+{
+  "d0d3a2529d5c6": {
+    "relevant": true,
+    "classification": "already covered",
+    "stored_topic": "multi-agent-orchestration",
+    "topic": "multi-agent-orchestration",
+    "recorded_score": 14.18,
+    "recorded_kept": true,
+    "recorded_topic": "multi-agent-orchestration"
+  },
+  "d2fe9ee22c0bc": {
+    "relevant": false,
+    "classification": "not relevant",
+    "stored_topic": "multi-agent-orchestration",
+    "topic": "other",
+    "recorded_score": 7.92,
+    "recorded_kept": true,
+    "recorded_topic": "multi-agent-orchestration"
+  },
+  "d2e9ea265b11c": {
+    "relevant": false,
+    "classification": "not relevant",
+    "stored_topic": "multi-agent-orchestration",
+    "topic": "multi-agent-orchestration",
+    "recorded_score": 8.93,
+    "recorded_kept": true,
+    "recorded_topic": "multi-agent-orchestration"
+  },
+  "d7b7b20ab21fc": {
+    "relevant": false,
+    "classification": "not relevant",
+    "stored_topic": "multi-agent-orchestration",
+    "topic": "agent-security",
+    "recorded_score": 6.67,
+    "recorded_kept": true,
+    "recorded_topic": "multi-agent-orchestration"
+  },
+  "d783ecd8a33d4": {
+    "relevant": false,
+    "classification": "not relevant",
+    "stored_topic": "multi-agent-orchestration",
+    "topic": "multi-agent-orchestration",
+    "recorded_score": 7.7,
+    "recorded_kept": true,
+    "recorded_topic": "multi-agent-orchestration"
+  },
+  "dae2b904cb84a": {
+    "relevant": false,
+    "classification": "not relevant",
+    "stored_topic": "multi-agent-orchestration",
+    "topic": "multi-agent-orchestration",
+    "recorded_score": 5.42,
+    "recorded_kept": true,
+    "recorded_topic": "multi-agent-orchestration"
+  },
+  "d5dd6f452b8fa": {
+    "relevant": false,
+    "classification": "not relevant",
+    "stored_topic": "multi-agent-orchestration",
+    "topic": "other",
+    "recorded_score": 5.35,
+    "recorded_kept": true,
+    "recorded_topic": "multi-agent-orchestration"
+  },
+  "d9558a9ea8841": {
+    "relevant": true,
+    "classification": "already covered",
+    "stored_topic": "multi-agent-orchestration",
+    "topic": "agent-memory",
+    "recorded_score": 4.67,
+    "recorded_kept": true,
+    "recorded_topic": "multi-agent-orchestration"
+  },
+  "d2527ded7bdbb": {
+    "relevant": false,
+    "classification": "not relevant",
+    "stored_topic": "multi-agent-orchestration",
+    "topic": "multi-agent-orchestration",
+    "recorded_score": 5.42,
+    "recorded_kept": true,
+    "recorded_topic": "multi-agent-orchestration"
+  },
+  "d53fc904d5526": {
+    "relevant": false,
+    "classification": "not relevant",
+    "stored_topic": "multi-agent-orchestration",
+    "topic": "multi-agent-orchestration",
+    "recorded_score": 4.92,
+    "recorded_kept": true,
+    "recorded_topic": "multi-agent-orchestration"
+  },
+  "da175cf0ba86a": {
+    "relevant": false,
+    "classification": "not relevant",
+    "stored_topic": "multi-agent-orchestration",
+    "topic": "multi-agent-orchestration",
+    "recorded_score": 4.7,
+    "recorded_kept": true,
+    "recorded_topic": "multi-agent-orchestration"
+  },
+  "db3af67f96392": {
+    "relevant": false,
+    "classification": "not relevant",
+    "stored_topic": "multi-agent-orchestration",
+    "topic": "other",
+    "recorded_score": 4.17,
+    "recorded_kept": true,
+    "recorded_topic": "multi-agent-orchestration"
+  },
+  "d1966359130a0": {
+    "relevant": false,
+    "classification": "not relevant",
+    "stored_topic": "multi-agent-orchestration",
+    "topic": "multi-agent-orchestration",
+    "recorded_score": 4.55,
+    "recorded_kept": true,
+    "recorded_topic": "multi-agent-orchestration"
+  },
+  "dfc404334dd5b": {
+    "relevant": false,
+    "classification": "not relevant",
+    "stored_topic": "multi-agent-orchestration",
+    "topic": "other",
+    "recorded_score": 4.35,
+    "recorded_kept": true,
+    "recorded_topic": "multi-agent-orchestration"
+  },
+  "d5652fecb95cf": {
+    "relevant": true,
+    "classification": "already covered",
+    "stored_topic": "multi-agent-orchestration",
+    "topic": "multi-agent-orchestration",
+    "recorded_score": 5.95,
+    "recorded_kept": true,
+    "recorded_topic": "multi-agent-orchestration"
+  },
+  "d327dc676bc14": {
+    "relevant": false,
+    "classification": "not relevant",
+    "stored_topic": "multi-agent-orchestration",
+    "topic": "multi-agent-orchestration",
+    "recorded_score": 5.17,
+    "recorded_kept": true,
+    "recorded_topic": "multi-agent-orchestration"
+  },
+  "d22b747f5fa56": {
+    "relevant": true,
+    "classification": "already covered",
+    "stored_topic": "multi-agent-orchestration",
+    "topic": "agent-security",
+    "recorded_score": 3.95,
+    "recorded_kept": true,
+    "recorded_topic": "multi-agent-orchestration"
+  },
+  "d5cc96a65f76f": {
+    "relevant": true,
+    "classification": "already covered",
+    "stored_topic": "multi-agent-orchestration",
+    "topic": "multi-agent-orchestration",
+    "recorded_score": 3.92,
+    "recorded_kept": true,
+    "recorded_topic": "multi-agent-orchestration"
+  },
+  "d6f205126244c": {
+    "relevant": false,
+    "classification": "not relevant",
+    "stored_topic": "multi-agent-orchestration",
+    "topic": "other",
+    "recorded_score": 5.35,
+    "recorded_kept": true,
+    "recorded_topic": "multi-agent-orchestration"
+  },
+  "d83c9effcd0ad": {
+    "relevant": false,
+    "classification": "not relevant",
+    "stored_topic": "multi-agent-orchestration",
+    "topic": "multi-agent-orchestration",
+    "recorded_score": 3.35,
+    "recorded_kept": true,
+    "recorded_topic": "multi-agent-orchestration"
+  },
+  "d36cea0032ebc": {
+    "relevant": true,
+    "classification": "idea",
+    "stored_topic": "multi-agent-orchestration",
+    "topic": "multi-agent-orchestration",
+    "recorded_score": 5.05,
+    "recorded_kept": true,
+    "recorded_topic": "multi-agent-orchestration"
+  },
+  "d02adcd066bf9": {
+    "relevant": false,
+    "classification": "not relevant",
+    "stored_topic": "multi-agent-orchestration",
+    "topic": "other",
+    "recorded_score": 3.2,
+    "recorded_kept": true,
+    "recorded_topic": "multi-agent-orchestration"
+  },
+  "d14efccdc9782": {
+    "relevant": false,
+    "classification": "not relevant",
+    "stored_topic": "multi-agent-orchestration",
+    "topic": "other",
+    "recorded_score": 3.85,
+    "recorded_kept": true,
+    "recorded_topic": "multi-agent-orchestration"
+  },
+  "d21927fcc8390": {
+    "relevant": false,
+    "classification": "not relevant",
+    "stored_topic": "multi-agent-orchestration",
+    "topic": "local-first-deterministic-ai",
+    "recorded_score": 3.7,
+    "recorded_kept": true,
+    "recorded_topic": "multi-agent-orchestration"
+  },
+  "d4b4292d4236f": {
+    "relevant": false,
+    "classification": "not relevant",
+    "stored_topic": "multi-agent-orchestration",
+    "topic": "other",
+    "recorded_score": 3.48,
+    "recorded_kept": true,
+    "recorded_topic": "multi-agent-orchestration"
+  },
+  "d1a08789416a7": {
+    "relevant": false,
+    "classification": "not relevant",
+    "stored_topic": "multi-agent-orchestration",
+    "topic": "multi-agent-orchestration",
+    "recorded_score": 3.95,
+    "recorded_kept": true,
+    "recorded_topic": "multi-agent-orchestration"
+  },
+  "da7e36dc10402": {
+    "relevant": false,
+    "classification": "not relevant",
+    "stored_topic": "multi-agent-orchestration",
+    "topic": "agent-security",
+    "recorded_score": 3.35,
+    "recorded_kept": true,
+    "recorded_topic": "multi-agent-orchestration"
+  },
+  "d27c2e02ed94d": {
+    "relevant": false,
+    "classification": "not relevant",
+    "stored_topic": "multi-agent-orchestration",
+    "topic": "agent-security",
+    "recorded_score": 3.2,
+    "recorded_kept": true,
+    "recorded_topic": "multi-agent-orchestration"
+  },
+  "d33446dc21cff": {
+    "relevant": false,
+    "classification": "not relevant",
+    "stored_topic": "multi-agent-orchestration",
+    "topic": "other",
+    "recorded_score": 3.0,
+    "recorded_kept": true,
+    "recorded_topic": "multi-agent-orchestration"
+  },
+  "d1d6e799c4cbc": {
+    "relevant": false,
+    "classification": "not relevant",
+    "stored_topic": "multi-agent-orchestration",
+    "topic": "other",
+    "recorded_score": 3.2,
+    "recorded_kept": true,
+    "recorded_topic": "multi-agent-orchestration"
+  },
+  "dd88a1e5e613d": {
+    "relevant": false,
+    "classification": "not relevant",
+    "stored_topic": "local-first-deterministic-ai",
+    "topic": "agent-security",
+    "recorded_score": 4.8,
+    "recorded_kept": true,
+    "recorded_topic": "local-first-deterministic-ai"
+  },
+  "d8c050ffd2133": {
+    "relevant": false,
+    "classification": "not relevant",
+    "stored_topic": "local-first-deterministic-ai",
+    "topic": "local-first-deterministic-ai",
+    "recorded_score": 3.35,
+    "recorded_kept": true,
+    "recorded_topic": "local-first-deterministic-ai"
+  },
+  "d54c11c172726": {
+    "relevant": true,
+    "classification": "experiment",
+    "stored_topic": "agent-memory",
+    "topic": "agent-memory",
+    "recorded_score": 7.42,
+    "recorded_kept": true,
+    "recorded_topic": "agent-memory"
+  },
+  "ddf893029c684": {
+    "relevant": true,
+    "classification": "experiment",
+    "stored_topic": "agent-memory",
+    "topic": "agent-memory",
+    "recorded_score": 4.45,
+    "recorded_kept": true,
+    "recorded_topic": "agent-memory"
+  },
+  "d7f6f9a7cbf70": {
+    "relevant": false,
+    "classification": "not relevant",
+    "stored_topic": "rust",
+    "topic": "rust",
+    "recorded_score": 3.5,
+    "recorded_kept": true,
+    "recorded_topic": "rust"
+  },
+  "dffba48145e03": {
+    "relevant": false,
+    "classification": "not relevant",
+    "stored_topic": "rust",
+    "topic": "rust",
+    "recorded_score": 4.17,
+    "recorded_kept": true,
+    "recorded_topic": "rust"
+  },
+  "dcf814fc61541": {
+    "relevant": false,
+    "classification": "not relevant",
+    "stored_topic": "rust",
+    "topic": "agent-security",
+    "recorded_score": 3.35,
+    "recorded_kept": true,
+    "recorded_topic": "rust"
+  },
+  "d051e4f9e1534": {
+    "relevant": true,
+    "classification": "already covered",
+    "stored_topic": "knowledge-graphs",
+    "topic": "knowledge-graphs",
+    "recorded_score": 10.05,
+    "recorded_kept": true,
+    "recorded_topic": "knowledge-graphs"
+  },
+  "d7fc830dbf036": {
+    "relevant": true,
+    "classification": "experiment",
+    "stored_topic": "knowledge-graphs",
+    "topic": "agent-memory",
+    "recorded_score": 7.85,
+    "recorded_kept": true,
+    "recorded_topic": "knowledge-graphs"
+  },
+  "d660e6604ea3d": {
+    "relevant": false,
+    "classification": "not relevant",
+    "stored_topic": "agent-security",
+    "topic": "agent-security",
+    "recorded_score": 3.35,
+    "recorded_kept": true,
+    "recorded_topic": "agent-security"
+  },
+  "dbc19ba72c10c": {
+    "relevant": false,
+    "classification": "not relevant",
+    "stored_topic": "fpf-systems-thinking",
+    "topic": "other",
+    "recorded_score": 3.42,
+    "recorded_kept": true,
+    "recorded_topic": "fpf-systems-thinking"
+  },
+  "syn-knowledge-graphs-1": {
+    "topic": "knowledge-graphs",
+    "stored_topic": null,
+    "relevant": null
+  },
+  "syn-knowledge-graphs-2": {
+    "topic": "knowledge-graphs",
+    "stored_topic": null,
+    "relevant": null
+  },
+  "syn-agent-memory-1": {
+    "topic": "agent-memory",
+    "stored_topic": null,
+    "relevant": null
+  },
+  "syn-agent-memory-2": {
+    "topic": "agent-memory",
+    "stored_topic": null,
+    "relevant": null
+  },
+  "syn-local-first-deterministic-ai-1": {
+    "topic": "local-first-deterministic-ai",
+    "stored_topic": null,
+    "relevant": null
+  },
+  "syn-local-first-deterministic-ai-2": {
+    "topic": "local-first-deterministic-ai",
+    "stored_topic": null,
+    "relevant": null
+  },
+  "syn-rust-1": {
+    "topic": "rust",
+    "stored_topic": null,
+    "relevant": null
+  },
+  "syn-rust-2": {
+    "topic": "rust",
+    "stored_topic": null,
+    "relevant": null
+  },
+  "syn-agent-security-1": {
+    "topic": "agent-security",
+    "stored_topic": null,
+    "relevant": null
+  },
+  "syn-agent-security-2": {
+    "topic": "agent-security",
+    "stored_topic": null,
+    "relevant": null
+  },
+  "syn-multi-agent-orchestration-1": {
+    "topic": "multi-agent-orchestration",
+    "stored_topic": null,
+    "relevant": null
+  },
+  "syn-multi-agent-orchestration-2": {
+    "topic": "multi-agent-orchestration",
+    "stored_topic": null,
+    "relevant": null
+  },
+  "syn-fpf-systems-thinking-1": {
+    "topic": "fpf-systems-thinking",
+    "stored_topic": null,
+    "relevant": null
+  },
+  "syn-fpf-systems-thinking-2": {
+    "topic": "fpf-systems-thinking",
+    "stored_topic": null,
+    "relevant": null
+  },
+  "syn-other-1": {
+    "topic": "other",
+    "stored_topic": null,
+    "relevant": null
+  },
+  "syn-other-2": {
+    "topic": "other",
+    "stored_topic": null,
+    "relevant": null
+  }
+}

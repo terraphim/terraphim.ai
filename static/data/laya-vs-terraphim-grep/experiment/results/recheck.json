@@ -1,0 +1,41 @@
+{
+  "items": [
+    {
+      "id": "da175cf0ba86a",
+      "same_topics": true,
+      "max_difference": 0.0,
+      "passed": true
+    },
+    {
+      "id": "d1a08789416a7",
+      "same_topics": true,
+      "max_difference": 0.0,
+      "passed": true
+    },
+    {
+      "id": "dbc19ba72c10c",
+      "same_topics": true,
+      "max_difference": 0.0,
+      "passed": true
+    },
+    {
+      "id": "syn-knowledge-graphs-1",
+      "same_topics": true,
+      "max_difference": 0.0,
+      "passed": true
+    },
+    {
+      "id": "syn-agent-memory-1",
+      "same_topics": true,
+      "max_difference": 0.0,
+      "passed": true
+    },
+    {
+      "id": "syn-other-2",
+      "same_topics": true,
+      "max_difference": 0.0,
+      "passed": true
+    }
+  ],
+  "all_passed": true
+}
