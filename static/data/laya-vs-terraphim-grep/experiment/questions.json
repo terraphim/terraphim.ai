@@ -1,0 +1,24 @@
+{
+  "topic": {
+    "type": "choice",
+    "instructions": "What is the main topic of this news item?",
+    "criteria": {
+      "knowledge-graphs": "knowledge graphs, ontologies, search and information retrieval",
+      "agent-memory": "memory and persistence for AI agents",
+      "local-first-deterministic-ai": "local offline AI, privacy, deterministic verification and evaluation",
+      "rust": "Rust programming language and WebAssembly",
+      "agent-security": "security, privacy attacks, vulnerabilities and safety of AI",
+      "multi-agent-orchestration": "AI agents, coding agents, agent tools and coordination between agents",
+      "fpf-systems-thinking": "First Principles Framework and systems thinking",
+      "other": "something else, such as games, films, music, food, sports or general commentary"
+    }
+  },
+  "relevance": {
+    "type": "noul",
+    "instructions": "Does this item contain a concrete technical idea, tool or method useful for building Terraphim, a local-first knowledge graph search and AI agent system?",
+    "criteria": {
+      "true": "a substantive technical idea, tool or method about knowledge graphs, search, agent memory, local AI, Rust, agent security or AI agents",
+      "false": "hype, promotion, entertainment, general commentary or content unrelated to building knowledge and AI agent systems"
+    }
+  }
+}

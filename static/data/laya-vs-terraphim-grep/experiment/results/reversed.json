@@ -1,0 +1,2156 @@
+[
+ {
+  "id": "d0d3a2529d5c6",
+  "result": {
+   "model": "laya-rl-agent",
+   "answers": {
+    "topic": {
+     "type": "choice",
+     "choice": "multi-agent-orchestration",
+     "probabilities": {
+      "other": 0.0163,
+      "fpf-systems-thinking": 0.2052,
+      "multi-agent-orchestration": 0.3753,
+      "agent-security": 0.1693,
+      "rust": 0.0632,
+      "local-first-deterministic-ai": 0.1148,
+      "agent-memory": 0.0465,
+      "knowledge-graphs": 0.0093
+     },
+     "confidence": 0.197,
+     "answer_confidence": 0.3753,
+     "action": {
+      "act_probability": 1.0
+     },
+     "low_confidence": true,
+     "abstention": "abstained",
+     "abstention_threshold": 0.8
+    }
+   },
+   "usage": {
+    "input_tokens": 233,
+    "output_tokens": 0,
+    "state_tokens": 89,
+    "state_tokens_dropped": 0,
+    "truncated": false,
+    "truncated_questions": []
+   }
+  }
+ },
+ {
+  "id": "d2fe9ee22c0bc",
+  "result": {
+   "model": "laya-rl-agent",
+   "answers": {
+    "topic": {
+     "type": "choice",
+     "choice": "agent-security",
+     "probabilities": {
+      "other": 0.0734,
+      "fpf-systems-thinking": 0.1726,
+      "multi-agent-orchestration": 0.1515,
+      "agent-security": 0.2906,
+      "rust": 0.0835,
+      "local-first-deterministic-ai": 0.1322,
+      "agent-memory": 0.0893,
+      "knowledge-graphs": 0.007
+     },
+     "confidence": 0.103,
+     "answer_confidence": 0.2906,
+     "action": {
+      "act_probability": 1.0
+     },
+     "low_confidence": true,
+     "abstention": "abstained",
+     "abstention_threshold": 0.8
+    }
+   },
+   "usage": {
+    "input_tokens": 342,
+    "output_tokens": 0,
+    "state_tokens": 198,
+    "state_tokens_dropped": 0,
+    "truncated": false,
+    "truncated_questions": []
+   }
+  }
+ },
+ {
+  "id": "d2e9ea265b11c",
+  "result": {
+   "model": "laya-rl-agent",
+   "answers": {
+    "topic": {
+     "type": "choice",
+     "choice": "multi-agent-orchestration",
+     "probabilities": {
+      "other": 0.0083,
+      "fpf-systems-thinking": 0.0698,
+      "multi-agent-orchestration": 0.853,
+      "agent-security": 0.0263,
+      "rust": 0.0119,
+      "local-first-deterministic-ai": 0.0113,
+      "agent-memory": 0.015,
+      "knowledge-graphs": 0.0045
+     },
+     "confidence": 0.6888,
+     "answer_confidence": 0.853,
+     "action": {
+      "act_probability": 1.0
+     },
+     "abstention": "passed",
+     "abstention_threshold": 0.8
+    }
+   },
+   "usage": {
+    "input_tokens": 205,
+    "output_tokens": 0,
+    "state_tokens": 61,
+    "state_tokens_dropped": 0,
+    "truncated": false,
+    "truncated_questions": []
+   }
+  }
+ },
+ {
+  "id": "d7b7b20ab21fc",
+  "result": {
+   "model": "laya-rl-agent",
+   "answers": {
+    "topic": {
+     "type": "choice",
+     "choice": "multi-agent-orchestration",
+     "probabilities": {
+      "other": 0.0551,
+      "fpf-systems-thinking": 0.0783,
+      "multi-agent-orchestration": 0.4711,
+      "agent-security": 0.2027,
+      "rust": 0.0718,
+      "local-first-deterministic-ai": 0.0622,
+      "agent-memory": 0.0408,
+      "knowledge-graphs": 0.0179
+     },
+     "confidence": 0.2297,
+     "answer_confidence": 0.4711,
+     "action": {
+      "act_probability": 1.0
+     },
+     "low_confidence": true,
+     "abstention": "abstained",
+     "abstention_threshold": 0.8
+    }
+   },
+   "usage": {
+    "input_tokens": 203,
+    "output_tokens": 0,
+    "state_tokens": 59,
+    "state_tokens_dropped": 0,
+    "truncated": false,
+    "truncated_questions": []
+   }
+  }
+ },
+ {
+  "id": "d783ecd8a33d4",
+  "result": {
+   "model": "laya-rl-agent",
+   "answers": {
+    "topic": {
+     "type": "choice",
+     "choice": "multi-agent-orchestration",
+     "probabilities": {
+      "other": 0.0531,
+      "fpf-systems-thinking": 0.1881,
+      "multi-agent-orchestration": 0.3945,
+      "agent-security": 0.1514,
+      "rust": 0.0481,
+      "local-first-deterministic-ai": 0.0956,
+      "agent-memory": 0.0474,
+      "knowledge-graphs": 0.0218
+     },
+     "confidence": 0.1723,
+     "answer_confidence": 0.3945,
+     "action": {
+      "act_probability": 1.0
+     },
+     "low_confidence": true,
+     "abstention": "abstained",
+     "abstention_threshold": 0.8
+    }
+   },
+   "usage": {
+    "input_tokens": 201,
+    "output_tokens": 0,
+    "state_tokens": 57,
+    "state_tokens_dropped": 0,
+    "truncated": false,
+    "truncated_questions": []
+   }
+  }
+ },
+ {
+  "id": "dae2b904cb84a",
+  "result": {
+   "model": "laya-rl-agent",
+   "answers": {
+    "topic": {
+     "type": "choice",
+     "choice": "rust",
+     "probabilities": {
+      "other": 0.0129,
+      "fpf-systems-thinking": 0.0889,
+      "multi-agent-orchestration": 0.0685,
+      "agent-security": 0.0446,
+      "rust": 0.7327,
+      "local-first-deterministic-ai": 0.0242,
+      "agent-memory": 0.0261,
+      "knowledge-graphs": 0.002
+     },
+     "confidence": 0.51,
+     "answer_confidence": 0.7327,
+     "action": {
+      "act_probability": 1.0
+     },
+     "low_confidence": true,
+     "abstention": "abstained",
+     "abstention_threshold": 0.8
+    }
+   },
+   "usage": {
+    "input_tokens": 198,
+    "output_tokens": 0,
+    "state_tokens": 54,
+    "state_tokens_dropped": 0,
+    "truncated": false,
+    "truncated_questions": []
+   }
+  }
+ },
+ {
+  "id": "d5dd6f452b8fa",
+  "result": {
+   "model": "laya-rl-agent",
+   "answers": {
+    "topic": {
+     "type": "choice",
+     "choice": "multi-agent-orchestration",
+     "probabilities": {
+      "other": 0.0547,
+      "fpf-systems-thinking": 0.0603,
+      "multi-agent-orchestration": 0.7714,
+      "agent-security": 0.0201,
+      "rust": 0.0152,
+      "local-first-deterministic-ai": 0.0542,
+      "agent-memory": 0.0204,
+      "knowledge-graphs": 0.0037
+     },
+     "confidence": 0.5533,
+     "answer_confidence": 0.7714,
+     "action": {
+      "act_probability": 1.0
+     },
+     "low_confidence": true,
+     "abstention": "abstained",
+     "abstention_threshold": 0.8
+    }
+   },
+   "usage": {
+    "input_tokens": 247,
+    "output_tokens": 0,
+    "state_tokens": 103,
+    "state_tokens_dropped": 0,
+    "truncated": false,
+    "truncated_questions": []
+   }
+  }
+ },
+ {
+  "id": "d9558a9ea8841",
+  "result": {
+   "model": "laya-rl-agent",
+   "answers": {
+    "topic": {
+     "type": "choice",
+     "choice": "multi-agent-orchestration",
+     "probabilities": {
+      "other": 0.0035,
+      "fpf-systems-thinking": 0.047,
+      "multi-agent-orchestration": 0.8002,
+      "agent-security": 0.0307,
+      "rust": 0.0207,
+      "local-first-deterministic-ai": 0.0133,
+      "agent-memory": 0.0817,
+      "knowledge-graphs": 0.0029
+     },
+     "confidence": 0.6114,
+     "answer_confidence": 0.8002,
+     "action": {
+      "act_probability": 1.0
+     },
+     "abstention": "passed",
+     "abstention_threshold": 0.8
+    }
+   },
+   "usage": {
+    "input_tokens": 194,
+    "output_tokens": 0,
+    "state_tokens": 50,
+    "state_tokens_dropped": 0,
+    "truncated": false,
+    "truncated_questions": []
+   }
+  }
+ },
+ {
+  "id": "d2527ded7bdbb",
+  "result": {
+   "model": "laya-rl-agent",
+   "answers": {
+    "topic": {
+     "type": "choice",
+     "choice": "multi-agent-orchestration",
+     "probabilities": {
+      "other": 0.0005,
+      "fpf-systems-thinking": 0.0017,
+      "multi-agent-orchestration": 0.9951,
+      "agent-security": 0.001,
+      "rust": 0.0003,
+      "local-first-deterministic-ai": 0.0004,
+      "agent-memory": 0.0007,
+      "knowledge-graphs": 0.0003
+     },
+     "confidence": 0.9809,
+     "answer_confidence": 0.9951,
+     "action": {
+      "act_probability": 1.0
+     },
+     "abstention": "passed",
+     "abstention_threshold": 0.8
+    }
+   },
+   "usage": {
+    "input_tokens": 188,
+    "output_tokens": 0,
+    "state_tokens": 44,
+    "state_tokens_dropped": 0,
+    "truncated": false,
+    "truncated_questions": []
+   }
+  }
+ },
+ {
+  "id": "d53fc904d5526",
+  "result": {
+   "model": "laya-rl-agent",
+   "answers": {
+    "topic": {
+     "type": "choice",
+     "choice": "multi-agent-orchestration",
+     "probabilities": {
+      "other": 0.0375,
+      "fpf-systems-thinking": 0.1032,
+      "multi-agent-orchestration": 0.6583,
+      "agent-security": 0.0846,
+      "rust": 0.0333,
+      "local-first-deterministic-ai": 0.0381,
+      "agent-memory": 0.0365,
+      "knowledge-graphs": 0.0086
+     },
+     "confidence": 0.4033,
+     "answer_confidence": 0.6583,
+     "action": {
+      "act_probability": 1.0
+     },
+     "low_confidence": true,
+     "abstention": "abstained",
+     "abstention_threshold": 0.8
+    }
+   },
+   "usage": {
+    "input_tokens": 209,
+    "output_tokens": 0,
+    "state_tokens": 65,
+    "state_tokens_dropped": 0,
+    "truncated": false,
+    "truncated_questions": []
+   }
+  }
+ },
+ {
+  "id": "da175cf0ba86a",
+  "result": {
+   "model": "laya-rl-agent",
+   "answers": {
+    "topic": {
+     "type": "choice",
+     "choice": "multi-agent-orchestration",
+     "probabilities": {
+      "other": 0.0113,
+      "fpf-systems-thinking": 0.0399,
+      "multi-agent-orchestration": 0.8346,
+      "agent-security": 0.048,
+      "rust": 0.0133,
+      "local-first-deterministic-ai": 0.0455,
+      "agent-memory": 0.0053,
+      "knowledge-graphs": 0.0021
+     },
+     "confidence": 0.6564,
+     "answer_confidence": 0.8346,
+     "action": {
+      "act_probability": 1.0
+     },
+     "abstention": "passed",
+     "abstention_threshold": 0.8
+    }
+   },
+   "usage": {
+    "input_tokens": 373,
+    "output_tokens": 0,
+    "state_tokens": 229,
+    "state_tokens_dropped": 0,
+    "truncated": false,
+    "truncated_questions": []
+   }
+  }
+ },
+ {
+  "id": "db3af67f96392",
+  "result": {
+   "model": "laya-rl-agent",
+   "answers": {
+    "topic": {
+     "type": "choice",
+     "choice": "fpf-systems-thinking",
+     "probabilities": {
+      "other": 0.0648,
+      "fpf-systems-thinking": 0.3089,
+      "multi-agent-orchestration": 0.2837,
+      "agent-security": 0.1645,
+      "rust": 0.0458,
+      "local-first-deterministic-ai": 0.0521,
+      "agent-memory": 0.0549,
+      "knowledge-graphs": 0.0253
+     },
+     "confidence": 0.1622,
+     "answer_confidence": 0.3089,
+     "action": {
+      "act_probability": 1.0
+     },
+     "low_confidence": true,
+     "abstention": "abstained",
+     "abstention_threshold": 0.8
+    }
+   },
+   "usage": {
+    "input_tokens": 186,
+    "output_tokens": 0,
+    "state_tokens": 42,
+    "state_tokens_dropped": 0,
+    "truncated": false,
+    "truncated_questions": []
+   }
+  }
+ },
+ {
+  "id": "d1966359130a0",
+  "result": {
+   "model": "laya-rl-agent",
+   "answers": {
+    "topic": {
+     "type": "choice",
+     "choice": "fpf-systems-thinking",
+     "probabilities": {
+      "other": 0.0278,
+      "fpf-systems-thinking": 0.437,
+      "multi-agent-orchestration": 0.281,
+      "agent-security": 0.0495,
+      "rust": 0.1366,
+      "local-first-deterministic-ai": 0.0222,
+      "agent-memory": 0.0391,
+      "knowledge-graphs": 0.0069
+     },
+     "confidence": 0.2863,
+     "answer_confidence": 0.437,
+     "action": {
+      "act_probability": 1.0
+     },
+     "low_confidence": true,
+     "abstention": "abstained",
+     "abstention_threshold": 0.8
+    }
+   },
+   "usage": {
+    "input_tokens": 205,
+    "output_tokens": 0,
+    "state_tokens": 61,
+    "state_tokens_dropped": 0,
+    "truncated": false,
+    "truncated_questions": []
+   }
+  }
+ },
+ {
+  "id": "dfc404334dd5b",
+  "result": {
+   "model": "laya-rl-agent",
+   "answers": {
+    "topic": {
+     "type": "choice",
+     "choice": "multi-agent-orchestration",
+     "probabilities": {
+      "other": 0.0076,
+      "fpf-systems-thinking": 0.0684,
+      "multi-agent-orchestration": 0.8575,
+      "agent-security": 0.0209,
+      "rust": 0.018,
+      "local-first-deterministic-ai": 0.016,
+      "agent-memory": 0.01,
+      "knowledge-graphs": 0.0016
+     },
+     "confidence": 0.698,
+     "answer_confidence": 0.8575,
+     "action": {
+      "act_probability": 1.0
+     },
+     "abstention": "passed",
+     "abstention_threshold": 0.8
+    }
+   },
+   "usage": {
+    "input_tokens": 202,
+    "output_tokens": 0,
+    "state_tokens": 58,
+    "state_tokens_dropped": 0,
+    "truncated": false,
+    "truncated_questions": []
+   }
+  }
+ },
+ {
+  "id": "d5652fecb95cf",
+  "result": {
+   "model": "laya-rl-agent",
+   "answers": {
+    "topic": {
+     "type": "choice",
+     "choice": "multi-agent-orchestration",
+     "probabilities": {
+      "other": 0.0078,
+      "fpf-systems-thinking": 0.0743,
+      "multi-agent-orchestration": 0.7745,
+      "agent-security": 0.0914,
+      "rust": 0.018,
+      "local-first-deterministic-ai": 0.0161,
+      "agent-memory": 0.0151,
+      "knowledge-graphs": 0.0027
+     },
+     "confidence": 0.5836,
+     "answer_confidence": 0.7745,
+     "action": {
+      "act_probability": 1.0
+     },
+     "low_confidence": true,
+     "abstention": "abstained",
+     "abstention_threshold": 0.8
+    }
+   },
+   "usage": {
+    "input_tokens": 196,
+    "output_tokens": 0,
+    "state_tokens": 52,
+    "state_tokens_dropped": 0,
+    "truncated": false,
+    "truncated_questions": []
+   }
+  }
+ },
+ {
+  "id": "d327dc676bc14",
+  "result": {
+   "model": "laya-rl-agent",
+   "answers": {
+    "topic": {
+     "type": "choice",
+     "choice": "agent-security",
+     "probabilities": {
+      "other": 0.0404,
+      "fpf-systems-thinking": 0.192,
+      "multi-agent-orchestration": 0.1441,
+      "agent-security": 0.4112,
+      "rust": 0.098,
+      "local-first-deterministic-ai": 0.0568,
+      "agent-memory": 0.0437,
+      "knowledge-graphs": 0.0138
+     },
+     "confidence": 0.1933,
+     "answer_confidence": 0.4112,
+     "action": {
+      "act_probability": 1.0
+     },
+     "low_confidence": true,
+     "abstention": "abstained",
+     "abstention_threshold": 0.8
+    }
+   },
+   "usage": {
+    "input_tokens": 206,
+    "output_tokens": 0,
+    "state_tokens": 62,
+    "state_tokens_dropped": 0,
+    "truncated": false,
+    "truncated_questions": []
+   }
+  }
+ },
+ {
+  "id": "d22b747f5fa56",
+  "result": {
+   "model": "laya-rl-agent",
+   "answers": {
+    "topic": {
+     "type": "choice",
+     "choice": "fpf-systems-thinking",
+     "probabilities": {
+      "other": 0.0093,
+      "fpf-systems-thinking": 0.3468,
+      "multi-agent-orchestration": 0.2808,
+      "agent-security": 0.15,
+      "rust": 0.0939,
+      "local-first-deterministic-ai": 0.0613,
+      "agent-memory": 0.0486,
+      "knowledge-graphs": 0.0093
+     },
+     "confidence": 0.2133,
+     "answer_confidence": 0.3468,
+     "action": {
+      "act_probability": 1.0
+     },
+     "low_confidence": true,
+     "abstention": "abstained",
+     "abstention_threshold": 0.8
+    }
+   },
+   "usage": {
+    "input_tokens": 196,
+    "output_tokens": 0,
+    "state_tokens": 52,
+    "state_tokens_dropped": 0,
+    "truncated": false,
+    "truncated_questions": []
+   }
+  }
+ },
+ {
+  "id": "d5cc96a65f76f",
+  "result": {
+   "model": "laya-rl-agent",
+   "answers": {
+    "topic": {
+     "type": "choice",
+     "choice": "multi-agent-orchestration",
+     "probabilities": {
+      "other": 0.0314,
+      "fpf-systems-thinking": 0.163,
+      "multi-agent-orchestration": 0.6283,
+      "agent-security": 0.0458,
+      "rust": 0.0393,
+      "local-first-deterministic-ai": 0.0333,
+      "agent-memory": 0.0525,
+      "knowledge-graphs": 0.0064
+     },
+     "confidence": 0.3916,
+     "answer_confidence": 0.6283,
+     "action": {
+      "act_probability": 1.0
+     },
+     "low_confidence": true,
+     "abstention": "abstained",
+     "abstention_threshold": 0.8
+    }
+   },
+   "usage": {
+    "input_tokens": 199,
+    "output_tokens": 0,
+    "state_tokens": 55,
+    "state_tokens_dropped": 0,
+    "truncated": false,
+    "truncated_questions": []
+   }
+  }
+ },
+ {
+  "id": "d6f205126244c",
+  "result": {
+   "model": "laya-rl-agent",
+   "answers": {
+    "topic": {
+     "type": "choice",
+     "choice": "fpf-systems-thinking",
+     "probabilities": {
+      "other": 0.0531,
+      "fpf-systems-thinking": 0.612,
+      "multi-agent-orchestration": 0.1051,
+      "agent-security": 0.0422,
+      "rust": 0.08,
+      "local-first-deterministic-ai": 0.064,
+      "agent-memory": 0.0378,
+      "knowledge-graphs": 0.0058
+     },
+     "confidence": 0.3467,
+     "answer_confidence": 0.612,
+     "action": {
+      "act_probability": 1.0
+     },
+     "low_confidence": true,
+     "abstention": "abstained",
+     "abstention_threshold": 0.8
+    }
+   },
+   "usage": {
+    "input_tokens": 170,
+    "output_tokens": 0,
+    "state_tokens": 26,
+    "state_tokens_dropped": 0,
+    "truncated": false,
+    "truncated_questions": []
+   }
+  }
+ },
+ {
+  "id": "d83c9effcd0ad",
+  "result": {
+   "model": "laya-rl-agent",
+   "answers": {
+    "topic": {
+     "type": "choice",
+     "choice": "local-first-deterministic-ai",
+     "probabilities": {
+      "other": 0.0414,
+      "fpf-systems-thinking": 0.1453,
+      "multi-agent-orchestration": 0.2285,
+      "agent-security": 0.1518,
+      "rust": 0.1595,
+      "local-first-deterministic-ai": 0.2498,
+      "agent-memory": 0.0185,
+      "knowledge-graphs": 0.0051
+     },
+     "confidence": 0.1459,
+     "answer_confidence": 0.2498,
+     "action": {
+      "act_probability": 1.0
+     },
+     "low_confidence": true,
+     "abstention": "abstained",
+     "abstention_threshold": 0.8
+    }
+   },
+   "usage": {
+    "input_tokens": 319,
+    "output_tokens": 0,
+    "state_tokens": 175,
+    "state_tokens_dropped": 0,
+    "truncated": false,
+    "truncated_questions": []
+   }
+  }
+ },
+ {
+  "id": "d36cea0032ebc",
+  "result": {
+   "model": "laya-rl-agent",
+   "answers": {
+    "topic": {
+     "type": "choice",
+     "choice": "multi-agent-orchestration",
+     "probabilities": {
+      "other": 0.0224,
+      "fpf-systems-thinking": 0.2195,
+      "multi-agent-orchestration": 0.475,
+      "agent-security": 0.0825,
+      "rust": 0.102,
+      "local-first-deterministic-ai": 0.0671,
+      "agent-memory": 0.025,
+      "knowledge-graphs": 0.0064
+     },
+     "confidence": 0.2707,
+     "answer_confidence": 0.475,
+     "action": {
+      "act_probability": 1.0
+     },
+     "low_confidence": true,
+     "abstention": "abstained",
+     "abstention_threshold": 0.8
+    }
+   },
+   "usage": {
+    "input_tokens": 257,
+    "output_tokens": 0,
+    "state_tokens": 113,
+    "state_tokens_dropped": 0,
+    "truncated": false,
+    "truncated_questions": []
+   }
+  }
+ },
+ {
+  "id": "d02adcd066bf9",
+  "result": {
+   "model": "laya-rl-agent",
+   "answers": {
+    "topic": {
+     "type": "choice",
+     "choice": "fpf-systems-thinking",
+     "probabilities": {
+      "other": 0.0817,
+      "fpf-systems-thinking": 0.3189,
+      "multi-agent-orchestration": 0.1883,
+      "agent-security": 0.1428,
+      "rust": 0.0984,
+      "local-first-deterministic-ai": 0.0653,
+      "agent-memory": 0.074,
+      "knowledge-graphs": 0.0305
+     },
+     "confidence": 0.1021,
+     "answer_confidence": 0.3189,
+     "action": {
+      "act_probability": 1.0
+     },
+     "low_confidence": true,
+     "abstention": "abstained",
+     "abstention_threshold": 0.8
+    }
+   },
+   "usage": {
+    "input_tokens": 195,
+    "output_tokens": 0,
+    "state_tokens": 51,
+    "state_tokens_dropped": 0,
+    "truncated": false,
+    "truncated_questions": []
+   }
+  }
+ },
+ {
+  "id": "d14efccdc9782",
+  "result": {
+   "model": "laya-rl-agent",
+   "answers": {
+    "topic": {
+     "type": "choice",
+     "choice": "fpf-systems-thinking",
+     "probabilities": {
+      "other": 0.0891,
+      "fpf-systems-thinking": 0.5521,
+      "multi-agent-orchestration": 0.093,
+      "agent-security": 0.0803,
+      "rust": 0.0946,
+      "local-first-deterministic-ai": 0.0437,
+      "agent-memory": 0.034,
+      "knowledge-graphs": 0.0132
+     },
+     "confidence": 0.2793,
+     "answer_confidence": 0.5521,
+     "action": {
+      "act_probability": 1.0
+     },
+     "low_confidence": true,
+     "abstention": "abstained",
+     "abstention_threshold": 0.8
+    }
+   },
+   "usage": {
+    "input_tokens": 198,
+    "output_tokens": 0,
+    "state_tokens": 54,
+    "state_tokens_dropped": 0,
+    "truncated": false,
+    "truncated_questions": []
+   }
+  }
+ },
+ {
+  "id": "d21927fcc8390",
+  "result": {
+   "model": "laya-rl-agent",
+   "answers": {
+    "topic": {
+     "type": "choice",
+     "choice": "multi-agent-orchestration",
+     "probabilities": {
+      "other": 0.0038,
+      "fpf-systems-thinking": 0.0169,
+      "multi-agent-orchestration": 0.9418,
+      "agent-security": 0.0189,
+      "rust": 0.0038,
+      "local-first-deterministic-ai": 0.0076,
+      "agent-memory": 0.0057,
+      "knowledge-graphs": 0.0015
+     },
+     "confidence": 0.8466,
+     "answer_confidence": 0.9418,
+     "action": {
+      "act_probability": 1.0
+     },
+     "abstention": "passed",
+     "abstention_threshold": 0.8
+    }
+   },
+   "usage": {
+    "input_tokens": 188,
+    "output_tokens": 0,
+    "state_tokens": 44,
+    "state_tokens_dropped": 0,
+    "truncated": false,
+    "truncated_questions": []
+   }
+  }
+ },
+ {
+  "id": "d4b4292d4236f",
+  "result": {
+   "model": "laya-rl-agent",
+   "answers": {
+    "topic": {
+     "type": "choice",
+     "choice": "multi-agent-orchestration",
+     "probabilities": {
+      "other": 0.0597,
+      "fpf-systems-thinking": 0.2971,
+      "multi-agent-orchestration": 0.4634,
+      "agent-security": 0.0555,
+      "rust": 0.0621,
+      "local-first-deterministic-ai": 0.0287,
+      "agent-memory": 0.0244,
+      "knowledge-graphs": 0.009
+     },
+     "confidence": 0.3011,
+     "answer_confidence": 0.4634,
+     "action": {
+      "act_probability": 1.0
+     },
+     "low_confidence": true,
+     "abstention": "abstained",
+     "abstention_threshold": 0.8
+    }
+   },
+   "usage": {
+    "input_tokens": 210,
+    "output_tokens": 0,
+    "state_tokens": 66,
+    "state_tokens_dropped": 0,
+    "truncated": false,
+    "truncated_questions": []
+   }
+  }
+ },
+ {
+  "id": "d1a08789416a7",
+  "result": {
+   "model": "laya-rl-agent",
+   "answers": {
+    "topic": {
+     "type": "choice",
+     "choice": "multi-agent-orchestration",
+     "probabilities": {
+      "other": 0.0177,
+      "fpf-systems-thinking": 0.1416,
+      "multi-agent-orchestration": 0.6917,
+      "agent-security": 0.0577,
+      "rust": 0.0236,
+      "local-first-deterministic-ai": 0.0204,
+      "agent-memory": 0.0391,
+      "knowledge-graphs": 0.0082
+     },
+     "confidence": 0.4701,
+     "answer_confidence": 0.6917,
+     "action": {
+      "act_probability": 1.0
+     },
+     "low_confidence": true,
+     "abstention": "abstained",
+     "abstention_threshold": 0.8
+    }
+   },
+   "usage": {
+    "input_tokens": 174,
+    "output_tokens": 0,
+    "state_tokens": 30,
+    "state_tokens_dropped": 0,
+    "truncated": false,
+    "truncated_questions": []
+   }
+  }
+ },
+ {
+  "id": "da7e36dc10402",
+  "result": {
+   "model": "laya-rl-agent",
+   "answers": {
+    "topic": {
+     "type": "choice",
+     "choice": "agent-security",
+     "probabilities": {
+      "other": 0.0354,
+      "fpf-systems-thinking": 0.1987,
+      "multi-agent-orchestration": 0.0974,
+      "agent-security": 0.4296,
+      "rust": 0.1578,
+      "local-first-deterministic-ai": 0.0467,
+      "agent-memory": 0.0255,
+      "knowledge-graphs": 0.0088
+     },
+     "confidence": 0.231,
+     "answer_confidence": 0.4296,
+     "action": {
+      "act_probability": 1.0
+     },
+     "low_confidence": true,
+     "abstention": "abstained",
+     "abstention_threshold": 0.8
+    }
+   },
+   "usage": {
+    "input_tokens": 197,
+    "output_tokens": 0,
+    "state_tokens": 53,
+    "state_tokens_dropped": 0,
+    "truncated": false,
+    "truncated_questions": []
+   }
+  }
+ },
+ {
+  "id": "d27c2e02ed94d",
+  "result": {
+   "model": "laya-rl-agent",
+   "answers": {
+    "topic": {
+     "type": "choice",
+     "choice": "fpf-systems-thinking",
+     "probabilities": {
+      "other": 0.0183,
+      "fpf-systems-thinking": 0.5649,
+      "multi-agent-orchestration": 0.1028,
+      "agent-security": 0.1207,
+      "rust": 0.0802,
+      "local-first-deterministic-ai": 0.0213,
+      "agent-memory": 0.0806,
+      "knowledge-graphs": 0.0113
+     },
+     "confidence": 0.3158,
+     "answer_confidence": 0.5649,
+     "action": {
+      "act_probability": 1.0
+     },
+     "low_confidence": true,
+     "abstention": "abstained",
+     "abstention_threshold": 0.8
+    }
+   },
+   "usage": {
+    "input_tokens": 197,
+    "output_tokens": 0,
+    "state_tokens": 53,
+    "state_tokens_dropped": 0,
+    "truncated": false,
+    "truncated_questions": []
+   }
+  }
+ },
+ {
+  "id": "d33446dc21cff",
+  "result": {
+   "model": "laya-rl-agent",
+   "answers": {
+    "topic": {
+     "type": "choice",
+     "choice": "multi-agent-orchestration",
+     "probabilities": {
+      "other": 0.0166,
+      "fpf-systems-thinking": 0.2189,
+      "multi-agent-orchestration": 0.5859,
+      "agent-security": 0.0732,
+      "rust": 0.0313,
+      "local-first-deterministic-ai": 0.0329,
+      "agent-memory": 0.0315,
+      "knowledge-graphs": 0.0097
+     },
+     "confidence": 0.3846,
+     "answer_confidence": 0.5859,
+     "action": {
+      "act_probability": 1.0
+     },
+     "low_confidence": true,
+     "abstention": "abstained",
+     "abstention_threshold": 0.8
+    }
+   },
+   "usage": {
+    "input_tokens": 154,
+    "output_tokens": 0,
+    "state_tokens": 10,
+    "state_tokens_dropped": 0,
+    "truncated": false,
+    "truncated_questions": []
+   }
+  }
+ },
+ {
+  "id": "d1d6e799c4cbc",
+  "result": {
+   "model": "laya-rl-agent",
+   "answers": {
+    "topic": {
+     "type": "choice",
+     "choice": "fpf-systems-thinking",
+     "probabilities": {
+      "other": 0.0391,
+      "fpf-systems-thinking": 0.3041,
+      "multi-agent-orchestration": 0.2165,
+      "agent-security": 0.1154,
+      "rust": 0.234,
+      "local-first-deterministic-ai": 0.0345,
+      "agent-memory": 0.0494,
+      "knowledge-graphs": 0.0071
+     },
+     "confidence": 0.1782,
+     "answer_confidence": 0.3041,
+     "action": {
+      "act_probability": 1.0
+     },
+     "low_confidence": true,
+     "abstention": "abstained",
+     "abstention_threshold": 0.8
+    }
+   },
+   "usage": {
+    "input_tokens": 234,
+    "output_tokens": 0,
+    "state_tokens": 90,
+    "state_tokens_dropped": 0,
+    "truncated": false,
+    "truncated_questions": []
+   }
+  }
+ },
+ {
+  "id": "dd88a1e5e613d",
+  "result": {
+   "model": "laya-rl-agent",
+   "answers": {
+    "topic": {
+     "type": "choice",
+     "choice": "fpf-systems-thinking",
+     "probabilities": {
+      "other": 0.0381,
+      "fpf-systems-thinking": 0.359,
+      "multi-agent-orchestration": 0.0914,
+      "agent-security": 0.2761,
+      "rust": 0.1379,
+      "local-first-deterministic-ai": 0.0455,
+      "agent-memory": 0.0391,
+      "knowledge-graphs": 0.013
+     },
+     "confidence": 0.2002,
+     "answer_confidence": 0.359,
+     "action": {
+      "act_probability": 1.0
+     },
+     "low_confidence": true,
+     "abstention": "abstained",
+     "abstention_threshold": 0.8
+    }
+   },
+   "usage": {
+    "input_tokens": 189,
+    "output_tokens": 0,
+    "state_tokens": 45,
+    "state_tokens_dropped": 0,
+    "truncated": false,
+    "truncated_questions": []
+   }
+  }
+ },
+ {
+  "id": "d8c050ffd2133",
+  "result": {
+   "model": "laya-rl-agent",
+   "answers": {
+    "topic": {
+     "type": "choice",
+     "choice": "multi-agent-orchestration",
+     "probabilities": {
+      "other": 0.0612,
+      "fpf-systems-thinking": 0.208,
+      "multi-agent-orchestration": 0.242,
+      "agent-security": 0.0662,
+      "rust": 0.1101,
+      "local-first-deterministic-ai": 0.2408,
+      "agent-memory": 0.0625,
+      "knowledge-graphs": 0.0092
+     },
+     "confidence": 0.1233,
+     "answer_confidence": 0.242,
+     "action": {
+      "act_probability": 1.0
+     },
+     "low_confidence": true,
+     "abstention": "abstained",
+     "abstention_threshold": 0.8
+    }
+   },
+   "usage": {
+    "input_tokens": 197,
+    "output_tokens": 0,
+    "state_tokens": 53,
+    "state_tokens_dropped": 0,
+    "truncated": false,
+    "truncated_questions": []
+   }
+  }
+ },
+ {
+  "id": "d54c11c172726",
+  "result": {
+   "model": "laya-rl-agent",
+   "answers": {
+    "topic": {
+     "type": "choice",
+     "choice": "agent-memory",
+     "probabilities": {
+      "other": 0.0028,
+      "fpf-systems-thinking": 0.0384,
+      "multi-agent-orchestration": 0.0102,
+      "agent-security": 0.0097,
+      "rust": 0.0091,
+      "local-first-deterministic-ai": 0.0017,
+      "agent-memory": 0.9271,
+      "knowledge-graphs": 0.0009
+     },
+     "confidence": 0.825,
+     "answer_confidence": 0.9271,
+     "action": {
+      "act_probability": 1.0
+     },
+     "abstention": "passed",
+     "abstention_threshold": 0.8
+    }
+   },
+   "usage": {
+    "input_tokens": 203,
+    "output_tokens": 0,
+    "state_tokens": 59,
+    "state_tokens_dropped": 0,
+    "truncated": false,
+    "truncated_questions": []
+   }
+  }
+ },
+ {
+  "id": "ddf893029c684",
+  "result": {
+   "model": "laya-rl-agent",
+   "answers": {
+    "topic": {
+     "type": "choice",
+     "choice": "multi-agent-orchestration",
+     "probabilities": {
+      "other": 0.0104,
+      "fpf-systems-thinking": 0.067,
+      "multi-agent-orchestration": 0.7192,
+      "agent-security": 0.0334,
+      "rust": 0.017,
+      "local-first-deterministic-ai": 0.0134,
+      "agent-memory": 0.134,
+      "knowledge-graphs": 0.0057
+     },
+     "confidence": 0.5168,
+     "answer_confidence": 0.7192,
+     "action": {
+      "act_probability": 1.0
+     },
+     "low_confidence": true,
+     "abstention": "abstained",
+     "abstention_threshold": 0.8
+    }
+   },
+   "usage": {
+    "input_tokens": 201,
+    "output_tokens": 0,
+    "state_tokens": 57,
+    "state_tokens_dropped": 0,
+    "truncated": false,
+    "truncated_questions": []
+   }
+  }
+ },
+ {
+  "id": "d7f6f9a7cbf70",
+  "result": {
+   "model": "laya-rl-agent",
+   "answers": {
+    "topic": {
+     "type": "choice",
+     "choice": "rust",
+     "probabilities": {
+      "other": 0.0124,
+      "fpf-systems-thinking": 0.1884,
+      "multi-agent-orchestration": 0.1129,
+      "agent-security": 0.1717,
+      "rust": 0.4289,
+      "local-first-deterministic-ai": 0.0243,
+      "agent-memory": 0.0568,
+      "knowledge-graphs": 0.0047
+     },
+     "confidence": 0.2502,
+     "answer_confidence": 0.4289,
+     "action": {
+      "act_probability": 1.0
+     },
+     "low_confidence": true,
+     "abstention": "abstained",
+     "abstention_threshold": 0.8
+    }
+   },
+   "usage": {
+    "input_tokens": 222,
+    "output_tokens": 0,
+    "state_tokens": 78,
+    "state_tokens_dropped": 0,
+    "truncated": false,
+    "truncated_questions": []
+   }
+  }
+ },
+ {
+  "id": "dffba48145e03",
+  "result": {
+   "model": "laya-rl-agent",
+   "answers": {
+    "topic": {
+     "type": "choice",
+     "choice": "local-first-deterministic-ai",
+     "probabilities": {
+      "other": 0.2448,
+      "fpf-systems-thinking": 0.155,
+      "multi-agent-orchestration": 0.0672,
+      "agent-security": 0.0773,
+      "rust": 0.1056,
+      "local-first-deterministic-ai": 0.304,
+      "agent-memory": 0.0325,
+      "knowledge-graphs": 0.0135
+     },
+     "confidence": 0.1431,
+     "answer_confidence": 0.304,
+     "action": {
+      "act_probability": 1.0
+     },
+     "low_confidence": true,
+     "abstention": "abstained",
+     "abstention_threshold": 0.8
+    }
+   },
+   "usage": {
+    "input_tokens": 211,
+    "output_tokens": 0,
+    "state_tokens": 67,
+    "state_tokens_dropped": 0,
+    "truncated": false,
+    "truncated_questions": []
+   }
+  }
+ },
+ {
+  "id": "dcf814fc61541",
+  "result": {
+   "model": "laya-rl-agent",
+   "answers": {
+    "topic": {
+     "type": "choice",
+     "choice": "agent-security",
+     "probabilities": {
+      "other": 0.0399,
+      "fpf-systems-thinking": 0.127,
+      "multi-agent-orchestration": 0.0663,
+      "agent-security": 0.4574,
+      "rust": 0.1681,
+      "local-first-deterministic-ai": 0.1025,
+      "agent-memory": 0.0311,
+      "knowledge-graphs": 0.0077
+     },
+     "confidence": 0.2272,
+     "answer_confidence": 0.4574,
+     "action": {
+      "act_probability": 1.0
+     },
+     "low_confidence": true,
+     "abstention": "abstained",
+     "abstention_threshold": 0.8
+    }
+   },
+   "usage": {
+    "input_tokens": 333,
+    "output_tokens": 0,
+    "state_tokens": 189,
+    "state_tokens_dropped": 0,
+    "truncated": false,
+    "truncated_questions": []
+   }
+  }
+ },
+ {
+  "id": "d051e4f9e1534",
+  "result": {
+   "model": "laya-rl-agent",
+   "answers": {
+    "topic": {
+     "type": "choice",
+     "choice": "fpf-systems-thinking",
+     "probabilities": {
+      "other": 0.06,
+      "fpf-systems-thinking": 0.2971,
+      "multi-agent-orchestration": 0.2417,
+      "agent-security": 0.1149,
+      "rust": 0.0939,
+      "local-first-deterministic-ai": 0.0378,
+      "agent-memory": 0.1098,
+      "knowledge-graphs": 0.0448
+     },
+     "confidence": 0.1109,
+     "answer_confidence": 0.2971,
+     "action": {
+      "act_probability": 1.0
+     },
+     "low_confidence": true,
+     "abstention": "abstained",
+     "abstention_threshold": 0.8
+    }
+   },
+   "usage": {
+    "input_tokens": 224,
+    "output_tokens": 0,
+    "state_tokens": 80,
+    "state_tokens_dropped": 0,
+    "truncated": false,
+    "truncated_questions": []
+   }
+  }
+ },
+ {
+  "id": "d7fc830dbf036",
+  "result": {
+   "model": "laya-rl-agent",
+   "answers": {
+    "topic": {
+     "type": "choice",
+     "choice": "local-first-deterministic-ai",
+     "probabilities": {
+      "other": 0.0236,
+      "fpf-systems-thinking": 0.188,
+      "multi-agent-orchestration": 0.2762,
+      "agent-security": 0.1013,
+      "rust": 0.0514,
+      "local-first-deterministic-ai": 0.325,
+      "agent-memory": 0.0304,
+      "knowledge-graphs": 0.0041
+     },
+     "confidence": 0.2131,
+     "answer_confidence": 0.325,
+     "action": {
+      "act_probability": 1.0
+     },
+     "low_confidence": true,
+     "abstention": "abstained",
+     "abstention_threshold": 0.8
+    }
+   },
+   "usage": {
+    "input_tokens": 367,
+    "output_tokens": 0,
+    "state_tokens": 223,
+    "state_tokens_dropped": 0,
+    "truncated": false,
+    "truncated_questions": []
+   }
+  }
+ },
+ {
+  "id": "d660e6604ea3d",
+  "result": {
+   "model": "laya-rl-agent",
+   "answers": {
+    "topic": {
+     "type": "choice",
+     "choice": "agent-security",
+     "probabilities": {
+      "other": 0.0169,
+      "fpf-systems-thinking": 0.2951,
+      "multi-agent-orchestration": 0.2482,
+      "agent-security": 0.2972,
+      "rust": 0.0438,
+      "local-first-deterministic-ai": 0.032,
+      "agent-memory": 0.0568,
+      "knowledge-graphs": 0.01
+     },
+     "confidence": 0.2345,
+     "answer_confidence": 0.2972,
+     "action": {
+      "act_probability": 1.0
+     },
+     "low_confidence": true,
+     "abstention": "abstained",
+     "abstention_threshold": 0.8
+    }
+   },
+   "usage": {
+    "input_tokens": 184,
+    "output_tokens": 0,
+    "state_tokens": 40,
+    "state_tokens_dropped": 0,
+    "truncated": false,
+    "truncated_questions": []
+   }
+  }
+ },
+ {
+  "id": "dbc19ba72c10c",
+  "result": {
+   "model": "laya-rl-agent",
+   "answers": {
+    "topic": {
+     "type": "choice",
+     "choice": "fpf-systems-thinking",
+     "probabilities": {
+      "other": 0.0567,
+      "fpf-systems-thinking": 0.5245,
+      "multi-agent-orchestration": 0.1258,
+      "agent-security": 0.089,
+      "rust": 0.0992,
+      "local-first-deterministic-ai": 0.0663,
+      "agent-memory": 0.0267,
+      "knowledge-graphs": 0.0118
+     },
+     "confidence": 0.2616,
+     "answer_confidence": 0.5245,
+     "action": {
+      "act_probability": 1.0
+     },
+     "low_confidence": true,
+     "abstention": "abstained",
+     "abstention_threshold": 0.8
+    }
+   },
+   "usage": {
+    "input_tokens": 206,
+    "output_tokens": 0,
+    "state_tokens": 62,
+    "state_tokens_dropped": 0,
+    "truncated": false,
+    "truncated_questions": []
+   }
+  }
+ },
+ {
+  "id": "syn-knowledge-graphs-1",
+  "result": {
+   "model": "laya-rl-agent",
+   "answers": {
+    "topic": {
+     "type": "choice",
+     "choice": "fpf-systems-thinking",
+     "probabilities": {
+      "other": 0.0137,
+      "fpf-systems-thinking": 0.7163,
+      "multi-agent-orchestration": 0.1591,
+      "agent-security": 0.0436,
+      "rust": 0.0236,
+      "local-first-deterministic-ai": 0.0125,
+      "agent-memory": 0.016,
+      "knowledge-graphs": 0.0152
+     },
+     "confidence": 0.5192,
+     "answer_confidence": 0.7163,
+     "action": {
+      "act_probability": 1.0
+     },
+     "low_confidence": true,
+     "abstention": "abstained",
+     "abstention_threshold": 0.8
+    }
+   },
+   "usage": {
+    "input_tokens": 179,
+    "output_tokens": 0,
+    "state_tokens": 35,
+    "state_tokens_dropped": 0,
+    "truncated": false,
+    "truncated_questions": []
+   }
+  }
+ },
+ {
+  "id": "syn-knowledge-graphs-2",
+  "result": {
+   "model": "laya-rl-agent",
+   "answers": {
+    "topic": {
+     "type": "choice",
+     "choice": "fpf-systems-thinking",
+     "probabilities": {
+      "other": 0.0501,
+      "fpf-systems-thinking": 0.3195,
+      "multi-agent-orchestration": 0.1834,
+      "agent-security": 0.1103,
+      "rust": 0.0376,
+      "local-first-deterministic-ai": 0.0486,
+      "agent-memory": 0.0529,
+      "knowledge-graphs": 0.1977
+     },
+     "confidence": 0.1272,
+     "answer_confidence": 0.3195,
+     "action": {
+      "act_probability": 1.0
+     },
+     "low_confidence": true,
+     "abstention": "abstained",
+     "abstention_threshold": 0.8
+    }
+   },
+   "usage": {
+    "input_tokens": 176,
+    "output_tokens": 0,
+    "state_tokens": 32,
+    "state_tokens_dropped": 0,
+    "truncated": false,
+    "truncated_questions": []
+   }
+  }
+ },
+ {
+  "id": "syn-agent-memory-1",
+  "result": {
+   "model": "laya-rl-agent",
+   "answers": {
+    "topic": {
+     "type": "choice",
+     "choice": "fpf-systems-thinking",
+     "probabilities": {
+      "other": 0.0843,
+      "fpf-systems-thinking": 0.3279,
+      "multi-agent-orchestration": 0.2411,
+      "agent-security": 0.1394,
+      "rust": 0.0324,
+      "local-first-deterministic-ai": 0.0479,
+      "agent-memory": 0.1137,
+      "knowledge-graphs": 0.0133
+     },
+     "confidence": 0.1569,
+     "answer_confidence": 0.3279,
+     "action": {
+      "act_probability": 1.0
+     },
+     "low_confidence": true,
+     "abstention": "abstained",
+     "abstention_threshold": 0.8
+    }
+   },
+   "usage": {
+    "input_tokens": 170,
+    "output_tokens": 0,
+    "state_tokens": 26,
+    "state_tokens_dropped": 0,
+    "truncated": false,
+    "truncated_questions": []
+   }
+  }
+ },
+ {
+  "id": "syn-agent-memory-2",
+  "result": {
+   "model": "laya-rl-agent",
+   "answers": {
+    "topic": {
+     "type": "choice",
+     "choice": "agent-security",
+     "probabilities": {
+      "other": 0.0393,
+      "fpf-systems-thinking": 0.2641,
+      "multi-agent-orchestration": 0.1261,
+      "agent-security": 0.4083,
+      "rust": 0.0324,
+      "local-first-deterministic-ai": 0.0503,
+      "agent-memory": 0.0633,
+      "knowledge-graphs": 0.0162
+     },
+     "confidence": 0.2264,
+     "answer_confidence": 0.4083,
+     "action": {
+      "act_probability": 1.0
+     },
+     "low_confidence": true,
+     "abstention": "abstained",
+     "abstention_threshold": 0.8
+    }
+   },
+   "usage": {
+    "input_tokens": 171,
+    "output_tokens": 0,
+    "state_tokens": 27,
+    "state_tokens_dropped": 0,
+    "truncated": false,
+    "truncated_questions": []
+   }
+  }
+ },
+ {
+  "id": "syn-local-first-deterministic-ai-1",
+  "result": {
+   "model": "laya-rl-agent",
+   "answers": {
+    "topic": {
+     "type": "choice",
+     "choice": "fpf-systems-thinking",
+     "probabilities": {
+      "other": 0.0197,
+      "fpf-systems-thinking": 0.54,
+      "multi-agent-orchestration": 0.1021,
+      "agent-security": 0.0629,
+      "rust": 0.0487,
+      "local-first-deterministic-ai": 0.1713,
+      "agent-memory": 0.0459,
+      "knowledge-graphs": 0.0095
+     },
+     "confidence": 0.3017,
+     "answer_confidence": 0.54,
+     "action": {
+      "act_probability": 1.0
+     },
+     "low_confidence": true,
+     "abstention": "abstained",
+     "abstention_threshold": 0.8
+    }
+   },
+   "usage": {
+    "input_tokens": 173,
+    "output_tokens": 0,
+    "state_tokens": 29,
+    "state_tokens_dropped": 0,
+    "truncated": false,
+    "truncated_questions": []
+   }
+  }
+ },
+ {
+  "id": "syn-local-first-deterministic-ai-2",
+  "result": {
+   "model": "laya-rl-agent",
+   "answers": {
+    "topic": {
+     "type": "choice",
+     "choice": "fpf-systems-thinking",
+     "probabilities": {
+      "other": 0.0241,
+      "fpf-systems-thinking": 0.4882,
+      "multi-agent-orchestration": 0.069,
+      "agent-security": 0.1567,
+      "rust": 0.0449,
+      "local-first-deterministic-ai": 0.1881,
+      "agent-memory": 0.0206,
+      "knowledge-graphs": 0.0083
+     },
+     "confidence": 0.2842,
+     "answer_confidence": 0.4882,
+     "action": {
+      "act_probability": 1.0
+     },
+     "low_confidence": true,
+     "abstention": "abstained",
+     "abstention_threshold": 0.8
+    }
+   },
+   "usage": {
+    "input_tokens": 172,
+    "output_tokens": 0,
+    "state_tokens": 28,
+    "state_tokens_dropped": 0,
+    "truncated": false,
+    "truncated_questions": []
+   }
+  }
+ },
+ {
+  "id": "syn-rust-1",
+  "result": {
+   "model": "laya-rl-agent",
+   "answers": {
+    "topic": {
+     "type": "choice",
+     "choice": "rust",
+     "probabilities": {
+      "other": 0.0063,
+      "fpf-systems-thinking": 0.0115,
+      "multi-agent-orchestration": 0.0073,
+      "agent-security": 0.0109,
+      "rust": 0.9562,
+      "local-first-deterministic-ai": 0.0024,
+      "agent-memory": 0.0041,
+      "knowledge-graphs": 0.0012
+     },
+     "confidence": 0.8765,
+     "answer_confidence": 0.9562,
+     "action": {
+      "act_probability": 1.0
+     },
+     "abstention": "passed",
+     "abstention_threshold": 0.8
+    }
+   },
+   "usage": {
+    "input_tokens": 173,
+    "output_tokens": 0,
+    "state_tokens": 29,
+    "state_tokens_dropped": 0,
+    "truncated": false,
+    "truncated_questions": []
+   }
+  }
+ },
+ {
+  "id": "syn-rust-2",
+  "result": {
+   "model": "laya-rl-agent",
+   "answers": {
+    "topic": {
+     "type": "choice",
+     "choice": "rust",
+     "probabilities": {
+      "other": 0.007,
+      "fpf-systems-thinking": 0.2714,
+      "multi-agent-orchestration": 0.1177,
+      "agent-security": 0.0499,
+      "rust": 0.43,
+      "local-first-deterministic-ai": 0.0206,
+      "agent-memory": 0.0972,
+      "knowledge-graphs": 0.0061
+     },
+     "confidence": 0.283,
+     "answer_confidence": 0.43,
+     "action": {
+      "act_probability": 1.0
+     },
+     "low_confidence": true,
+     "abstention": "abstained",
+     "abstention_threshold": 0.8
+    }
+   },
+   "usage": {
+    "input_tokens": 172,
+    "output_tokens": 0,
+    "state_tokens": 28,
+    "state_tokens_dropped": 0,
+    "truncated": false,
+    "truncated_questions": []
+   }
+  }
+ },
+ {
+  "id": "syn-agent-security-1",
+  "result": {
+   "model": "laya-rl-agent",
+   "answers": {
+    "topic": {
+     "type": "choice",
+     "choice": "agent-security",
+     "probabilities": {
+      "other": 0.0496,
+      "fpf-systems-thinking": 0.2796,
+      "multi-agent-orchestration": 0.0533,
+      "agent-security": 0.4955,
+      "rust": 0.0406,
+      "local-first-deterministic-ai": 0.051,
+      "agent-memory": 0.0219,
+      "knowledge-graphs": 0.0085
+     },
+     "confidence": 0.3193,
+     "answer_confidence": 0.4955,
+     "action": {
+      "act_probability": 1.0
+     },
+     "low_confidence": true,
+     "abstention": "abstained",
+     "abstention_threshold": 0.8
+    }
+   },
+   "usage": {
+    "input_tokens": 177,
+    "output_tokens": 0,
+    "state_tokens": 33,
+    "state_tokens_dropped": 0,
+    "truncated": false,
+    "truncated_questions": []
+   }
+  }
+ },
+ {
+  "id": "syn-agent-security-2",
+  "result": {
+   "model": "laya-rl-agent",
+   "answers": {
+    "topic": {
+     "type": "choice",
+     "choice": "multi-agent-orchestration",
+     "probabilities": {
+      "other": 0.0119,
+      "fpf-systems-thinking": 0.1399,
+      "multi-agent-orchestration": 0.3528,
+      "agent-security": 0.3348,
+      "rust": 0.0294,
+      "local-first-deterministic-ai": 0.0446,
+      "agent-memory": 0.0779,
+      "knowledge-graphs": 0.0088
+     },
+     "confidence": 0.2572,
+     "answer_confidence": 0.3528,
+     "action": {
+      "act_probability": 1.0
+     },
+     "low_confidence": true,
+     "abstention": "abstained",
+     "abstention_threshold": 0.8
+    }
+   },
+   "usage": {
+    "input_tokens": 171,
+    "output_tokens": 0,
+    "state_tokens": 27,
+    "state_tokens_dropped": 0,
+    "truncated": false,
+    "truncated_questions": []
+   }
+  }
+ },
+ {
+  "id": "syn-multi-agent-orchestration-1",
+  "result": {
+   "model": "laya-rl-agent",
+   "answers": {
+    "topic": {
+     "type": "choice",
+     "choice": "multi-agent-orchestration",
+     "probabilities": {
+      "other": 0.0009,
+      "fpf-systems-thinking": 0.0134,
+      "multi-agent-orchestration": 0.9754,
+      "agent-security": 0.0033,
+      "rust": 0.0021,
+      "local-first-deterministic-ai": 0.002,
+      "agent-memory": 0.0022,
+      "knowledge-graphs": 0.0007
+     },
+     "confidence": 0.9273,
+     "answer_confidence": 0.9754,
+     "action": {
+      "act_probability": 1.0
+     },
+     "abstention": "passed",
+     "abstention_threshold": 0.8
+    }
+   },
+   "usage": {
+    "input_tokens": 171,
+    "output_tokens": 0,
+    "state_tokens": 27,
+    "state_tokens_dropped": 0,
+    "truncated": false,
+    "truncated_questions": []
+   }
+  }
+ },
+ {
+  "id": "syn-multi-agent-orchestration-2",
+  "result": {
+   "model": "laya-rl-agent",
+   "answers": {
+    "topic": {
+     "type": "choice",
+     "choice": "multi-agent-orchestration",
+     "probabilities": {
+      "other": 0.0028,
+      "fpf-systems-thinking": 0.03,
+      "multi-agent-orchestration": 0.9239,
+      "agent-security": 0.02,
+      "rust": 0.006,
+      "local-first-deterministic-ai": 0.0055,
+      "agent-memory": 0.0096,
+      "knowledge-graphs": 0.0023
+     },
+     "confidence": 0.8122,
+     "answer_confidence": 0.9239,
+     "action": {
+      "act_probability": 1.0
+     },
+     "abstention": "passed",
+     "abstention_threshold": 0.8
+    }
+   },
+   "usage": {
+    "input_tokens": 172,
+    "output_tokens": 0,
+    "state_tokens": 28,
+    "state_tokens_dropped": 0,
+    "truncated": false,
+    "truncated_questions": []
+   }
+  }
+ },
+ {
+  "id": "syn-fpf-systems-thinking-1",
+  "result": {
+   "model": "laya-rl-agent",
+   "answers": {
+    "topic": {
+     "type": "choice",
+     "choice": "fpf-systems-thinking",
+     "probabilities": {
+      "other": 0.0062,
+      "fpf-systems-thinking": 0.9289,
+      "multi-agent-orchestration": 0.0188,
+      "agent-security": 0.0132,
+      "rust": 0.006,
+      "local-first-deterministic-ai": 0.0077,
+      "agent-memory": 0.0111,
+      "knowledge-graphs": 0.008
+     },
+     "confidence": 0.8129,
+     "answer_confidence": 0.9289,
+     "action": {
+      "act_probability": 1.0
+     },
+     "abstention": "passed",
+     "abstention_threshold": 0.8
+    }
+   },
+   "usage": {
+    "input_tokens": 177,
+    "output_tokens": 0,
+    "state_tokens": 33,
+    "state_tokens_dropped": 0,
+    "truncated": false,
+    "truncated_questions": []
+   }
+  }
+ },
+ {
+  "id": "syn-fpf-systems-thinking-2",
+  "result": {
+   "model": "laya-rl-agent",
+   "answers": {
+    "topic": {
+     "type": "choice",
+     "choice": "fpf-systems-thinking",
+     "probabilities": {
+      "other": 0.0116,
+      "fpf-systems-thinking": 0.8704,
+      "multi-agent-orchestration": 0.0329,
+      "agent-security": 0.0304,
+      "rust": 0.0121,
+      "local-first-deterministic-ai": 0.0097,
+      "agent-memory": 0.0187,
+      "knowledge-graphs": 0.0142
+     },
+     "confidence": 0.6999,
+     "answer_confidence": 0.8704,
+     "action": {
+      "act_probability": 1.0
+     },
+     "abstention": "passed",
+     "abstention_threshold": 0.8
+    }
+   },
+   "usage": {
+    "input_tokens": 173,
+    "output_tokens": 0,
+    "state_tokens": 29,
+    "state_tokens_dropped": 0,
+    "truncated": false,
+    "truncated_questions": []
+   }
+  }
+ },
+ {
+  "id": "syn-other-1",
+  "result": {
+   "model": "laya-rl-agent",
+   "answers": {
+    "topic": {
+     "type": "choice",
+     "choice": "other",
+     "probabilities": {
+      "other": 0.265,
+      "fpf-systems-thinking": 0.2506,
+      "multi-agent-orchestration": 0.2041,
+      "agent-security": 0.1058,
+      "rust": 0.0791,
+      "local-first-deterministic-ai": 0.0477,
+      "agent-memory": 0.0397,
+      "knowledge-graphs": 0.0081
+     },
+     "confidence": 0.1471,
+     "answer_confidence": 0.265,
+     "action": {
+      "act_probability": 1.0
+     },
+     "low_confidence": true,
+     "abstention": "abstained",
+     "abstention_threshold": 0.8
+    }
+   },
+   "usage": {
+    "input_tokens": 177,
+    "output_tokens": 0,
+    "state_tokens": 33,
+    "state_tokens_dropped": 0,
+    "truncated": false,
+    "truncated_questions": []
+   }
+  }
+ },
+ {
+  "id": "syn-other-2",
+  "result": {
+   "model": "laya-rl-agent",
+   "answers": {
+    "topic": {
+     "type": "choice",
+     "choice": "other",
+     "probabilities": {
+      "other": 0.4743,
+      "fpf-systems-thinking": 0.0849,
+      "multi-agent-orchestration": 0.0828,
+      "agent-security": 0.0843,
+      "rust": 0.0808,
+      "local-first-deterministic-ai": 0.0959,
+      "agent-memory": 0.0609,
+      "knowledge-graphs": 0.036
+     },
+     "confidence": 0.1842,
+     "answer_confidence": 0.4743,
+     "action": {
+      "act_probability": 1.0
+     },
+     "low_confidence": true,
+     "abstention": "abstained",
+     "abstention_threshold": 0.8
+    }
+   },
+   "usage": {
+    "input_tokens": 167,
+    "output_tokens": 0,
+    "state_tokens": 23,
+    "state_tokens_dropped": 0,
+    "truncated": false,
+    "truncated_questions": []
+   }
+  }
+ }
+]

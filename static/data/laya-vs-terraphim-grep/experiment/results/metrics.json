@@ -1,0 +1,342 @@
+{
+  "relevance": {
+    "laya": {
+      "n": 41,
+      "tp": 6,
+      "fp": 16,
+      "fn": 4,
+      "tn": 15,
+      "accuracy": 0.5121951219512195,
+      "precision": 0.2727272727272727,
+      "recall": 0.6,
+      "specificity": 0.4838709677419355,
+      "f1": 0.375,
+      "balanced_accuracy": 0.5419354838709678
+    },
+    "terraphim_recorded": {
+      "n": 41,
+      "tp": 10,
+      "fp": 31,
+      "fn": 0,
+      "tn": 0,
+      "accuracy": 0.24390243902439024,
+      "precision": 0.24390243902439024,
+      "recall": 1.0,
+      "specificity": 0.0,
+      "f1": 0.39215686274509803,
+      "balanced_accuracy": 0.5
+    },
+    "terraphim_rerun": {
+      "n": 41,
+      "tp": 7,
+      "fp": 20,
+      "fn": 3,
+      "tn": 11,
+      "accuracy": 0.43902439024390244,
+      "precision": 0.25925925925925924,
+      "recall": 0.7,
+      "specificity": 0.3548387096774194,
+      "f1": 0.3783783783783784,
+      "balanced_accuracy": 0.5274193548387096
+    },
+    "always_not_relevant": {
+      "n": 41,
+      "tp": 0,
+      "fp": 0,
+      "fn": 10,
+      "tn": 31,
+      "accuracy": 0.7560975609756098,
+      "precision": 0.0,
+      "recall": 0.0,
+      "specificity": 1.0,
+      "f1": 0.0,
+      "balanced_accuracy": 0.5
+    },
+    "laya_auroc": 0.5903225806451613,
+    "terraphim_recorded_auroc": 0.7532258064516129,
+    "terraphim_rerun_auroc": 0.6645161290322581,
+    "brier": 0.27041229463414634,
+    "ece_10": 0.14343414634146345,
+    "paired_accuracy_vs_recorded": {
+      "difference": 0.2682926829268293,
+      "ci95": [
+        0.07317073170731707,
+        0.4634146341463415
+      ],
+      "laya_only_correct": 15,
+      "baseline_only_correct": 4
+    },
+    "without_cjk": {
+      "laya": {
+        "n": 34,
+        "tp": 5,
+        "fp": 13,
+        "fn": 4,
+        "tn": 12,
+        "accuracy": 0.5,
+        "precision": 0.2777777777777778,
+        "recall": 0.5555555555555556,
+        "specificity": 0.48,
+        "f1": 0.37037037037037035,
+        "balanced_accuracy": 0.5177777777777778
+      },
+      "terraphim_recorded": {
+        "n": 34,
+        "tp": 9,
+        "fp": 25,
+        "fn": 0,
+        "tn": 0,
+        "accuracy": 0.2647058823529412,
+        "precision": 0.2647058823529412,
+        "recall": 1.0,
+        "specificity": 0.0,
+        "f1": 0.4186046511627907,
+        "balanced_accuracy": 0.5
+      }
+    },
+    "selective_0.8": {
+      "accepted": 2,
+      "coverage": 0.04878048780487805,
+      "accuracy": 1.0
+    }
+  },
+  "topic": {
+    "real_laya": {
+      "n": 41,
+      "correct": 16,
+      "accuracy": 0.3902439024390244,
+      "macro_f1": 0.3238095238095238,
+      "classes": [
+        "agent-memory",
+        "agent-security",
+        "knowledge-graphs",
+        "local-first-deterministic-ai",
+        "multi-agent-orchestration",
+        "other",
+        "rust"
+      ],
+      "predicted": {
+        "multi-agent-orchestration": 16,
+        "local-first-deterministic-ai": 8,
+        "rust": 3,
+        "agent-memory": 5,
+        "fpf-systems-thinking": 6,
+        "agent-security": 3
+      }
+    },
+    "real_terraphim": {
+      "n": 41,
+      "correct": 21,
+      "accuracy": 0.5121951219512195,
+      "macro_f1": 0.5028138528138528,
+      "classes": [
+        "agent-memory",
+        "agent-security",
+        "knowledge-graphs",
+        "local-first-deterministic-ai",
+        "multi-agent-orchestration",
+        "other",
+        "rust"
+      ],
+      "predicted": {
+        "multi-agent-orchestration": 30,
+        "local-first-deterministic-ai": 2,
+        "agent-memory": 2,
+        "rust": 3,
+        "knowledge-graphs": 2,
+        "agent-security": 1,
+        "fpf-systems-thinking": 1
+      }
+    },
+    "real_terraphim_rerun": {
+      "n": 41,
+      "correct": 23,
+      "accuracy": 0.5609756097560976,
+      "macro_f1": 0.5201480592236895,
+      "classes": [
+        "agent-memory",
+        "agent-security",
+        "knowledge-graphs",
+        "local-first-deterministic-ai",
+        "multi-agent-orchestration",
+        "other",
+        "rust"
+      ],
+      "predicted": {
+        "multi-agent-orchestration": 25,
+        "other": 6,
+        "local-first-deterministic-ai": 2,
+        "agent-memory": 3,
+        "rust": 3,
+        "knowledge-graphs": 1,
+        "agent-security": 1
+      }
+    },
+    "real_majority_multi_agent": {
+      "n": 41,
+      "correct": 14,
+      "accuracy": 0.34146341463414637,
+      "macro_f1": 0.07272727272727272,
+      "classes": [
+        "agent-memory",
+        "agent-security",
+        "knowledge-graphs",
+        "local-first-deterministic-ai",
+        "multi-agent-orchestration",
+        "other",
+        "rust"
+      ],
+      "predicted": {
+        "multi-agent-orchestration": 41
+      }
+    },
+    "synthetic_laya": {
+      "n": 16,
+      "correct": 13,
+      "accuracy": 0.8125,
+      "macro_f1": 0.7666666666666666,
+      "classes": [
+        "agent-memory",
+        "agent-security",
+        "fpf-systems-thinking",
+        "knowledge-graphs",
+        "local-first-deterministic-ai",
+        "multi-agent-orchestration",
+        "other",
+        "rust"
+      ],
+      "predicted": {
+        "fpf-systems-thinking": 4,
+        "knowledge-graphs": 1,
+        "agent-security": 3,
+        "local-first-deterministic-ai": 2,
+        "rust": 2,
+        "multi-agent-orchestration": 2,
+        "other": 2
+      }
+    },
+    "synthetic_terraphim": {
+      "n": 16,
+      "correct": 10,
+      "accuracy": 0.625,
+      "macro_f1": 0.6138888888888889,
+      "classes": [
+        "agent-memory",
+        "agent-security",
+        "fpf-systems-thinking",
+        "knowledge-graphs",
+        "local-first-deterministic-ai",
+        "multi-agent-orchestration",
+        "other",
+        "rust"
+      ],
+      "predicted": {
+        "knowledge-graphs": 2,
+        "agent-memory": 1,
+        "other": 7,
+        "rust": 3,
+        "agent-security": 1,
+        "multi-agent-orchestration": 1,
+        "fpf-systems-thinking": 1
+      }
+    },
+    "paired_real_accuracy": {
+      "difference": -0.12195121951219512,
+      "ci95": [
+        -0.2682926829268293,
+        0.024390243902439025
+      ],
+      "laya_only_correct": 3,
+      "baseline_only_correct": 8
+    },
+    "real_agreement_with_stored_topics": 0.4878048780487805,
+    "rerun_agreement_with_recorded_topics": 0.8048780487804879,
+    "reversed_order": {
+      "real_changes": 13,
+      "all_changes": 17,
+      "n_all": 57,
+      "real": {
+        "n": 41,
+        "correct": 15,
+        "accuracy": 0.36585365853658536,
+        "macro_f1": 0.28658008658008655,
+        "classes": [
+          "agent-memory",
+          "agent-security",
+          "knowledge-graphs",
+          "local-first-deterministic-ai",
+          "multi-agent-orchestration",
+          "other",
+          "rust"
+        ],
+        "predicted": {
+          "multi-agent-orchestration": 19,
+          "agent-security": 5,
+          "rust": 2,
+          "fpf-systems-thinking": 11,
+          "local-first-deterministic-ai": 3,
+          "agent-memory": 1
+        }
+      },
+      "synthetic": {
+        "n": 16,
+        "correct": 9,
+        "accuracy": 0.5625,
+        "macro_f1": 0.46805555555555556,
+        "classes": [
+          "agent-memory",
+          "agent-security",
+          "fpf-systems-thinking",
+          "knowledge-graphs",
+          "local-first-deterministic-ai",
+          "multi-agent-orchestration",
+          "other",
+          "rust"
+        ],
+        "predicted": {
+          "fpf-systems-thinking": 7,
+          "agent-security": 2,
+          "rust": 2,
+          "multi-agent-orchestration": 3,
+          "other": 2
+        }
+      }
+    },
+    "real_ece_10": 0.1596731707317073,
+    "selective_0.8": {
+      "accepted": 3,
+      "coverage": 0.07317073170731707,
+      "accuracy": 0.6666666666666666
+    }
+  },
+  "runtime": {
+    "median_seconds": 0.7413530950143468,
+    "p95_seconds": 1.376266865991056,
+    "total_seconds": 40.986039434123086,
+    "repeat_consistent": true,
+    "truncated": 0
+  },
+  "criteria": {
+    "relevance": {
+      "accuracy_at_least_0.75": false,
+      "balanced_accuracy_at_least_0.75": false,
+      "recall_at_least_0.80": false,
+      "auroc_above_terraphim": false,
+      "ece_at_most_0.15": true,
+      "repeat_consistent": true
+    },
+    "topic": {
+      "real_accuracy_at_least_0.70": false,
+      "real_accuracy_above_terraphim": false,
+      "real_macro_f1_above_terraphim": false,
+      "synthetic_accuracy_at_least_0.75": true,
+      "synthetic_accuracy_at_least_terraphim": true,
+      "reversal_changes_at_most_20_percent": false,
+      "repeat_consistent": true
+    }
+  },
+  "verdict": {
+    "relevance": "fail",
+    "topic": "fail"
+  }
+}

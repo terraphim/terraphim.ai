@@ -1,0 +1,1207 @@
+{
+  "metadata": {
+    "binary": "/workspace/tools/terraphim/bin/terraphim-grep",
+    "version": "terraphim-grep 1.21.22",
+    "sha256": "98ccd40fa5aa8906ad8dd95d323902089b58ef011bbbfa7596c6191576a4b402",
+    "seconds": 0.4424661679950077,
+    "grep_calls": 24,
+    "grep_errors": 0
+  },
+  "items": {
+    "d0d3a2529d5c6": {
+      "relevant": true,
+      "score": 6.17,
+      "topic": "multi-agent-orchestration",
+      "tags": [
+        {
+          "role": "ai-engineer",
+          "concept": "agents",
+          "terms": [
+            "agent"
+          ],
+          "in_title": true
+        },
+        {
+          "role": "ai-engineer",
+          "concept": "large-language-model",
+          "terms": [
+            "claude"
+          ],
+          "in_title": false
+        },
+        {
+          "role": "ai-engineer",
+          "concept": "prompt-engineering",
+          "terms": [
+            "prompts"
+          ],
+          "in_title": true
+        },
+        {
+          "role": "kimiko-agent-infra",
+          "concept": "agent-runtime",
+          "terms": [
+            "agent harness"
+          ],
+          "in_title": true
+        }
+      ]
+    },
+    "d2fe9ee22c0bc": {
+      "relevant": true,
+      "score": 3.2,
+      "topic": "multi-agent-orchestration",
+      "tags": [
+        {
+          "role": "ai-engineer",
+          "concept": "agents",
+          "terms": [
+            "agent"
+          ],
+          "in_title": false
+        },
+        {
+          "role": "kimiko-agent-infra",
+          "concept": "multi-agent-systems",
+          "terms": [
+            "agent swarm"
+          ],
+          "in_title": false
+        },
+        {
+          "role": "terraphim-developer",
+          "concept": "orchestrator",
+          "terms": [
+            "swarm"
+          ],
+          "in_title": false
+        }
+      ]
+    },
+    "d2e9ea265b11c": {
+      "relevant": true,
+      "score": 7.2,
+      "topic": "multi-agent-orchestration",
+      "tags": [
+        {
+          "role": "ai-engineer",
+          "concept": "agents",
+          "terms": [
+            "agent"
+          ],
+          "in_title": true
+        },
+        {
+          "role": "kimiko-agent-infra",
+          "concept": "multi-agent-systems",
+          "terms": [
+            "agent swarms"
+          ],
+          "in_title": true
+        },
+        {
+          "role": "terraphim-developer",
+          "concept": "orchestrator",
+          "terms": [
+            "swarms"
+          ],
+          "in_title": true
+        }
+      ]
+    },
+    "d7b7b20ab21fc": {
+      "relevant": true,
+      "score": 4.17,
+      "topic": "multi-agent-orchestration",
+      "tags": [
+        {
+          "role": "ai-engineer",
+          "concept": "agents",
+          "terms": [
+            "agent"
+          ],
+          "in_title": true
+        },
+        {
+          "role": "ai-engineer",
+          "concept": "large-language-model",
+          "terms": [
+            "claude"
+          ],
+          "in_title": false
+        },
+        {
+          "role": "kimiko-agent-infra",
+          "concept": "coding-agents",
+          "terms": [
+            "claude code",
+            "coding agent"
+          ],
+          "in_title": true
+        }
+      ]
+    },
+    "d783ecd8a33d4": {
+      "relevant": true,
+      "score": 7.2,
+      "topic": "multi-agent-orchestration",
+      "tags": [
+        {
+          "role": "ai-engineer",
+          "concept": "agents",
+          "terms": [
+            "agent"
+          ],
+          "in_title": true
+        },
+        {
+          "role": "kimiko-agent-infra",
+          "concept": "multi-agent-systems",
+          "terms": [
+            "agent swarm"
+          ],
+          "in_title": true
+        },
+        {
+          "role": "terraphim-developer",
+          "concept": "orchestrator",
+          "terms": [
+            "swarm"
+          ],
+          "in_title": true
+        }
+      ]
+    },
+    "dae2b904cb84a": {
+      "relevant": true,
+      "score": 5.42,
+      "topic": "multi-agent-orchestration",
+      "tags": [
+        {
+          "role": "ai-engineer",
+          "concept": "agents",
+          "terms": [
+            "agent",
+            "agents"
+          ],
+          "in_title": true
+        },
+        {
+          "role": "ai-engineer",
+          "concept": "large-language-model",
+          "terms": [
+            "claude"
+          ],
+          "in_title": false
+        },
+        {
+          "role": "kimiko-agent-infra",
+          "concept": "coding-agents",
+          "terms": [
+            "claude code",
+            "cursor"
+          ],
+          "in_title": false
+        },
+        {
+          "role": "rust-engineer",
+          "concept": "rust",
+          "terms": [
+            "rust"
+          ],
+          "in_title": false
+        },
+        {
+          "role": "terraphim-developer",
+          "concept": "mcp",
+          "terms": [
+            "mcp server"
+          ],
+          "in_title": false
+        }
+      ]
+    },
+    "d5dd6f452b8fa": {
+      "relevant": false,
+      "score": 2.6,
+      "topic": "other",
+      "tags": [
+        {
+          "role": "ai-engineer",
+          "concept": "large-language-model",
+          "terms": [
+            "gpt"
+          ],
+          "in_title": true
+        },
+        {
+          "role": "ai-engineer",
+          "concept": "prompt-engineering",
+          "terms": [
+            "prompts"
+          ],
+          "in_title": true
+        }
+      ]
+    },
+    "d9558a9ea8841": {
+      "relevant": false,
+      "score": 2.67,
+      "topic": "multi-agent-orchestration",
+      "tags": [
+        {
+          "role": "ai-engineer",
+          "concept": "agents",
+          "terms": [
+            "agent",
+            "agents"
+          ],
+          "in_title": true
+        },
+        {
+          "role": "ai-engineer",
+          "concept": "large-language-model",
+          "terms": [
+            "llm"
+          ],
+          "in_title": false
+        },
+        {
+          "role": "kimiko-agent-infra",
+          "concept": "coding-agents",
+          "terms": [
+            "cursor"
+          ],
+          "in_title": false
+        }
+      ]
+    },
+    "d2527ded7bdbb": {
+      "relevant": false,
+      "score": 1.2,
+      "topic": "multi-agent-orchestration",
+      "tags": [
+        {
+          "role": "ai-engineer",
+          "concept": "agents",
+          "terms": [
+            "agents"
+          ],
+          "in_title": true
+        }
+      ]
+    },
+    "d53fc904d5526": {
+      "relevant": false,
+      "score": 2.92,
+      "topic": "multi-agent-orchestration",
+      "tags": [
+        {
+          "role": "ai-engineer",
+          "concept": "agents",
+          "terms": [
+            "agent",
+            "agents"
+          ],
+          "in_title": true
+        },
+        {
+          "role": "ai-engineer",
+          "concept": "large-language-model",
+          "terms": [
+            "claude",
+            "gemini"
+          ],
+          "in_title": false
+        },
+        {
+          "role": "terraphim-developer",
+          "concept": "mcp",
+          "terms": [
+            "mcp"
+          ],
+          "in_title": false
+        }
+      ]
+    },
+    "da175cf0ba86a": {
+      "relevant": true,
+      "score": 3.95,
+      "topic": "multi-agent-orchestration",
+      "tags": [
+        {
+          "role": "ai-engineer",
+          "concept": "agents",
+          "terms": [
+            "agent",
+            "agents"
+          ],
+          "in_title": true
+        },
+        {
+          "role": "kimiko-agent-infra",
+          "concept": "agent-runtime",
+          "terms": [
+            "agent harness",
+            "agent loop"
+          ],
+          "in_title": false
+        },
+        {
+          "role": "terraphim-developer",
+          "concept": "mcp",
+          "terms": [
+            "mcp"
+          ],
+          "in_title": false
+        }
+      ]
+    },
+    "db3af67f96392": {
+      "relevant": false,
+      "score": 1.2,
+      "topic": "multi-agent-orchestration",
+      "tags": [
+        {
+          "role": "ai-engineer",
+          "concept": "agents",
+          "terms": [
+            "agents"
+          ],
+          "in_title": false
+        },
+        {
+          "role": "ai-engineer",
+          "concept": "inference-optimisation",
+          "terms": [
+            "inference"
+          ],
+          "in_title": false
+        }
+      ]
+    },
+    "d1966359130a0": {
+      "relevant": true,
+      "score": 4.55,
+      "topic": "multi-agent-orchestration",
+      "tags": [
+        {
+          "role": "ai-engineer",
+          "concept": "agents",
+          "terms": [
+            "agents"
+          ],
+          "in_title": true
+        },
+        {
+          "role": "ai-engineer",
+          "concept": "large-language-model",
+          "terms": [
+            "claude"
+          ],
+          "in_title": true
+        },
+        {
+          "role": "kimiko-agent-infra",
+          "concept": "coding-agents",
+          "terms": [
+            "claude code",
+            "codex",
+            "cursor"
+          ],
+          "in_title": true
+        }
+      ]
+    },
+    "dfc404334dd5b": {
+      "relevant": true,
+      "score": 4.35,
+      "topic": "multi-agent-orchestration",
+      "tags": [
+        {
+          "role": "ai-engineer",
+          "concept": "large-language-model",
+          "terms": [
+            "claude"
+          ],
+          "in_title": true
+        },
+        {
+          "role": "kimiko-agent-infra",
+          "concept": "coding-agents",
+          "terms": [
+            "claude code"
+          ],
+          "in_title": true
+        },
+        {
+          "role": "kimiko-agent-infra",
+          "concept": "multi-agent-systems",
+          "terms": [
+            "subagent"
+          ],
+          "in_title": false
+        }
+      ]
+    },
+    "d5652fecb95cf": {
+      "relevant": true,
+      "score": 5.95,
+      "topic": "multi-agent-orchestration",
+      "tags": [
+        {
+          "role": "ai-engineer",
+          "concept": "agents",
+          "terms": [
+            "agent"
+          ],
+          "in_title": true
+        },
+        {
+          "role": "ai-engineer",
+          "concept": "prompt-engineering",
+          "terms": [
+            "prompt"
+          ],
+          "in_title": true
+        },
+        {
+          "role": "kimiko-agent-infra",
+          "concept": "coding-agents",
+          "terms": [
+            "coding agent"
+          ],
+          "in_title": true
+        }
+      ]
+    },
+    "d327dc676bc14": {
+      "relevant": true,
+      "score": 3.7,
+      "topic": "multi-agent-orchestration",
+      "tags": [
+        {
+          "role": "ai-engineer",
+          "concept": "agents",
+          "terms": [
+            "agents"
+          ],
+          "in_title": false
+        },
+        {
+          "role": "terraphim-developer",
+          "concept": "mcp",
+          "terms": [
+            "mcp"
+          ],
+          "in_title": true
+        }
+      ]
+    },
+    "d22b747f5fa56": {
+      "relevant": true,
+      "score": 3.95,
+      "topic": "multi-agent-orchestration",
+      "tags": [
+        {
+          "role": "ai-engineer",
+          "concept": "agents",
+          "terms": [
+            "agent"
+          ],
+          "in_title": true
+        },
+        {
+          "role": "kimiko-agent-infra",
+          "concept": "coding-agents",
+          "terms": [
+            "coding agent"
+          ],
+          "in_title": true
+        }
+      ]
+    },
+    "d5cc96a65f76f": {
+      "relevant": false,
+      "score": 0,
+      "topic": "other",
+      "tags": []
+    },
+    "d6f205126244c": {
+      "relevant": true,
+      "score": 5.35,
+      "topic": "multi-agent-orchestration",
+      "tags": [
+        {
+          "role": "ai-engineer",
+          "concept": "large-language-model",
+          "terms": [
+            "gpt"
+          ],
+          "in_title": true
+        },
+        {
+          "role": "ai-engineer",
+          "concept": "prompt-engineering",
+          "terms": [
+            "prompts"
+          ],
+          "in_title": true
+        },
+        {
+          "role": "kimiko-agent-infra",
+          "concept": "coding-agents",
+          "terms": [
+            "codex"
+          ],
+          "in_title": true
+        }
+      ]
+    },
+    "d83c9effcd0ad": {
+      "relevant": true,
+      "score": 3.35,
+      "topic": "multi-agent-orchestration",
+      "tags": [
+        {
+          "role": "ai-engineer",
+          "concept": "large-language-model",
+          "terms": [
+            "claude"
+          ],
+          "in_title": true
+        },
+        {
+          "role": "kimiko-agent-infra",
+          "concept": "coding-agents",
+          "terms": [
+            "claude code",
+            "codex"
+          ],
+          "in_title": true
+        }
+      ]
+    },
+    "d36cea0032ebc": {
+      "relevant": true,
+      "score": 4.55,
+      "topic": "multi-agent-orchestration",
+      "tags": [
+        {
+          "role": "ai-engineer",
+          "concept": "agents",
+          "terms": [
+            "agent"
+          ],
+          "in_title": true
+        },
+        {
+          "role": "ai-engineer",
+          "concept": "large-language-model",
+          "terms": [
+            "claude"
+          ],
+          "in_title": true
+        },
+        {
+          "role": "kimiko-agent-infra",
+          "concept": "coding-agents",
+          "terms": [
+            "claude code"
+          ],
+          "in_title": true
+        }
+      ]
+    },
+    "d02adcd066bf9": {
+      "relevant": false,
+      "score": 0,
+      "topic": "other",
+      "tags": []
+    },
+    "d14efccdc9782": {
+      "relevant": true,
+      "score": 3.85,
+      "topic": "multi-agent-orchestration",
+      "tags": [
+        {
+          "role": "ai-engineer",
+          "concept": "large-language-model",
+          "terms": [
+            "claude"
+          ],
+          "in_title": true
+        },
+        {
+          "role": "terraphim-developer",
+          "concept": "mcp",
+          "terms": [
+            "mcp"
+          ],
+          "in_title": true
+        }
+      ]
+    },
+    "d21927fcc8390": {
+      "relevant": false,
+      "score": 2.2,
+      "topic": "local-first-deterministic-ai",
+      "tags": [
+        {
+          "role": "ai-engineer",
+          "concept": "agents",
+          "terms": [
+            "agents"
+          ],
+          "in_title": true
+        },
+        {
+          "role": "kimiko-agent-infra",
+          "concept": "deterministic-verification",
+          "terms": [
+            "deterministic",
+            "formal verification"
+          ],
+          "in_title": false
+        }
+      ]
+    },
+    "d4b4292d4236f": {
+      "relevant": true,
+      "score": 3.48,
+      "topic": "multi-agent-orchestration",
+      "tags": [
+        {
+          "role": "ai-engineer",
+          "concept": "large-language-model",
+          "terms": [
+            "claude"
+          ],
+          "in_title": false
+        },
+        {
+          "role": "terraphim-developer",
+          "concept": "mcp",
+          "terms": [
+            "mcp"
+          ],
+          "in_title": true
+        }
+      ]
+    },
+    "d1a08789416a7": {
+      "relevant": true,
+      "score": 3.95,
+      "topic": "multi-agent-orchestration",
+      "tags": [
+        {
+          "role": "ai-engineer",
+          "concept": "agents",
+          "terms": [
+            "agent",
+            "agents"
+          ],
+          "in_title": true
+        },
+        {
+          "role": "kimiko-agent-infra",
+          "concept": "coding-agents",
+          "terms": [
+            "coding agents"
+          ],
+          "in_title": true
+        }
+      ]
+    },
+    "da7e36dc10402": {
+      "relevant": true,
+      "score": 3.35,
+      "topic": "multi-agent-orchestration",
+      "tags": [
+        {
+          "role": "ai-engineer",
+          "concept": "large-language-model",
+          "terms": [
+            "claude"
+          ],
+          "in_title": true
+        },
+        {
+          "role": "kimiko-agent-infra",
+          "concept": "coding-agents",
+          "terms": [
+            "claude code"
+          ],
+          "in_title": true
+        }
+      ]
+    },
+    "d27c2e02ed94d": {
+      "relevant": false,
+      "score": 0,
+      "topic": "other",
+      "tags": []
+    },
+    "d33446dc21cff": {
+      "relevant": true,
+      "score": 3.0,
+      "topic": "multi-agent-orchestration",
+      "tags": [
+        {
+          "role": "terraphim-developer",
+          "concept": "orchestrator",
+          "terms": [
+            "swarm"
+          ],
+          "in_title": true
+        }
+      ]
+    },
+    "d1d6e799c4cbc": {
+      "relevant": false,
+      "score": 1.2,
+      "topic": "multi-agent-orchestration",
+      "tags": [
+        {
+          "role": "ai-engineer",
+          "concept": "agents",
+          "terms": [
+            "agent"
+          ],
+          "in_title": true
+        }
+      ]
+    },
+    "dd88a1e5e613d": {
+      "relevant": false,
+      "score": 0.6,
+      "topic": "other",
+      "tags": [
+        {
+          "role": "ai-engineer",
+          "concept": "large-language-model",
+          "terms": [
+            "claude"
+          ],
+          "in_title": true
+        }
+      ]
+    },
+    "d8c050ffd2133": {
+      "relevant": true,
+      "score": 3.35,
+      "topic": "local-first-deterministic-ai",
+      "tags": [
+        {
+          "role": "ai-engineer",
+          "concept": "large-language-model",
+          "terms": [
+            "llm"
+          ],
+          "in_title": true
+        },
+        {
+          "role": "kimiko-agent-infra",
+          "concept": "local-first-ai",
+          "terms": [
+            "local llm"
+          ],
+          "in_title": true
+        }
+      ]
+    },
+    "d54c11c172726": {
+      "relevant": true,
+      "score": 5.2,
+      "topic": "agent-memory",
+      "tags": [
+        {
+          "role": "ai-engineer",
+          "concept": "agents",
+          "terms": [
+            "agents"
+          ],
+          "in_title": true
+        },
+        {
+          "role": "kimiko-agent-infra",
+          "concept": "agent-memory",
+          "terms": [
+            "memory system"
+          ],
+          "in_title": true
+        }
+      ]
+    },
+    "ddf893029c684": {
+      "relevant": true,
+      "score": 4.45,
+      "topic": "agent-memory",
+      "tags": [
+        {
+          "role": "ai-engineer",
+          "concept": "agents",
+          "terms": [
+            "agent",
+            "agents"
+          ],
+          "in_title": false
+        },
+        {
+          "role": "ai-engineer",
+          "concept": "retrieval-augmented-generation",
+          "terms": [
+            "rag"
+          ],
+          "in_title": false
+        },
+        {
+          "role": "kimiko-agent-infra",
+          "concept": "agent-memory",
+          "terms": [
+            "agent memory"
+          ],
+          "in_title": false
+        },
+        {
+          "role": "terraphim-developer",
+          "concept": "orchestrator",
+          "terms": [
+            "multi agent"
+          ],
+          "in_title": false
+        }
+      ]
+    },
+    "d7f6f9a7cbf70": {
+      "relevant": true,
+      "score": 3.5,
+      "topic": "rust",
+      "tags": [
+        {
+          "role": "rust-engineer",
+          "concept": "performance",
+          "terms": [
+            "simd"
+          ],
+          "in_title": false
+        },
+        {
+          "role": "rust-engineer",
+          "concept": "webassembly",
+          "terms": [
+            "wasm"
+          ],
+          "in_title": true
+        }
+      ]
+    },
+    "dffba48145e03": {
+      "relevant": false,
+      "score": 1.0,
+      "topic": "rust",
+      "tags": [
+        {
+          "role": "rust-engineer",
+          "concept": "rust",
+          "terms": [
+            "rust"
+          ],
+          "in_title": false
+        }
+      ]
+    },
+    "dcf814fc61541": {
+      "relevant": true,
+      "score": 3.35,
+      "topic": "rust",
+      "tags": [
+        {
+          "role": "ai-engineer",
+          "concept": "large-language-model",
+          "terms": [
+            "claude"
+          ],
+          "in_title": true
+        },
+        {
+          "role": "rust-engineer",
+          "concept": "webassembly",
+          "terms": [
+            "webassembly"
+          ],
+          "in_title": true
+        }
+      ]
+    },
+    "d051e4f9e1534": {
+      "relevant": false,
+      "score": 0.6,
+      "topic": "agent-memory",
+      "tags": [
+        {
+          "role": "ai-engineer",
+          "concept": "large-language-model",
+          "terms": [
+            "claude"
+          ],
+          "in_title": true
+        }
+      ]
+    },
+    "d7fc830dbf036": {
+      "relevant": true,
+      "score": 7.85,
+      "topic": "knowledge-graphs",
+      "tags": [
+        {
+          "role": "ai-engineer",
+          "concept": "large-language-model",
+          "terms": [
+            "claude"
+          ],
+          "in_title": true
+        },
+        {
+          "role": "kimiko-agent-infra",
+          "concept": "coding-agents",
+          "terms": [
+            "claude code",
+            "codex"
+          ],
+          "in_title": true
+        },
+        {
+          "role": "rust-engineer",
+          "concept": "rust",
+          "terms": [
+            "rust"
+          ],
+          "in_title": true
+        },
+        {
+          "role": "terraphim-architect",
+          "concept": "relevance",
+          "terms": [
+            "bm25"
+          ],
+          "in_title": false
+        }
+      ]
+    },
+    "d660e6604ea3d": {
+      "relevant": true,
+      "score": 3.35,
+      "topic": "agent-security",
+      "tags": [
+        {
+          "role": "ai-engineer",
+          "concept": "large-language-model",
+          "terms": [
+            "gemini"
+          ],
+          "in_title": true
+        },
+        {
+          "role": "kimiko-agent-infra",
+          "concept": "agent-security",
+          "terms": [
+            "guardrails"
+          ],
+          "in_title": true
+        }
+      ]
+    },
+    "dbc19ba72c10c": {
+      "relevant": false,
+      "score": 0.22,
+      "topic": "other",
+      "tags": [
+        {
+          "role": "ai-engineer",
+          "concept": "large-language-model",
+          "terms": [
+            "claude",
+            "gpt"
+          ],
+          "in_title": false
+        }
+      ]
+    },
+    "syn-knowledge-graphs-1": {
+      "relevant": false,
+      "score": 1.5,
+      "topic": "knowledge-graphs",
+      "tags": [
+        {
+          "role": "terraphim-architect",
+          "concept": "knowledge-graph",
+          "terms": [
+            "thesaurus"
+          ],
+          "in_title": false
+        }
+      ]
+    },
+    "syn-knowledge-graphs-2": {
+      "relevant": false,
+      "score": 2.5,
+      "topic": "knowledge-graphs",
+      "tags": [
+        {
+          "role": "kimiko-agent-infra",
+          "concept": "knowledge-retrieval",
+          "terms": [
+            "ontology"
+          ],
+          "in_title": true
+        }
+      ]
+    },
+    "syn-agent-memory-1": {
+      "relevant": false,
+      "score": 0,
+      "topic": "agent-memory",
+      "tags": []
+    },
+    "syn-agent-memory-2": {
+      "relevant": false,
+      "score": 0,
+      "topic": "other",
+      "tags": []
+    },
+    "syn-local-first-deterministic-ai-1": {
+      "relevant": false,
+      "score": 0,
+      "topic": "other",
+      "tags": []
+    },
+    "syn-local-first-deterministic-ai-2": {
+      "relevant": false,
+      "score": 0,
+      "topic": "other",
+      "tags": []
+    },
+    "syn-rust-1": {
+      "relevant": false,
+      "score": 1.0,
+      "topic": "rust",
+      "tags": [
+        {
+          "role": "rust-engineer",
+          "concept": "rust",
+          "terms": [
+            "rust"
+          ],
+          "in_title": false
+        }
+      ]
+    },
+    "syn-rust-2": {
+      "relevant": false,
+      "score": 2.0,
+      "topic": "rust",
+      "tags": [
+        {
+          "role": "rust-engineer",
+          "concept": "rust",
+          "terms": [
+            "rust"
+          ],
+          "in_title": false
+        },
+        {
+          "role": "rust-engineer",
+          "concept": "tokio",
+          "terms": [
+            "tokio"
+          ],
+          "in_title": false
+        }
+      ]
+    },
+    "syn-agent-security-1": {
+      "relevant": false,
+      "score": 2.0,
+      "topic": "agent-security",
+      "tags": [
+        {
+          "role": "ai-engineer",
+          "concept": "prompt-engineering",
+          "terms": [
+            "prompt"
+          ],
+          "in_title": false
+        },
+        {
+          "role": "kimiko-agent-infra",
+          "concept": "agent-security",
+          "terms": [
+            "prompt injection"
+          ],
+          "in_title": false
+        }
+      ]
+    },
+    "syn-agent-security-2": {
+      "relevant": false,
+      "score": 1.0,
+      "topic": "rust",
+      "tags": [
+        {
+          "role": "rust-engineer",
+          "concept": "executor",
+          "terms": [
+            "sandbox"
+          ],
+          "in_title": false
+        }
+      ]
+    },
+    "syn-multi-agent-orchestration-1": {
+      "relevant": false,
+      "score": 0,
+      "topic": "other",
+      "tags": []
+    },
+    "syn-multi-agent-orchestration-2": {
+      "relevant": false,
+      "score": 0.45,
+      "topic": "multi-agent-orchestration",
+      "tags": [
+        {
+          "role": "ai-engineer",
+          "concept": "agents",
+          "terms": [
+            "agents"
+          ],
+          "in_title": false
+        }
+      ]
+    },
+    "syn-fpf-systems-thinking-1": {
+      "relevant": false,
+      "score": 0,
+      "topic": "other",
+      "tags": []
+    },
+    "syn-fpf-systems-thinking-2": {
+      "relevant": false,
+      "score": 0,
+      "topic": "fpf-systems-thinking",
+      "tags": []
+    },
+    "syn-other-1": {
+      "relevant": false,
+      "score": 0,
+      "topic": "other",
+      "tags": []
+    },
+    "syn-other-2": {
+      "relevant": false,
+      "score": 0,
+      "topic": "other",
+      "tags": []
+    }
+  }
+}
