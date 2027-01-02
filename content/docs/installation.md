@@ -18,22 +18,23 @@ from the release channel, verifies the download's SHA-256, and unpacks it into
 curl -fsSL https://raw.githubusercontent.com/terraphim/terraphim-ai/main/scripts/install.sh | bash
 ```
 
-Options:
+Options go after `bash -s --`, because bash itself reads everything that follows a
+plain `bash`:
 
 ```bash
 # Also install the CLI and grep tools
-curl -fsSL https://raw.githubusercontent.com/terraphim/terraphim-ai/main/scripts/install.sh | bash --with-cli --with-grep
+curl -fsSL https://raw.githubusercontent.com/terraphim/terraphim-ai/main/scripts/install.sh | bash -s -- --with-cli --with-grep
 
 # Install somewhere else
-curl -fsSL https://raw.githubusercontent.com/terraphim/terraphim-ai/main/scripts/install.sh | bash --install-dir /usr/local/bin
+curl -fsSL https://raw.githubusercontent.com/terraphim/terraphim-ai/main/scripts/install.sh | bash -s -- --install-dir /usr/local/bin
 
 # Require a specific version (fails if the channel serves a different one)
-curl -fsSL https://raw.githubusercontent.com/terraphim/terraphim-ai/main/scripts/install.sh | bash --version 3.1.5
+curl -fsSL https://raw.githubusercontent.com/terraphim/terraphim-ai/main/scripts/install.sh | bash -s -- --version 3.1.5
 ```
 
 The installer publishes these exit codes: `0` success, `1` usage error,
-`2` manifest unreachable, `3` requested version unavailable, `4` download
-failed, `5` checksum mismatch, `6` installation failed.
+`2` no usable manifest, `3` requested version unavailable, `4` download
+failed, `5` checksum missing or wrong, `6` installation failed.
 
 ## Package Managers
 

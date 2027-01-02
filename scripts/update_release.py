@@ -632,7 +632,7 @@ def _website_fields(root: Path, clients: ComponentRelease) -> list:
         text = install.decode()
         new = _apply_slots(text, [
             Slot("installer_version_flag",
-                 re.compile(r"install\.sh \| bash --version (" + sv + r")"), 0, 1, ver),
+                 re.compile(r"install\.sh \| bash -s -- --version (" + sv + r")"), 0, 1, ver),
             Slot("version_assignment",
                  re.compile(r"(?m)^VERSION=(" + sv + r")$"), 0, None, ver),
             Slot("backtick_version",
