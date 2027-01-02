@@ -28,11 +28,11 @@ Terraphim AI Desktop 0.2.0 brings a knowledge trail to the Markdown editor. Foll
 
 <a href="/demos/desktop-knowledge-trail/announcements.md" download>Download the release announcements (Markdown)</a>
 
-## Latest Release: v3.1.3
+## Latest Release: v3.1.5
 
-**Released:** 28 December 2026
+**Released:** 1 January 2027
 
-[GitHub Releases](https://github.com/terraphim/terraphim-clients/releases/tag/v3.1.3) | [Release Notes](https://github.com/terraphim/terraphim-clients/releases/tag/v3.1.3)
+[GitHub Releases](https://github.com/terraphim/terraphim-clients/releases/tag/v3.1.5) | [Release Notes](https://github.com/terraphim/terraphim-clients/releases/tag/v3.1.5)
 
 ### Self-Update (recommended)
 
@@ -66,14 +66,14 @@ are still served for pre-1.21.15 clients.
 Download the latest archive for your platform directly:
 
 ```bash
-curl -fsSLO "https://downloads.terraphim.ai/terraphim-agent/terraphim-agent-3.1.3-x86_64-unknown-linux-gnu.tar.gz"
-tar -xzf terraphim-agent-3.1.3-*.tar.gz
+curl -fsSLO "https://downloads.terraphim.ai/terraphim-agent/terraphim-agent-3.1.5-x86_64-unknown-linux-gnu.tar.gz"
+tar -xzf terraphim-agent-3.1.5-*.tar.gz
 sudo mv terraphim-agent /usr/local/bin/
 ```
 
 ### Available Binaries
 
-v3.1.3 ships across three client tools:
+v3.1.5 ships across three client tools:
 
 - **`terraphim-agent`** — full CLI + REPL + TUI
 - **`terraphim-grep`** — intelligent hybrid search with RLM fallback
@@ -146,7 +146,7 @@ View complete release history on [GitHub Releases (terraphim-clients)](https://g
 
 Stable releases are recommended for production use. They are thoroughly tested and signed. The self-updater fetches signed archives from `downloads.terraphim.ai` by default.
 
-**Latest Stable:** v3.1.3
+**Latest Stable:** v3.1.5
 
 ### Development
 
